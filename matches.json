@@ -1,5 +1,158 @@
 [
   {
+    "home": "Lecce",
+    "away": "Atalanta",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T00:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Odense BK",
+    "away": "FC Nordsjaelland",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T01:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Cagliari",
+    "away": "AC Milan",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T02:45:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Espanyol",
+    "away": "Getafe",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T03:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "SL Benfica",
+    "away": "FC Famalicao",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T03:15:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Casa Pia AC",
+    "away": "Sporting Braga",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T03:15:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Huế FC",
+    "away": "PVF-CAND",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Đồng Tâm Long An",
+    "away": "Lâm Đồng FC",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Hung Yen",
+    "away": "Van Hien University",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T18:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Thai Nguyen",
+    "away": "Gia Dinh",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-01T18:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivemusic.com/"
+      }
+    ]
+  },
+  {
+    "home": "Viet Nam",
+    "away": "Thai Lan",
+    "kickoffISO": "2026-09-06T19:30:00+07:00",
+    "league": "AFF Cup",
+    "links": [
+      {
+        "label": "Link dự phòng",
+        "url": "https://example.com/vn-vs-thai"
+      }
+    ],
+    "isLive": false
+  },
+  {
     "home": "betis",
     "away": "rayo vallecano",
     "league": "Tong hop",
@@ -9,7 +162,7 @@
     "links": [
       {
         "label": "BLV BET",
-        "url": "https://socolives33.com/truc-tiep/betis-vs-rayo-vallecano-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/betis-vs-rayo-vallecano-luc-2000-ngay-28-11-2026/"
       }
     ],
     "blv": "BET"
@@ -19,12 +172,12 @@
     "away": "parma",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV FRO",
-        "url": "https://socolives33.com/truc-tiep/frosinone-vs-parma-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/frosinone-vs-parma-luc-2100-ngay-28-11-2026/"
       }
     ],
     "blv": "FRO"
@@ -34,12 +187,12 @@
     "away": "elversberg",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV KOL",
-        "url": "https://socolives33.com/truc-tiep/fc-koln-vs-elversberg-luc-2130-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/fc-koln-vs-elversberg-luc-2130-ngay-28-11-2026/"
       }
     ],
     "blv": "KOL"
@@ -49,12 +202,12 @@
     "away": "bayern munich",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV HAM",
-        "url": "https://socolives33.com/truc-tiep/hamburger-sv-vs-bayern-munich-luc-2130-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/hamburger-sv-vs-bayern-munich-luc-2130-ngay-28-11-2026/"
       }
     ],
     "blv": "HAM"
@@ -64,12 +217,12 @@
     "away": "union berlin",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV MAI",
-        "url": "https://socolives33.com/truc-tiep/mainz-vs-union-berlin-luc-2130-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/mainz-vs-union-berlin-luc-2130-ngay-28-11-2026/"
       }
     ],
     "blv": "MAI"
@@ -79,12 +232,12 @@
     "away": "schalke",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV PAD",
-        "url": "https://socolives33.com/truc-tiep/paderborn-vs-schalke-luc-2130-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/paderborn-vs-schalke-luc-2130-ngay-28-11-2026/"
       }
     ],
     "blv": "PAD"
@@ -94,12 +247,12 @@
     "away": "coventry",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T22:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV LEE",
-        "url": "https://socolives33.com/truc-tiep/leeds-vs-coventry-luc-2200-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/leeds-vs-coventry-luc-2200-ngay-28-11-2026/"
       }
     ],
     "blv": "LEE"
@@ -109,12 +262,12 @@
     "away": "brentford",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T22:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV MU",
-        "url": "https://socolives33.com/truc-tiep/manchester-utd-vs-brentford-luc-2200-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/manchester-utd-vs-brentford-luc-2200-ngay-28-11-2026/"
       }
     ],
     "blv": "MU"
@@ -124,12 +277,12 @@
     "away": "ath bilbao",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T22:15:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV MAL",
-        "url": "https://socolives33.com/truc-tiep/malaga-vs-ath-bilbao-luc-2215-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/malaga-vs-ath-bilbao-luc-2215-ngay-28-11-2026/"
       }
     ],
     "blv": "MAL"
@@ -144,7 +297,7 @@
     "links": [
       {
         "label": "BLV ANG",
-        "url": "https://socolives33.com/truc-tiep/angers-vs-lens-luc-2315-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/angers-vs-lens-luc-2315-ngay-28-11-2026/"
       }
     ],
     "blv": "ANG"
@@ -159,7 +312,7 @@
     "links": [
       {
         "label": "BLV TOR",
-        "url": "https://socolives33.com/truc-tiep/torino-vs-lazio-luc-0000-ngay-29-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/torino-vs-lazio-luc-0000-ngay-29-11-2026/"
       }
     ],
     "blv": "TOR"
@@ -174,7 +327,7 @@
     "links": [
       {
         "label": "BLV IPS",
-        "url": "https://socolives33.com/truc-tiep/ipswich-vs-aston-villa-luc-0030-ngay-29-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/ipswich-vs-aston-villa-luc-0030-ngay-29-11-2026/"
       }
     ],
     "blv": "IPS"
@@ -189,7 +342,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/neftchi-fargona-vs-din-samarkand-luc-1815-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/neftchi-fargona-vs-din-samarkand-luc-1815-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -204,7 +357,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/segesta-vs-dubrava-luc-1845-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/segesta-vs-dubrava-luc-1845-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -219,7 +372,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/tractor-vs-zob-ahan-luc-1845-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/tractor-vs-zob-ahan-luc-1845-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -234,7 +387,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/holstein-kiel-vs-kaiserslautern-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/holstein-kiel-vs-kaiserslautern-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -249,7 +402,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/rasisalai-utd-vs-buriram-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/rasisalai-utd-vs-buriram-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -264,7 +417,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/madura-united-vs-java-united-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/madura-united-vs-java-united-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -279,7 +432,7 @@
     "links": [
       {
         "label": "BLV 46'",
-        "url": "https://socolives33.com/truc-tiep/persija-jakarta-vs-garudayaksa-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/persija-jakarta-vs-garudayaksa-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "46'"
@@ -294,7 +447,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/tikves-vs-shkendija-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/tikves-vs-shkendija-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -309,7 +462,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/vrsac-vs-jedinstvo-u-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/vrsac-vs-jedinstvo-u-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -324,7 +477,7 @@
     "links": [
       {
         "label": "BLV 90+'",
-        "url": "https://socolives33.com/truc-tiep/beykoz-anadolu-vs-galata-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/beykoz-anadolu-vs-galata-luc-1900-ngay-28-11-2026/"
       }
     ],
     "blv": "90+'"
@@ -339,7 +492,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/kozarmisleny-se-vs-bvsc-zuglo-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/kozarmisleny-se-vs-bvsc-zuglo-luc-1900-ngay-28-11-2026/"
       }
     ]
   },
@@ -353,7 +506,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/mezokovesd-zsory-vs-szentlorinc-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/mezokovesd-zsory-vs-szentlorinc-luc-1900-ngay-28-11-2026/"
       }
     ]
   },
@@ -367,7 +520,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/ud-playas-de-sotavento-vs-mensajero-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/ud-playas-de-sotavento-vs-mensajero-luc-1900-ngay-28-11-2026/"
       }
     ]
   },
@@ -381,7 +534,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/aston-villa-u18-vs-tottenham-u18-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/aston-villa-u18-vs-tottenham-u18-luc-1900-ngay-28-11-2026/"
       }
     ]
   },
@@ -395,7 +548,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/psps-riau-vs-persikad-depok-luc-1900-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/psps-riau-vs-persikad-depok-luc-1900-ngay-28-11-2026/"
       }
     ]
   },
@@ -409,7 +562,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/peterborough-vs-cambridge-utd-luc-1930-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/peterborough-vs-cambridge-utd-luc-1930-ngay-28-11-2026/"
       }
     ]
   },
@@ -423,7 +576,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/bristol-rovers-vs-tranmere-luc-1930-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/bristol-rovers-vs-tranmere-luc-1930-ngay-28-11-2026/"
       }
     ]
   },
@@ -437,7 +590,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/ocpam-vs-reims-luc-1930-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/ocpam-vs-reims-luc-1930-ngay-28-11-2026/"
       }
     ]
   },
@@ -451,7 +604,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/radnik-krizevci-vs-grobnican-luc-1930-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/radnik-krizevci-vs-grobnican-luc-1930-ngay-28-11-2026/"
       }
     ]
   },
@@ -465,7 +618,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/barry-vs-caernarfon-luc-1930-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/barry-vs-caernarfon-luc-1930-ngay-28-11-2026/"
       }
     ]
   },
@@ -479,7 +632,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/yeni-mersin-idmanyurdu-vs-nigde-bld-luc-1930-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/yeni-mersin-idmanyurdu-vs-nigde-bld-luc-1930-ngay-28-11-2026/"
       }
     ]
   },
@@ -493,7 +646,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/bahla-vs-majees-sc-luc-1940-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/bahla-vs-majees-sc-luc-1940-ngay-28-11-2026/"
       }
     ]
   },
@@ -507,7 +660,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/radnik-vs-vojvodina-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/radnik-vs-vojvodina-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -521,7 +674,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/sakhnin-vs-maccabi-haifa-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/sakhnin-vs-maccabi-haifa-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -535,7 +688,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/al-wakrah-vs-al-sadd-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/al-wakrah-vs-al-sadd-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -549,7 +702,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/young-africans-vs-mc-alger-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/young-africans-vs-mc-alger-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -563,7 +716,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/red-lions-vs-karonga-united-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/red-lions-vs-karonga-united-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -577,7 +730,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/saarbrucken-vs-alemannia-aachen-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/saarbrucken-vs-alemannia-aachen-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -591,7 +744,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/wurzburger-kickers-vs-dusseldorf-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/wurzburger-kickers-vs-dusseldorf-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -605,7 +758,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/lokomotive-leipzig-vs-luckenwalde-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/lokomotive-leipzig-vs-luckenwalde-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -619,7 +772,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/freiberg-vs-kaiserslautern-ii-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/freiberg-vs-kaiserslautern-ii-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -633,7 +786,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/walldorf-vs-offenbach-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/walldorf-vs-offenbach-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -647,7 +800,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/unterhaching-vs-nurnberg-ii-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/unterhaching-vs-nurnberg-ii-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -661,7 +814,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/dortmund-ii-vs-bochum-ii-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/dortmund-ii-vs-bochum-ii-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -675,7 +828,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/mashujaa-vs-tra-united-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/mashujaa-vs-tra-united-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -689,7 +842,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/ca-bizertin-vs-zarzis-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/ca-bizertin-vs-zarzis-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -703,7 +856,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/nkana-vs-trident-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/nkana-vs-trident-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -717,7 +870,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/roan-united-vs-nkwazi-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/roan-united-vs-nkwazi-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -731,7 +884,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/panserraikos-vs-pyrgos-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/panserraikos-vs-pyrgos-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -745,7 +898,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/es-beni-khalled-vs-oc-kerkennah-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/es-beni-khalled-vs-oc-kerkennah-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -759,7 +912,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/msaken-vs-stade-soussien-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/msaken-vs-stade-soussien-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -773,7 +926,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/soliman-vs-sporting-ben-arous-luc-2000-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/soliman-vs-sporting-ben-arous-luc-2000-ngay-28-11-2026/"
       }
     ]
   },
@@ -782,12 +935,12 @@
     "away": "zenit",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/cska-moscow-vs-zenit-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/cska-moscow-vs-zenit-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -796,12 +949,12 @@
     "away": "milford fc",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/amazulu-vs-milford-fc-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/amazulu-vs-milford-fc-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -810,12 +963,12 @@
     "away": "kaizer chiefs",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/chippa-utd-vs-kaizer-chiefs-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/chippa-utd-vs-kaizer-chiefs-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -824,12 +977,12 @@
     "away": "certosa v campagnano",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/afragolese-vs-certosa-v-campagnano-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/afragolese-vs-certosa-v-campagnano-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -838,12 +991,12 @@
     "away": "barendrecht",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/gvvv-vs-barendrecht-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/gvvv-vs-barendrecht-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -852,12 +1005,12 @@
     "away": "lecco",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/carpi-vs-lecco-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/carpi-vs-lecco-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -866,12 +1019,12 @@
     "away": "alcione milano",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/novara-vs-alcione-milano-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/novara-vs-alcione-milano-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -880,12 +1033,12 @@
     "away": "vado",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/gubbio-vs-vado-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/gubbio-vs-vado-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -894,12 +1047,12 @@
     "away": "campobasso",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/guidonia-vs-campobasso-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/guidonia-vs-campobasso-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -908,12 +1061,12 @@
     "away": "pianese",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/pescara-vs-pianese-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/pescara-vs-pianese-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -922,12 +1075,12 @@
     "away": "altamura",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/giugliano-vs-altamura-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/giugliano-vs-altamura-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -936,12 +1089,12 @@
     "away": "salernitana u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/avellino-u19-vs-salernitana-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/avellino-u19-vs-salernitana-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -950,12 +1103,12 @@
     "away": "napoli u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/benevento-u19-vs-napoli-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/benevento-u19-vs-napoli-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -964,12 +1117,12 @@
     "away": "perugia u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/catanzaro-u19-vs-perugia-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/catanzaro-u19-vs-perugia-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -978,12 +1131,12 @@
     "away": "frosinone u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/monopoli-u19-vs-frosinone-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/monopoli-u19-vs-frosinone-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -992,12 +1145,12 @@
     "away": "renate u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/sampdoria-u19-vs-renate-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/sampdoria-u19-vs-renate-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1006,12 +1159,12 @@
     "away": "padova u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/sudtirol-u19-vs-padova-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/sudtirol-u19-vs-padova-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1020,12 +1173,12 @@
     "away": "modena u19",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/vicenza-u19-vs-modena-u19-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/vicenza-u19-vs-modena-u19-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1034,12 +1187,12 @@
     "away": "cittadella vis modena",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/arconatese-vs-cittadella-vis-modena-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/arconatese-vs-cittadella-vis-modena-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1048,12 +1201,12 @@
     "away": "venda",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/cape-town-city-vs-venda-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/cape-town-city-vs-venda-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1062,12 +1215,12 @@
     "away": "hope fc",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/leicesterford-city-vs-hope-fc-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/leicesterford-city-vs-hope-fc-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1076,12 +1229,12 @@
     "away": "lerumo lions",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/magesi-vs-lerumo-lions-luc-2030-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/magesi-vs-lerumo-lions-luc-2030-ngay-28-11-2026/"
       }
     ]
   },
@@ -1090,12 +1243,12 @@
     "away": "zaglebie",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:45:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/widzew-lodz-vs-zaglebie-luc-2045-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/widzew-lodz-vs-zaglebie-luc-2045-ngay-28-11-2026/"
       }
     ]
   },
@@ -1104,12 +1257,12 @@
     "away": "sanat naft",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:45:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/esteghlal-f-c-vs-sanat-naft-luc-2045-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/esteghlal-f-c-vs-sanat-naft-luc-2045-ngay-28-11-2026/"
       }
     ]
   },
@@ -1118,12 +1271,12 @@
     "away": "al minaa",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:45:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/al-talaba-vs-al-minaa-luc-2045-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/al-talaba-vs-al-minaa-luc-2045-ngay-28-11-2026/"
       }
     ]
   },
@@ -1132,12 +1285,12 @@
     "away": "sur club",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T20:50:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/oman-club-vs-sur-club-luc-2050-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/oman-club-vs-sur-club-luc-2050-ngay-28-11-2026/"
       }
     ]
   },
@@ -1146,12 +1299,12 @@
     "away": "sigma olomouc",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/mlada-boleslav-vs-sigma-olomouc-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/mlada-boleslav-vs-sigma-olomouc-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1160,12 +1313,12 @@
     "away": "liberec",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/teplice-vs-liberec-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/teplice-vs-liberec-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1174,12 +1327,12 @@
     "away": "entella",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/ascoli-vs-entella-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/ascoli-vs-entella-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1188,12 +1341,12 @@
     "away": "juve stabia",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/carrarese-vs-juve-stabia-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/carrarese-vs-juve-stabia-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1202,12 +1355,12 @@
     "away": "verona",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/empoli-vs-verona-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/empoli-vs-verona-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1216,12 +1369,12 @@
     "away": "nassaji mazandaran",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/sepahan-vs-nassaji-mazandaran-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/sepahan-vs-nassaji-mazandaran-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1230,12 +1383,12 @@
     "away": "mumbai city",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/chennaiyin-vs-mumbai-city-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/chennaiyin-vs-mumbai-city-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1244,12 +1397,12 @@
     "away": "amiens",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/epinal-vs-amiens-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/epinal-vs-amiens-luc-2100-ngay-28-11-2026/"
       }
     ]
   },
@@ -1258,166 +1411,12 @@
     "away": "slaven belupo",
     "league": "Tong hop",
     "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/lok-zagreb-vs-slaven-belupo-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "bravo",
-    "away": "aluminij",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/bravo-vs-aluminij-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "chaves",
-    "away": "tondela",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/chaves-vs-tondela-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "tsc",
-    "away": "napredak",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/tsc-vs-napredak-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "crusaders",
-    "away": "linfield",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/crusaders-vs-linfield-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "ijsselmeervogels",
-    "away": "jong sparta rotterdam",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/ijsselmeervogels-vs-jong-sparta-rotterdam-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "kloetinge",
-    "away": "jong almere city",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/kloetinge-vs-jong-almere-city-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "quick boys",
-    "away": "de treffers",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/quick-boys-vs-de-treffers-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "raalte",
-    "away": "hoek",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/raalte-vs-hoek-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "buckley",
-    "away": "llanuwchllyn",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/buckley-vs-llanuwchllyn-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "newtown",
-    "away": "holyhead",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/newtown-vs-holyhead-luc-2100-ngay-28-11-2026/"
-      }
-    ]
-  },
-  {
-    "home": "rhyl",
-    "away": "gresford",
-    "league": "Tong hop",
-    "kickoffISO": "2026-11-28T21:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolives33.com/truc-tiep/rhyl-vs-gresford-luc-2100-ngay-28-11-2026/"
+        "url": "https://socolivemusic.com/truc-tiep/lok-zagreb-vs-slaven-belupo-luc-2100-ngay-28-11-2026/"
       }
     ]
   }

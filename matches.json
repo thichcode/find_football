@@ -1,1120 +1,960 @@
 [
   {
-    "home": "ac milan",
-    "away": "parma",
+    "home": "da nang",
+    "away": "viettel",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:45:00+07:00",
+    "kickoffISO": "2026-12-07T18:00:00+07:00",
     "isLive": true,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV MIL",
-        "url": "https://socolivetv.gdn/truc-tiep/ac-milan-vs-parma-luc-0245-ngay-07-12-2026/"
+        "label": "BLV DN",
+        "url": "https://socolivetv.gdn/truc-tiep/da-nang-vs-viettel-luc-1800-ngay-07-12-2026/"
       }
     ],
-    "blv": "MIL"
+    "blv": "DN"
   },
   {
-    "home": "marseille",
-    "away": "nice",
+    "home": "venezia",
+    "away": "sassuolo",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:45:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "BLV MAR",
-        "url": "https://socolivetv.gdn/truc-tiep/marseille-vs-nice-luc-0245-ngay-07-12-2026/"
-      }
-    ],
-    "blv": "MAR"
-  },
-  {
-    "home": "atl madrid",
-    "away": "betis",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "BLV AM",
-        "url": "https://socolivetv.gdn/truc-tiep/atl-madrid-vs-betis-luc-0300-ngay-07-12-2026/"
-      }
-    ],
-    "blv": "AM"
-  },
-  {
-    "home": "horsens",
-    "away": "fc copenhagen",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T00:00:00+07:00",
+    "kickoffISO": "2026-12-08T00:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV HOR",
-        "url": "https://socolivetv.gdn/truc-tiep/horsens-vs-fc-copenhagen-luc-0000-ngay-07-12-2026/"
+        "label": "BLV VEN",
+        "url": "https://socolivetv.gdn/truc-tiep/venezia-vs-sassuolo-luc-0030-ngay-08-12-2026/"
       }
     ],
-    "blv": "HOR"
+    "blv": "VEN"
   },
   {
-    "home": "conquense",
-    "away": "san sebastian reyes",
+    "home": "fiorentina",
+    "away": "cagliari",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T00:00:00+07:00",
+    "kickoffISO": "2026-12-08T02:45:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV CON",
-        "url": "https://socolivetv.gdn/truc-tiep/conquense-vs-san-sebastian-reyes-luc-0000-ngay-07-12-2026/"
+        "label": "BLV FIO",
+        "url": "https://socolivetv.gdn/truc-tiep/fiorentina-vs-cagliari-luc-0245-ngay-08-12-2026/"
       }
     ],
-    "blv": "CON"
+    "blv": "FIO"
   },
   {
-    "home": "osasuna b",
-    "away": "terrassa",
+    "home": "sevilla",
+    "away": "malaga",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T00:30:00+07:00",
+    "kickoffISO": "2026-12-08T03:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV OB",
-        "url": "https://socolivetv.gdn/truc-tiep/osasuna-b-vs-terrassa-luc-0030-ngay-07-12-2026/"
+        "label": "BLV SEV",
+        "url": "https://socolivetv.gdn/truc-tiep/sevilla-vs-malaga-luc-0300-ngay-08-12-2026/"
       }
     ],
-    "blv": "OB"
+    "blv": "SEV"
   },
   {
-    "home": "hamkam",
-    "away": "sandefjord",
+    "home": "viking",
+    "away": "feyenoord",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T01:15:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-09T00:45:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV HAM",
-        "url": "https://socolivetv.gdn/truc-tiep/hamkam-vs-sandefjord-luc-0115-ngay-07-12-2026/"
+        "label": "BLV VIK",
+        "url": "https://socolivetv.gdn/truc-tiep/viking-vs-feyenoord-luc-0045-ngay-09-12-2026/"
       }
     ],
-    "blv": "HAM"
+    "blv": "VIK"
   },
   {
-    "home": "anderlecht u23",
-    "away": "dender",
+    "home": "villarreal",
+    "away": "sabah fc",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T01:15:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-09T00:45:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV AU",
-        "url": "https://socolivetv.gdn/truc-tiep/anderlecht-u23-vs-dender-luc-0115-ngay-07-12-2026/"
+        "label": "BLV VIL",
+        "url": "https://socolivetv.gdn/truc-tiep/villarreal-vs-sabah-fc-luc-0045-ngay-09-12-2026/"
       }
     ],
-    "blv": "AU"
+    "blv": "VIL"
   },
   {
-    "home": "beitar jerusalem",
-    "away": "h beer sheva",
+    "home": "aek athens",
+    "away": "galatasaray",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T01:30:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "BLV BJ",
-        "url": "https://socolivetv.gdn/truc-tiep/beitar-jerusalem-vs-h-beer-sheva-luc-0130-ngay-07-12-2026/"
-      }
-    ],
-    "blv": "BJ"
-  },
-  {
-    "home": "entella",
-    "away": "empoli",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T01:30:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "BLV ENT",
-        "url": "https://socolivetv.gdn/truc-tiep/entella-vs-empoli-luc-0130-ngay-07-12-2026/"
-      }
-    ],
-    "blv": "ENT"
-  },
-  {
-    "home": "alemannia aachen",
-    "away": "tsv havelse",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T01:30:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-09T03:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "BLV AA",
-        "url": "https://socolivetv.gdn/truc-tiep/alemannia-aachen-vs-tsv-havelse-luc-0130-ngay-07-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/aek-athens-vs-galatasaray-luc-0300-ngay-09-12-2026/"
       }
     ],
     "blv": "AA"
   },
   {
-    "home": "nouadhibou",
-    "away": "esperance tunis",
+    "home": "as roma",
+    "away": "sporting cp",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:00:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-09T03:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV NOU",
-        "url": "https://socolivetv.gdn/truc-tiep/nouadhibou-vs-esperance-tunis-luc-0200-ngay-07-12-2026/"
+        "label": "BLV ROM",
+        "url": "https://socolivetv.gdn/truc-tiep/as-roma-vs-sporting-cp-luc-0300-ngay-09-12-2026/"
       }
     ],
-    "blv": "NOU"
+    "blv": "ROM"
   },
   {
-    "home": "dep cuenca",
-    "away": "delfin",
+    "home": "aston villa",
+    "away": "psg",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:00:00+07:00",
+    "kickoffISO": "2026-12-09T03:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "BLV AV",
+        "url": "https://socolivetv.gdn/truc-tiep/aston-villa-vs-psg-luc-0300-ngay-09-12-2026/"
+      }
+    ],
+    "blv": "AV"
+  },
+  {
+    "home": "barcelona",
+    "away": "manchester city",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-09T03:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "BLV BAR",
+        "url": "https://socolivetv.gdn/truc-tiep/barcelona-vs-manchester-city-luc-0300-ngay-09-12-2026/"
+      }
+    ],
+    "blv": "BAR"
+  },
+  {
+    "home": "bayern munich",
+    "away": "slavia prague",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-09T03:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "BLV BM",
+        "url": "https://socolivetv.gdn/truc-tiep/bayern-munich-vs-slavia-prague-luc-0300-ngay-09-12-2026/"
+      }
+    ],
+    "blv": "BM"
+  },
+  {
+    "home": "manchester utd",
+    "away": "rb leipzig",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-09T03:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "BLV MU",
+        "url": "https://socolivetv.gdn/truc-tiep/manchester-utd-vs-rb-leipzig-luc-0300-ngay-09-12-2026/"
+      }
+    ],
+    "blv": "MU"
+  },
+  {
+    "home": "persiku kudus",
+    "away": "sumsel united",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-07T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "BLV 90+'",
+        "url": "https://socolivetv.gdn/truc-tiep/persiku-kudus-vs-sumsel-united-luc-1530-ngay-07-12-2026/"
+      }
+    ],
+    "blv": "90+'"
+  },
+  {
+    "home": "karakopru",
+    "away": "erciyes 38",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-07T17:00:00+07:00",
     "isLive": true,
     "source": "socolive",
     "links": [
       {
         "label": "BLV HT",
-        "url": "https://socolivetv.gdn/truc-tiep/dep-cuenca-vs-delfin-luc-0200-ngay-07-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/karakopru-vs-erciyes-38-luc-1700-ngay-07-12-2026/"
       }
     ],
     "blv": "HT"
   },
   {
-    "home": "tecnico u",
-    "away": "orense",
+    "home": "araz",
+    "away": "qarabag",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:00:00+07:00",
+    "kickoffISO": "2026-12-07T17:30:00+07:00",
     "isLive": true,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/tecnico-u-vs-orense-luc-0200-ngay-07-12-2026/"
+        "label": "BLV 30'",
+        "url": "https://socolivetv.gdn/truc-tiep/araz-vs-qarabag-luc-1730-ngay-07-12-2026/"
       }
-    ]
+    ],
+    "blv": "30'"
   },
   {
-    "home": "gremio",
-    "away": "palmeiras",
+    "home": "bucaramanga",
+    "away": "millonarios",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:00:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/gremio-vs-palmeiras-luc-0200-ngay-07-12-2026/"
+        "label": "BLV FT",
+        "url": "https://socolivetv.gdn/truc-tiep/bucaramanga-vs-millonarios-luc-0700-ngay-06-12-2026/"
       }
-    ]
+    ],
+    "blv": "FT"
   },
   {
-    "home": "ordino",
-    "away": "carroi",
+    "home": "dep cali",
+    "away": "america de cali",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:00:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/ordino-vs-carroi-luc-0200-ngay-07-12-2026/"
+        "label": "BLV FT",
+        "url": "https://socolivetv.gdn/truc-tiep/dep-cali-vs-america-de-cali-luc-0700-ngay-06-12-2026/"
       }
-    ]
+    ],
+    "blv": "FT"
   },
   {
-    "home": "pontevedra",
-    "away": "unionistas",
+    "home": "coronie boys",
+    "away": "notch",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:30:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/pontevedra-vs-unionistas-luc-0230-ngay-07-12-2026/"
+        "label": "BLV FT",
+        "url": "https://socolivetv.gdn/truc-tiep/coronie-boys-vs-notch-luc-0700-ngay-06-12-2026/"
       }
-    ]
+    ],
+    "blv": "FT"
   },
   {
-    "home": "ud ibiza",
-    "away": "gimnastic",
+    "home": "mount pleasant jam",
+    "away": "portmore jam",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T02:30:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/ud-ibiza-vs-gimnastic-luc-0230-ngay-07-12-2026/"
+        "label": "BLV FT",
+        "url": "https://socolivetv.gdn/truc-tiep/mount-pleasant-jam-vs-portmore-jam-luc-0700-ngay-06-12-2026/"
       }
-    ]
+    ],
+    "blv": "FT"
   },
   {
-    "home": "girona",
-    "away": "valladolid",
+    "home": "inter santa tecla",
+    "away": "luis angel firpo",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/girona-vs-valladolid-luc-0300-ngay-07-12-2026/"
+        "label": "BLV FT",
+        "url": "https://socolivetv.gdn/truc-tiep/inter-santa-tecla-vs-luis-angel-firpo-luc-0700-ngay-06-12-2026/"
       }
-    ]
+    ],
+    "blv": "FT"
   },
   {
-    "home": "fus rabat",
-    "away": "ir tanger",
+    "home": "nacional",
+    "away": "juventud",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
+    "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/fus-rabat-vs-ir-tanger-luc-0300-ngay-07-12-2026/"
+        "label": "BLV FT",
+        "url": "https://socolivetv.gdn/truc-tiep/nacional-vs-juventud-luc-0700-ngay-06-12-2026/"
       }
-    ]
+    ],
+    "blv": "FT"
   },
   {
-    "home": "mafra",
-    "away": "atletico cp",
+    "home": "managua fc",
+    "away": "unan managua",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/mafra-vs-atletico-cp-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "arsenal sarandi",
-    "away": "deportivo armenio",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/arsenal-sarandi-vs-deportivo-armenio-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "always ready",
-    "away": "gv san jose",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/always-ready-vs-gv-san-jose-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "bolivar",
-    "away": "aurora",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/bolivar-vs-aurora-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "guabira",
-    "away": "academia del balompie",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/guabira-vs-academia-del-balompie-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "montego bay",
-    "away": "treasure beach",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/montego-bay-vs-treasure-beach-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "tivoli",
-    "away": "waterhouse",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/tivoli-vs-waterhouse-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "tru juice",
-    "away": "arnett gardens",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-07T03:00:00+07:00",
-    "isLive": true,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/tru-juice-vs-arnett-gardens-luc-0300-ngay-07-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "carolina ascent w",
-    "away": "lexington w",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-05T07:00:00+07:00",
+    "kickoffISO": "2026-12-06T07:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/carolina-ascent-w-vs-lexington-w-luc-0700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/managua-fc-vs-unan-managua-luc-0700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "central fc",
-    "away": "point fortin",
+    "home": "new england revolution",
+    "away": "columbus crew",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T07:00:00+07:00",
+    "kickoffISO": "2026-12-06T07:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/central-fc-vs-point-fortin-luc-0700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/new-england-revolution-vs-columbus-crew-luc-0730-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "defence force",
-    "away": "san juan jabloteh",
+    "home": "sporting",
+    "away": "racing club aruba",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T07:00:00+07:00",
+    "kickoffISO": "2026-12-06T07:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/defence-force-vs-san-juan-jabloteh-luc-0700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/sporting-vs-racing-club-aruba-luc-0730-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "bubali",
-    "away": "deportivo nacional",
+    "home": "auckland city",
+    "away": "ferrymead bays",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T07:30:00+07:00",
+    "kickoffISO": "2026-12-06T08:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/bubali-vs-deportivo-nacional-luc-0730-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/auckland-city-vs-ferrymead-bays-luc-0800-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "u de deportes",
-    "away": "sport huancayo",
+    "home": "eastern suburbs",
+    "away": "auckland fc 2",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T08:30:00+07:00",
+    "kickoffISO": "2026-12-06T08:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/u-de-deportes-vs-sport-huancayo-luc-0830-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/eastern-suburbs-vs-auckland-fc-2-luc-0800-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "chiba",
-    "away": "kashima antlers",
+    "home": "miramar",
+    "away": "wellington phoenix 2",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T11:00:00+07:00",
+    "kickoffISO": "2026-12-06T08:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/chiba-vs-kashima-antlers-luc-1100-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/miramar-vs-wellington-phoenix-2-luc-0800-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "broadmeadow",
-    "away": "south melbourne",
+    "home": "wellington olympic",
+    "away": "napier city",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T11:00:00+07:00",
+    "kickoffISO": "2026-12-06T08:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/broadmeadow-vs-south-melbourne-luc-1100-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/wellington-olympic-vs-napier-city-luc-0800-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "urawa reds",
-    "away": "nagoya grampus",
+    "home": "motagua",
+    "away": "upnfm",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T08:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/urawa-reds-vs-nagoya-grampus-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/motagua-vs-upnfm-luc-0800-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "verdy",
-    "away": "kyoto",
+    "home": "auckland united",
+    "away": "birkenhead",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T08:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/verdy-vs-kyoto-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/auckland-united-vs-birkenhead-luc-0830-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "anyang",
-    "away": "gwangju fc",
+    "home": "wellington phoenix",
+    "away": "adelaide united",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T09:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/anyang-vs-gwangju-fc-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/wellington-phoenix-vs-adelaide-united-luc-0900-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "gimcheon sangmu",
-    "away": "pohang",
+    "home": "fas",
+    "away": "metapan",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T09:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/gimcheon-sangmu-vs-pohang-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/fas-vs-metapan-luc-0900-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "jeju sk",
-    "away": "bucheon fc 1995",
+    "home": "cruz azul",
+    "away": "toluca",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T10:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/jeju-sk-vs-bucheon-fc-1995-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/cruz-azul-vs-toluca-luc-1000-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "gifu",
-    "away": "reilac shiga",
+    "home": "nagano",
+    "away": "kanazawa",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T11:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/gifu-vs-reilac-shiga-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/nagano-vs-kanazawa-luc-1100-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "giravanz kitakyushu",
-    "away": "tochigi sc",
+    "home": "montedio yamagata",
+    "away": "iwaki",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T11:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/giravanz-kitakyushu-vs-tochigi-sc-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/montedio-yamagata-vs-iwaki-luc-1100-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "sagamihara",
-    "away": "kusatsu",
+    "home": "sanfrecce hiroshima",
+    "away": "vissel kobe",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/sagamihara-vs-kusatsu-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/sanfrecce-hiroshima-vs-vissel-kobe-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "yamaga",
-    "away": "kochi united",
+    "home": "daejeon",
+    "away": "ulsan hd",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/yamaga-vs-kochi-united-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/daejeon-vs-ulsan-hd-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "fujieda myfc",
-    "away": "blaublitz",
+    "home": "gangwon",
+    "away": "seoul",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/fujieda-myfc-vs-blaublitz-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/gangwon-vs-seoul-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "hokkaido consadole sapporo",
-    "away": "albirex niigata",
+    "home": "jeonbuk",
+    "away": "incheon",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/hokkaido-consadole-sapporo-vs-albirex-niigata-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/jeonbuk-vs-incheon-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "kofu",
-    "away": "sagan tosu",
+    "home": "ehime",
+    "away": "ryukyu",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/kofu-vs-sagan-tosu-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/ehime-vs-ryukyu-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "tochigi city",
-    "away": "tegevajaro miyazaki",
+    "home": "gainare tottori",
+    "away": "kagoshima utd",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/tochigi-city-vs-tegevajaro-miyazaki-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/gainare-tottori-vs-kagoshima-utd-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "tokushima",
-    "away": "iwata",
+    "home": "nara club",
+    "away": "osaka",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/tokushima-vs-iwata-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/nara-club-vs-osaka-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "yokohama fc",
-    "away": "vanraure",
+    "home": "renofa yamaguchi",
+    "away": "kumamoto",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T12:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/yokohama-fc-vs-vanraure-luc-1200-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/renofa-yamaguchi-vs-kumamoto-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "cerezo osaka",
-    "away": "mito",
+    "home": "toyama",
+    "away": "omiya ardija",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T13:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/cerezo-osaka-vs-mito-luc-1300-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/toyama-vs-omiya-ardija-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "v varen nagasaki",
-    "away": "shimizu s pulse",
+    "home": "vegalta sendai",
+    "away": "shonan bellmare",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T13:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/v-varen-nagasaki-vs-shimizu-s-pulse-luc-1300-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/vegalta-sendai-vs-shonan-bellmare-luc-1200-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "japan w",
-    "away": "brazil w",
+    "home": "kamatamare",
+    "away": "fukushima utd",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T13:00:00+07:00",
+    "kickoffISO": "2026-12-06T12:50:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/japan-w-vs-brazil-w-luc-1300-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/kamatamare-vs-fukushima-utd-luc-1250-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "lee man warriors",
-    "away": "eastern district",
+    "home": "gamba osaka",
+    "away": "yokohama f marinos",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T14:00:00+07:00",
+    "kickoffISO": "2026-12-06T13:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/lee-man-warriors-vs-eastern-district-luc-1400-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/gamba-osaka-vs-yokohama-f-marinos-luc-1300-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "seoul e land",
-    "away": "daegu",
+    "home": "sydney fc",
+    "away": "melbourne victory",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T14:30:00+07:00",
+    "kickoffISO": "2026-12-06T13:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/seoul-e-land-vs-daegu-luc-1430-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/sydney-fc-vs-melbourne-victory-luc-1300-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "davao aguilas",
-    "away": "cebu fc",
+    "home": "imabari",
+    "away": "oita trinita",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:00:00+07:00",
+    "kickoffISO": "2026-12-06T13:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/davao-aguilas-vs-cebu-fc-luc-1500-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/imabari-vs-oita-trinita-luc-1300-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "golden arrows u23",
-    "away": "milford fc u23",
+    "home": "kashiwa reysol",
+    "away": "avispa fukuoka",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:00:00+07:00",
+    "kickoffISO": "2026-12-06T14:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/golden-arrows-u23-vs-milford-fc-u23-luc-1500-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/kashiwa-reysol-vs-avispa-fukuoka-luc-1400-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "kruger united u23",
-    "away": "stellenbosch u23",
+    "home": "machida",
+    "away": "okayama",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:00:00+07:00",
+    "kickoffISO": "2026-12-06T14:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/kruger-united-u23-vs-stellenbosch-u23-luc-1500-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/machida-vs-okayama-luc-1400-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "gb fc",
-    "away": "ezra",
+    "home": "hang yuen",
+    "away": "tatung",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:00:00+07:00",
+    "kickoffISO": "2026-12-06T14:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/gb-fc-vs-ezra-luc-1500-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/hang-yuen-vs-tatung-luc-1400-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "savannakhet",
-    "away": "salavan united",
+    "home": "hong kong fc",
+    "away": "hong kong rangers",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:00:00+07:00",
+    "kickoffISO": "2026-12-06T14:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/savannakhet-vs-salavan-united-luc-1500-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/hong-kong-fc-vs-hong-kong-rangers-luc-1400-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "lcs",
-    "away": "lioli",
+    "home": "taipower",
+    "away": "taichung rock",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:00:00+07:00",
+    "kickoffISO": "2026-12-06T14:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/lcs-vs-lioli-luc-1500-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/taipower-vs-taichung-rock-luc-1430-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "persijap jepara",
-    "away": "arema fc",
+    "home": "marumo gallants u23",
+    "away": "chippa utd u23",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/persijap-jepara-vs-arema-fc-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/marumo-gallants-u23-vs-chippa-utd-u23-luc-1500-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "lam dong",
-    "away": "hung yen",
+    "home": "richards bay u23",
+    "away": "siwelele u23",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/lam-dong-vs-hung-yen-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/richards-bay-u23-vs-siwelele-u23-luc-1500-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "abahani limited",
-    "away": "bashundara kings",
+    "home": "sekhukhune u23",
+    "away": "ts galaxy u23",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/abahani-limited-vs-bashundara-kings-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/sekhukhune-u23-vs-ts-galaxy-u23-luc-1500-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "brothers u",
-    "away": "arambagh",
+    "home": "bis",
+    "away": "luang prabang united",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/brothers-u-vs-arambagh-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/bis-vs-luang-prabang-united-luc-1500-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "fortis",
-    "away": "dhaka wanderers",
+    "home": "champasak avenir",
+    "away": "chanthabouly",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/fortis-vs-dhaka-wanderers-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/champasak-avenir-vs-chanthabouly-luc-1500-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "pwd sports club",
-    "away": "fakirerpool ymc",
+    "home": "lao army fc",
+    "away": "oudomxay entremets",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/pwd-sports-club-vs-fakirerpool-ymc-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/lao-army-fc-vs-oudomxay-entremets-luc-1500-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "rahmatgonj mfs",
-    "away": "city club",
+    "home": "persebaya",
+    "away": "persib bandung",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/rahmatgonj-mfs-vs-city-club-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/persebaya-vs-persib-bandung-luc-1530-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "fardu",
-    "away": "olimpik mobiuz",
+    "home": "psbs biak numfor",
+    "away": "de red",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:30:00+07:00",
+    "kickoffISO": "2026-12-06T15:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/fardu-vs-olimpik-mobiuz-luc-1530-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/psbs-biak-numfor-vs-de-red-luc-1530-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "ws wanderers",
-    "away": "perth glory",
+    "home": "deltras sidoarjo",
+    "away": "persipura jayapura",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:40:00+07:00",
+    "kickoffISO": "2026-12-06T15:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/ws-wanderers-vs-perth-glory-luc-1540-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/deltras-sidoarjo-vs-persipura-jayapura-luc-1530-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "penang",
-    "away": "star city",
+    "home": "psms medan",
+    "away": "adhyaksa bekasi",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T15:45:00+07:00",
+    "kickoffISO": "2026-12-06T15:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/penang-vs-star-city-luc-1545-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/psms-medan-vs-adhyaksa-bekasi-luc-1530-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "sabah",
-    "away": "melaka fc",
+    "home": "semen padang",
+    "away": "persikad depok",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
+    "kickoffISO": "2026-12-06T15:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/sabah-vs-melaka-fc-luc-1600-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/semen-padang-vs-persikad-depok-luc-1530-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "cetatea suceava",
-    "away": "afumati",
+    "home": "yenisey",
+    "away": "ural",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
+    "kickoffISO": "2026-12-06T16:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/cetatea-suceava-vs-afumati-luc-1600-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/yenisey-vs-ural-luc-1600-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "csc dumbravita",
-    "away": "metalul buzau",
+    "home": "pallixouriakos",
+    "away": "plataria",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
+    "kickoffISO": "2026-12-06T16:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/csc-dumbravita-vs-metalul-buzau-luc-1600-ngay-05-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "csm resita",
-    "away": "cs din bucuresti",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
-    "isLive": false,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/csm-resita-vs-cs-din-bucuresti-luc-1600-ngay-05-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "csm slatina",
-    "away": "fc hermannstadt",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
-    "isLive": false,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/csm-slatina-vs-fc-hermannstadt-luc-1600-ngay-05-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "fc bihor",
-    "away": "metaloglobus bucharest",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
-    "isLive": false,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/fc-bihor-vs-metaloglobus-bucharest-luc-1600-ngay-05-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "ramnicu valcea",
-    "away": "selimbar",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
-    "isLive": false,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/ramnicu-valcea-vs-selimbar-luc-1600-ngay-05-12-2026/"
-      }
-    ]
-  },
-  {
-    "home": "stefanesti",
-    "away": "fc asa tg mures",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
-    "isLive": false,
-    "source": "socolive",
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/stefanesti-vs-fc-asa-tg-mures-luc-1600-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/pallixouriakos-vs-plataria-luc-1600-ngay-06-12-2026/"
       }
     ]
   },
@@ -1122,296 +962,462 @@
     "home": "myawady",
     "away": "ayeyawady",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
+    "kickoffISO": "2026-12-06T16:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/myawady-vs-ayeyawady-luc-1600-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/myawady-vs-ayeyawady-luc-1600-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "konyaspor u19",
-    "away": "gaziantep u19",
+    "home": "mykonos",
+    "away": "acharnaikos",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:00:00+07:00",
+    "kickoffISO": "2026-12-06T16:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/konyaspor-u19-vs-gaziantep-u19-luc-1600-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/mykonos-vs-acharnaikos-luc-1600-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "fiorentina u20",
-    "away": "cagliari u20",
+    "home": "austria vienna",
+    "away": "admira",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:30:00+07:00",
+    "kickoffISO": "2026-12-06T16:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/fiorentina-u20-vs-cagliari-u20-luc-1630-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/austria-vienna-vs-admira-luc-1630-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "sagaing utd",
-    "away": "hantharwady utd",
+    "home": "yadanarbon",
+    "away": "shan utd",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T16:30:00+07:00",
+    "kickoffISO": "2026-12-06T16:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/sagaing-utd-vs-hantharwady-utd-luc-1630-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/yadanarbon-vs-shan-utd-luc-1630-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "akron togliatti",
-    "away": "orenburg",
+    "home": "termez surkhon",
+    "away": "kokand 1912",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T16:30:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/akron-togliatti-vs-orenburg-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/termez-surkhon-vs-kokand-1912-luc-1630-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "slutsk",
-    "away": "arsenal dzerzhinsk",
+    "home": "hebc hamburg",
+    "away": "wandsbeker concordia",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T16:45:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/slutsk-vs-arsenal-dzerzhinsk-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/hebc-hamburg-vs-wandsbeker-concordia-luc-1645-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "ilicitano",
-    "away": "real murcia b",
+    "home": "ac milan u20",
+    "away": "genoa u20",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/ilicitano-vs-real-murcia-b-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/ac-milan-u20-vs-genoa-u20-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "como u20",
-    "away": "lazio u20",
+    "home": "lecce u20",
+    "away": "albinoleffe u20",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/como-u20-vs-lazio-u20-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/lecce-u20-vs-albinoleffe-u20-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "bochum u19",
-    "away": "viktoria koln u19",
+    "home": "cottbus u19",
+    "away": "hertha u19",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/bochum-u19-vs-viktoria-koln-u19-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/cottbus-u19-vs-hertha-u19-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "nurnberg u19",
-    "away": "rb leipzig u19",
+    "home": "dusseldorf u19",
+    "away": "schalke u19",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/nurnberg-u19-vs-rb-leipzig-u19-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/dusseldorf-u19-vs-schalke-u19-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "duzcespor",
-    "away": "amasyaspor",
+    "home": "elversberg u19",
+    "away": "saarbrucken u19",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/duzcespor-vs-amasyaspor-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/elversberg-u19-vs-saarbrucken-u19-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "galata",
-    "away": "karabuk idmanyurdu",
+    "home": "mainz u19",
+    "away": "darmstadt u19",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/galata-vs-karabuk-idmanyurdu-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/mainz-u19-vs-darmstadt-u19-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "alanya 1221",
-    "away": "bucaspor 1928",
+    "home": "oberhausen u19",
+    "away": "duisburg u19",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/alanya-1221-vs-bucaspor-1928-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/oberhausen-u19-vs-duisburg-u19-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "kepez bld",
-    "away": "bursa yildirimspor",
+    "home": "fc chernihiv",
+    "away": "kolos kovalivka 2",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/kepez-bld-vs-bursa-yildirimspor-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/fc-chernihiv-vs-kolos-kovalivka-2-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "adana demirspor",
-    "away": "corluspor",
+    "home": "fatsa bld",
+    "away": "golcukspor",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/adana-demirspor-vs-corluspor-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/fatsa-bld-vs-golcukspor-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "aksaray bld",
-    "away": "sanliurfaspor",
+    "home": "pazarspor",
+    "away": "yesil yalova fk",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/aksaray-bld-vs-sanliurfaspor-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/pazarspor-vs-yesil-yalova-fk-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "inegol kafkas",
-    "away": "elazigspor",
+    "home": "tokat",
+    "away": "karadeniz eregli",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T17:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
         "label": "Link 1",
-        "url": "https://socolivetv.gdn/truc-tiep/inegol-kafkas-vs-elazigspor-luc-1700-ngay-05-12-2026/"
+        "url": "https://socolivetv.gdn/truc-tiep/tokat-vs-karadeniz-eregli-luc-1700-ngay-06-12-2026/"
       }
     ]
   },
   {
-    "home": "Viet Nam",
-    "away": "Thai Lan",
-    "kickoffISO": "2026-09-06T19:30:00+07:00",
-    "league": "AFF Cup",
-    "links": [
-      {
-        "label": "Link dự phòng",
-        "url": "https://example.com/vn-vs-thai"
-      }
-    ],
-    "isLive": false
-  },
-  {
-    "home": "manchester united",
-    "away": "coventry city",
+    "home": "zonguldak",
+    "away": "orduspor 1967",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T22:00:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV ROY",
-        "url": "https://socolivetv.gdn/truc-tiep/manchester-united-vs-coventry-city-luc-2200-ngay-05-12-2026/"
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/zonguldak-vs-orduspor-1967-luc-1700-ngay-06-12-2026/"
       }
-    ],
-    "blv": "ROY"
+    ]
   },
   {
-    "home": "nottingham forest",
-    "away": "brighton",
+    "home": "eskisehir anadolu",
+    "away": "altay",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-06T00:30:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV MAX",
-        "url": "https://socolivetv.gdn/truc-tiep/nottingham-forest-vs-brighton-luc-0030-ngay-06-12-2026/"
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/eskisehir-anadolu-vs-altay-luc-1700-ngay-06-12-2026/"
       }
-    ],
-    "blv": "MAX"
+    ]
   },
   {
-    "home": "willem ii",
-    "away": "feyenoord",
+    "home": "adana adaletgucu",
+    "away": "yeni mersin idmanyurdu",
     "league": "Tong hop",
-    "kickoffISO": "2026-12-05T22:30:00+07:00",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
     "isLive": false,
     "source": "socolive",
     "links": [
       {
-        "label": "BLV TONI",
-        "url": "https://socolivetv.gdn/truc-tiep/willem-ii-vs-feyenoord-luc-2230-ngay-05-12-2026/"
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/adana-adaletgucu-vs-yeni-mersin-idmanyurdu-luc-1700-ngay-06-12-2026/"
       }
-    ],
-    "blv": "TONI"
+    ]
+  },
+  {
+    "home": "bitlis 1916",
+    "away": "yozgat",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/bitlis-1916-vs-yozgat-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "karaman",
+    "away": "osmaniyespor",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/karaman-vs-osmaniyespor-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "kirsehir sk",
+    "away": "kirikkale fk",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/kirsehir-sk-vs-kirikkale-fk-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "mazidagi",
+    "away": "malatya",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/mazidagi-vs-malatya-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "nigde bld",
+    "away": "diyarbekirspor",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/nigde-bld-vs-diyarbekirspor-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "silifke",
+    "away": "adanaspor as",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/silifke-vs-adanaspor-as-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "yeni malatyaspor",
+    "away": "agri 1970",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/yeni-malatyaspor-vs-agri-1970-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "ankaraspor",
+    "away": "arnavutkoy bl",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/ankaraspor-vs-arnavutkoy-bl-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "guzide gebzespor",
+    "away": "aliaga",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/guzide-gebzespor-vs-aliaga-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "musspor",
+    "away": "isparta 32 spor",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/musspor-vs-isparta-32-spor-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "sebat spor kulubu",
+    "away": "hatayspor",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/sebat-spor-kulubu-vs-hatayspor-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "ankara demirspor",
+    "away": "serik spor",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/ankara-demirspor-vs-serik-spor-luc-1700-ngay-06-12-2026/"
+      }
+    ]
+  },
+  {
+    "home": "iskenderunspor",
+    "away": "trabzon fk",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-06T17:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolivetv.gdn/truc-tiep/iskenderunspor-vs-trabzon-fk-luc-1700-ngay-06-12-2026/"
+      }
+    ]
   }
 ]

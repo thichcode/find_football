@@ -2,6 +2,8 @@
 // Lệnh: /help /live /tomorrow /next /stats /web /fav /favs /crawl /cancel /resolve /debug /ai /ask
 // Resolver proxy qua Node (:8000 nội bộ). AI gọi OpenRouter trực tiếp.
 
+import { matchStatus, matchesQuery, matchDateGMT7, tomorrowGMT7 } from './lib/normalize.js';
+
 const MAX_MSG = 3800;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY || '';
@@ -26,19 +28,17 @@ function nowPlus(h = 0) {
   return Date.now() + h * 3600_000;
 }
 
-function isLiveMatch(m) {
-  const t = new Date(m.kickoffISO).getTime();
-  return !Number.isNaN(t) && t <= Date.now() && Date.now() - t < 2 * 3600_000;
+export function isLiveMatch(m) {
+  return matchStatus(m) === 'live';
+}
+export function isTomorrowMatch(m, nowMs = Date.now()) {
+  return matchDateGMT7(m && m.kickoffISO) === tomorrowGMT7(nowMs);
 }
 
 function upcoming(matches, limit = 5, needle = '') {
-  const n = needle.toLowerCase();
-  return matches
-    .filter((m) => {
-      const t = new Date(m.kickoffISO).getTime();
-      const ok = Number.isNaN(t) || t + 2 * 3600_000 >= Date.now();
-      return ok && (!n || `${m.home} ${m.away} ${m.league}`.toLowerCase().includes(n));
-    })
+  const now = Date.now();
+  return (matches || [])
+    .filter((m) => matchStatus(m, now) !== 'finished' && matchesQuery(m, needle))
     .sort((a, b) => new Date(a.kickoffISO) - new Date(b.kickoffISO))
     .slice(0, limit);
 }
@@ -130,6 +130,12 @@ const COMMANDS = [
   ['/ask <url>', 'AI phân tích video'],
 ];
 
+function handleCancel(chatId, send, onCancel) {
+  let cancelled = false;
+  try { cancelled = !!(onCancel && onCancel()); } catch {}
+  return send(chatId, cancelled ? '🛑 Đã huỷ crawl đang chạy.' : 'ℹ️ Không có crawl nào đang chạy.');
+}
+
 function handleHelp(chatId, send) {
   const lines = ['<b>📋 Danh sách lệnh:</b>\n'];
   for (const [cmd, desc] of COMMANDS) lines.push(`<code>${esc(cmd)}</code> — ${esc(desc)}`);
@@ -143,12 +149,8 @@ function handleLive(chatId, send, readMatches) {
 }
 
 function handleTomorrow(chatId, send, readMatches) {
-  const tomorrow = readMatches().filter((m) => {
-    const d = new Date(m.kickoffISO);
-    const now = new Date();
-    return d.getDate() === now.getDate() + 1 && d.getMonth() === now.getMonth();
-  });
-  return send(chatId, formatRows(tomorrow, `📅 <b>Ngày mai (${tomorrow.length}):</b>\n`));
+  const rows = readMatches().filter((m) => isTomorrowMatch(m));
+  return send(chatId, formatRows(rows, '📅 <b>Ngày mai (' + rows.length + '):</b>\n'));
 }
 
 function handleNext(chatId, send, readMatches, arg) {
@@ -255,19 +257,31 @@ async function aiChat(messages) {
   return j.choices?.[0]?.message?.content || j.error?.message || 'AI không trả lời.';
 }
 
-function buildMatchContext(readMatches) {
-  const matches = readMatches().slice(0, 30);
-  if (!matches.length) return 'Không có trận nào.';
-  return matches.map((m) => {
-    const t = timeStr(m.kickoffISO);
-    return `${m.home} vs ${m.away} (${m.league || '?'}) lúc ${t}`;
+function buildMatchContext(readMatches, arg = '') {
+  const now = Date.now();
+  const all = (readMatches() || [])
+    .filter((m) => matchStatus(m, now) !== 'finished')
+    .sort((a, b) => new Date(a.kickoffISO) - new Date(b.kickoffISO));
+  if (!all.length) return 'Không có trận nào sắp tới.';
+  let picked = all;
+  if (arg) {
+    const relevant = all.filter((m) => matchesQuery(m, arg));
+    if (relevant.length) {
+      const rest = all.filter((m) => !relevant.includes(m));
+      picked = [...relevant, ...rest];
+    }
+  }
+  return picked.slice(0, 30).map((m) => {
+    const st = matchStatus(m, now);
+    const tag = st === 'live' ? ' [ĐANG LIVE]' : st === 'unknown' ? ' [giờ chưa rõ]' : '';
+    return m.home + ' vs ' + m.away + ' (' + (m.league || '?') + ') lúc ' + timeStr(m.kickoffISO) + tag;
   }).join('\n');
 }
 
 async function handleAI(chatId, send, arg, readMatches) {
   if (!OPENROUTER_KEY) return send(chatId, 'Chưa set OPENROUTER_API_KEY.');
   if (!arg) return send(chatId, 'Cú pháp: <code>/ai câu hỏi</code>\nVí dụ: /ai MU đá trận nào sắp tới?');
-  const context = buildMatchContext(readMatches);
+  const context = buildMatchContext(readMatches, arg);
   const reply = await aiChat([
     { role: 'system', content: `Bạn là trợ lý bóng đá. Dữ liệu trận hiện tại:\n${context}\nTrả lời ngắn gọn bằng tiếng Việt.` },
     { role: 'user', content: arg },
@@ -283,7 +297,7 @@ async function handleAsk(chatId, send, arg, readMatches) {
     const r = await resolverFetch('/resolve', { url: arg });
     if (r.ok && r.resolved) videoInfo = r.resolved;
   } catch {}
-  const context = buildMatchContext(readMatches);
+  const context = buildMatchContext(readMatches, arg);
   const prompt = videoInfo
     ? `Video: ${videoInfo.title}\nURL: ${videoInfo.videoUrl}\nAuthor: ${videoInfo.author || '?'}\n\nDu lieu bong da hien co:\n${context}`
     : `URL: ${arg}\nResolve that bai. Du lieu bong da hien co:\n${context}`;
@@ -297,18 +311,17 @@ async function handleAsk(chatId, send, arg, readMatches) {
 // ── formatMatches (export cho test + dùng chung) ────────────────
 
 export function formatMatches(matches, q, limit = 8) {
-  const needle = String(q || '').trim().toLowerCase();
-  const rows = matches
-    .filter((m) => !needle || `${m.home} ${m.away} ${m.league}`.toLowerCase().includes(needle))
+  const rows = (matches || [])
+    .filter((m) => matchesQuery(m, q || ''))
     .sort((a, b) => new Date(a.kickoffISO) - new Date(b.kickoffISO))
     .slice(0, limit);
-  if (!rows.length) return 'Không có trận nào' + (needle ? ` cho "${q}"` : '') + '.';
+  if (!rows.length) return 'Không có trận nào' + (q ? ' cho "' + q + '"' : '') + '.';
   return formatRows(rows, '');
 }
 
 // ── main export ──────────────────────────────────────────────────
 
-export function startTelegram({ token, allowedChats = [], readMatches, onCrawl, onSniff }) {
+export function startTelegram({ token, allowedChats = [], readMatches, onCrawl, onSniff, onCancel }) {
   if (!token) {
     console.log('Telegram: chưa có TELEGRAM_BOT_TOKEN, bỏ qua bot.');
     return null;
@@ -347,7 +360,7 @@ export function startTelegram({ token, allowedChats = [], readMatches, onCrawl, 
       case 'fav':      return handleFav(chatId, send, parsed.arg, readMatches);
       case 'favs':     return handleFavs(chatId, send);
       case 'crawl':    return handleCrawl(chatId, send, onCrawl);
-      case 'cancel':   return send(chatId, '🛑 Đã gửi tín hiệu huỷ crawl.');
+      case 'cancel':   return handleCancel(chatId, send, onCancel);
       case 'resolve':  return handleResolve(chatId, send, parsed.arg);
       case 'debug':    return handleDebug(chatId, send, parsed.arg);
       case 'sniff':    return handleSniff(chatId, send, parsed.arg, onSniff);

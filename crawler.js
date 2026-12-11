@@ -2,150 +2,103 @@
 import fs from 'node:fs';
 import puppeteer from 'puppeteer';
 import { SOURCES } from './sources.js';
-import { dedupeMatches, groupMatches, buildBlvGroups, eventsFromJsonLd, parseMatchSlug, pickBlvName, stripLinkSuffix } from './lib/normalize.js';
+import { dedupeMatches, groupMatches, buildBlvGroups, eventsFromJsonLd, parseMatchSlug, pickBlvName, stripLinkSuffix, normalizeTeam, normalizeLeague, canonicalUrl, matchStatus, isTimeKnown, groupKey, matchDateGMT7, todayGMT7, addDaysToDateStr } from './lib/normalize.js';
 import { scrapeHtml, parseBlvCardsFromHtml, parseJsonLdFromHtml, parseGoogleHosts } from './lib/firecrawl.js';
+import { isStreamUrl, resolveStreamFromPage, probeStream } from './lib/stream.js';
 
-// URL playlist stream (HLS/DASH) — dùng chung cho probe lẫn auto-sniff.
-const STREAM_RE = /\.(m3u8|mpd)(\?|#|$)/i;
-export function isStreamUrl(u) {
-  return STREAM_RE.test(String(u || ''));
-}
+export { isStreamUrl };
 
 export const IOS_USER_AGENT = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+export const DESKTOP_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+function abortError() { const e = new Error('Crawl bị huỷ'); e.name = 'AbortError'; return e; }
+function throwIfAborted(signal) { if (signal && signal.aborted) throw abortError(); }
+// Ghi nguyên tử: tmp + rename, tránh mất file khi tiến trình bị giết giữa chừng.
+export function writeJsonAtomic(filePath, data) {
+  const tmp = filePath + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+  fs.renameSync(tmp, filePath);
+}
 
-// Lấy nhanh stream URL trực tiếp qua API livingRoom / HTML streamData / template cũ
+
+// Lấy nhanh stream qua livingRoom cache + probe playlist thật (lib/stream.js). Trả URL string hoặc null.
 export async function fastResolveStream(pageUrl) {
   if (!/^https?:/i.test(String(pageUrl || ''))) return null;
   try {
-    const u = new URL(pageUrl);
-    let blvId = u.searchParams.get('blv') || u.searchParams.get('houseId');
-    let html = '';
-
-    // 1. Thử giải mã qua API livingRoom (socolive template mới 2026)
-    if (!blvId) {
-      try {
-        const res = await fetch(pageUrl, {
-          headers: { 'User-Agent': IOS_USER_AGENT },
-          signal: AbortSignal.timeout(5000),
-        });
-        if (res.ok) {
-          html = await res.text();
-          const idx = html.indexOf('streamData = ');
-          if (idx !== -1) {
-            const end = html.indexOf('};', idx);
-            if (end !== -1) {
-              const data = JSON.parse(html.slice(idx + 'streamData = '.length, end + 1));
-              if (data.anchors && data.anchors[0] && data.anchors[0].uid) {
-                blvId = data.anchors[0].uid;
-              }
-            }
-          }
-        }
-      } catch {}
-    }
-
-    if (blvId) {
-      try {
-        const res = await fetch('https://biz.vnres.co/api/live/livingRoom', {
-          headers: {
-            'Accept': 'application/json',
-            'User-Agent': IOS_USER_AGENT,
-            'Referer': pageUrl,
-          },
-          signal: AbortSignal.timeout(6000),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const rows = Array.isArray(data) ? data : (data && Array.isArray(data.data) ? data.data : []);
-          const found = rows.find((r) => String(r.id) === String(blvId));
-          if (found && found.stream) {
-            const directStream = String(found.stream)
-              .replace(/^https:\/\/pull[0-9]+\.scstream\.net\//i, 'https://pull.niues.live/')
-              .replace(/\.flv(?=([?#]|$))/i, '.m3u8');
-            if (isStreamUrl(directStream)) return directStream;
-          }
-        }
-      } catch {}
-    }
-
-    // 2. Dự phòng: template cũ (list_stream)
-    if (!html) {
-      const res = await fetch(pageUrl, {
-        headers: {
-          'User-Agent': IOS_USER_AGENT,
-          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        },
-        signal: AbortSignal.timeout(5000),
-      }).catch(() => null);
-      if (res && res.ok) html = await res.text().catch(() => '');
-    }
-
-    if (html) {
-      const match = html.match(/var\s+list_stream\s*=\s*(\[[\s\S]*?\]);/);
-      if (match) {
-        let listStream;
-        try {
-          listStream = JSON.parse(match[1]);
-        } catch {
-          listStream = JSON.parse(match[1].replace(/\\/g, ''));
-        }
-        const channels = (Array.isArray(listStream) ? listStream.flat() : []).filter(Boolean);
-        for (const ch of channels) {
-          const chUrl = ch.replace(/\\\//g, '/');
-          try {
-            const chRes = await fetch(chUrl, {
-              headers: { 'User-Agent': IOS_USER_AGENT, 'Referer': pageUrl },
-              signal: AbortSignal.timeout(4000),
-            });
-            const chHtml = await chRes.text();
-            const m = chHtml.match(/var\s+urlStream\s*=\s*"([^"]+)"/);
-            if (m && m[1] && isStreamUrl(m[1])) {
-              return m[1];
-            }
-          } catch {}
-        }
-      }
-    }
-  } catch {}
-  return null;
+    const r = await resolveStreamFromPage(pageUrl, { headers: { 'User-Agent': IOS_USER_AGENT, Referer: pageUrl } });
+    return r ? r.streamUrl : null;
+  } catch { return null; }
 }
 
-// Mở trang trận đấu, hứng request playlist đầu tiên (.m3u8/.mpd).
-// Trả về URL stream hoặc null. Chạy browser riêng, tự đóng.
-export async function sniffStreamUrl(pageUrl, timeoutMs = 25000) {
-  if (!/^https?:/i.test(String(pageUrl || ''))) return null;
+// Browser dùng chung cho sniff (trước đây mỗi link mở 1 browser mới).
+let sharedBrowserPromise = null;
+async function getSharedBrowser() {
+  if (!sharedBrowserPromise) {
+    sharedBrowserPromise = puppeteer.launch({
+      headless: true,
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
+      protocolTimeout: 60000,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+    }).catch((e) => { sharedBrowserPromise = null; throw e; });
+  }
+  return sharedBrowserPromise;
+}
+export async function closeSharedBrowser() {
+  if (sharedBrowserPromise) { try { const b = await sharedBrowserPromise; await b.close(); } catch {} sharedBrowserPromise = null; }
+}
+const AD_HOST_RE = /doubleclick|googlesyndication|adservice|adsystem|tracking|analytics|googletag/i;
 
-  // Thử trích xuất nhanh trước (chỉ tốn ~300ms, không cần mở browser)
+// Mở trang trận, gom ứng viên playlist, probe chọn link chạy được (.m3u8 trước .mpd, bỏ host quảng cáo).
+export async function sniffStreamUrl(pageUrl, timeoutMs = 25000, opts = {}) {
+  if (!/^https?:/i.test(String(pageUrl || ''))) return null;
+  const signal = opts && opts.signal;
+  throwIfAborted(signal);
   const fast = await fastResolveStream(pageUrl).catch(() => null);
   if (fast) return fast;
-
-  const browser = await puppeteer.launch({
-    headless: true,
-    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
-    protocolTimeout: 60000,
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-  });
+  let browser;
+  try { browser = await getSharedBrowser(); } catch { return null; }
+  let page = null;
   try {
-    const page = await browser.newPage();
-    // Giả lập iPhone/Safari để server trả về stream HLS (.m3u8) thay vì HTTP-FLV
+    page = await browser.newPage();
     await page.setUserAgent(IOS_USER_AGENT).catch(() => {});
     await page.setViewport({ width: 1366, height: 768 }).catch(() => {});
-    let found = null;
-    const grab = (u) => { if (!found && isStreamUrl(u)) found = u; };
+    const candidates = [];
+    const grab = (u) => {
+      try {
+        if (!isStreamUrl(u)) return;
+        if (AD_HOST_RE.test(new URL(u).hostname)) return;
+        if (!candidates.includes(u)) candidates.push(u);
+      } catch {}
+    };
     page.on('request', (req) => grab(req.url()));
     page.on('response', (res) => grab(res.url()));
     await page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
     const t0 = Date.now();
-    while (!found && Date.now() - t0 < timeoutMs) {
-      // Kích player tự chạy (nhiều trang chỉ load stream sau khi play).
+    let firstFoundAt = 0;
+    while (Date.now() - t0 < timeoutMs) {
+      throwIfAborted(signal);
+      if (candidates.length && !firstFoundAt) firstFoundAt = Date.now();
+      if (firstFoundAt && Date.now() - firstFoundAt > 3000) break;
       await page.evaluate(() => {
         document.querySelectorAll('video').forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+        document.querySelectorAll('.play-button,[class*="play" i]').forEach((el) => { try { el.click(); } catch {} });
       }).catch(() => {});
       await new Promise((r) => setTimeout(r, 2000));
     }
-    return found;
+    if (!candidates.length) return null;
+    const ordered = [...candidates].sort((a, b) => {
+      const am = /\.m3u8(\?|#|$)/i.test(a) ? 0 : 1;
+      const bm = /\.m3u8(\?|#|$)/i.test(b) ? 0 : 1;
+      return am - bm;
+    });
+    for (const c of ordered) {
+      if (await probeStream(c, { headers: { Referer: pageUrl } }).catch(() => false)) return c;
+    }
+    return ordered[0];
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw e;
+    return null;
   } finally {
-    await browser.close().catch(() => {});
+    if (page) await page.close().catch(() => {});
   }
 }
 
@@ -188,59 +141,64 @@ async function extractBlv(page) {
   return [...names];
 }
 
-// Template kiểu socoliveo.tv: mỗi trận có nhiều link, mỗi link gắn 1 BLV.
-// <a class="dropdown-item" href=".../truc-tiep/<home>-vs-<away>-<date>/?blv=..."
-//    aria-label="BLV Link Trực Tiếp <home> vs <away> vào lúc <HH:MM> <DD/MM[/YYYY]>">
-// Template xoilacd.tv tương tự nhưng tên BLV nằm rải rác trong span/img,
-// lẫn với chữ trang trí ("BLV đông nhưng chất"...): lọc theo blocklist (xem normalize.js).
-// Template mới (socolivezm): mọi <a href="/truc-tiep/...">, tên BLV nằm trong
-// text anchor (vd NICK, NEMO), home/away/giờ nằm trong slug URL.
+// Template kiểu socoliveo.tv: mỗi trận nhiều link, mỗi link gắn 1 BLV qua aria-label.
+// Template xoilacd.tv tương tự; template mới: mọi <a href="/truc-tiep/...">, BLV trong text anchor, đội/giờ trong slug.
+// leagueHints lấy từ heading/data-league quanh anchor (chỉ nhận giải đã biết ở bước normalizeLeague).
 async function crawlBlvCards(page, src) {
   const items = await page.$$eval('a[href*="/truc-tiep/"]', (els) =>
-    els.map((a) => ({
-      label: a.getAttribute('aria-label') || '',
-      text: (a.textContent || '').trim().replace(/\s+/g, ' '),
-      texts: [...a.querySelectorAll('span')].map((s) => (s.textContent || '').trim()).filter(Boolean),
-      imgs: [...a.querySelectorAll('img')].map((i) => (i.alt || '').trim()).filter(Boolean),
-      url: a.href
-    }))
-  );
-  const groups = buildBlvGroups(items, src.id, src.name);
-  const groupMap = new Map(groups.map((g) => [`${g.home}|${g.away}|${g.kickoffISO}`, g]));
-  const addLink = (home, away, iso, url, blvName) => {
-    url = stripLinkSuffix(url);
-    const key = `${home.trim().toLowerCase()}|${away.trim().toLowerCase()}|${iso}`;
-    if (!groupMap.has(key)) {
-      const g = {
-        home: home.trim(), away: away.trim(), league: 'Tong hop',
-        kickoffISO: iso, isLive: false, source: src.id, links: []
+    els.map((a) => {
+      const hints = [];
+      try {
+        let el = a;
+        for (let depth = 0; depth < 6 && el; depth++) {
+          const dl = el.getAttribute && el.getAttribute('data-league');
+          if (dl) hints.push(dl);
+          el.querySelectorAll('h2,h3,h4,[data-league]').forEach((h) => {
+            const t = (h.getAttribute('data-league') || h.textContent || '').trim().replace(/\s+/g, ' ');
+            if (t && t.length <= 80) hints.push(t);
+          });
+          el = el.parentElement;
+        }
+      } catch {}
+      return {
+        label: a.getAttribute('aria-label') || '',
+        text: (a.textContent || '').trim().replace(/\s+/g, ' '),
+        texts: [...a.querySelectorAll('span')].map((sp) => (sp.textContent || '').trim()).filter(Boolean),
+        imgs: [...a.querySelectorAll('img')].map((i) => (i.alt || '').trim()).filter(Boolean),
+        leagueHints: hints.slice(0, 8),
+        url: a.href
       };
-      groups.push(g);
-      groupMap.set(key, g);
-    }
-    const g = groupMap.get(key);
-    const ex = g.links.find((l) => l.url === url);
-    if (!ex) {
-      g.links.push({ label: blvName ? `BLV ${blvName}` : `Link ${g.links.length + 1}`, url });
-      if (blvName && !g.blv) g.blv = blvName;
-    } else if (blvName && !/^BLV /.test(ex.label)) {
-      ex.label = `BLV ${blvName}`;
-      if (!g.blv) g.blv = blvName;
-    }
-  };
+    })
+  );
+  const withLeague = items.map((it) => ({ ...it, league: (it.leagueHints || []).map((h) => normalizeLeague(h)).find(Boolean) || '' }));
+  const groups = buildBlvGroups(withLeague, src.id, src.name);
+  const groupMap = new Map(groups.map((g) => [groupKey(g), g]));
   if (!groups.length) {
-    // Slug /truc-tiep/<home>-vs-<away>[-luc-HHMM]-ngay-DD-MM-YYYY[/link/N]:
-    // parse trực tiếp từ URL, tên BLV từ text anchor.
-    const blvs = await extractBlv(page);
-    const blvPool = blvs.length ? blvs : [];
-    let blvIdx = 0;
+    // Fallback slug thuần: KHÔNG gán BLV vòng tròn (tên bịa là thông tin sai) — để "Link N" khi không đọc được.
     for (const it of items) {
       const s = parseMatchSlug(it.url);
       if (!s) continue;
-      const blvName = pickBlvName([it.text, ...(it.texts || []), ...(it.imgs || [])])
-        || blvPool[blvIdx % blvPool.length] || '';
-      blvIdx++;
-      addLink(s.home, s.away, s.iso, it.url, blvName);
+      const blvName = pickBlvName([it.text, ...(it.texts || []), ...(it.imgs || [])]);
+      const url = stripLinkSuffix(it.url);
+      const key = groupKey({ home: s.home, away: s.away, kickoffISO: s.iso });
+      if (!groupMap.has(key)) {
+        const g = {
+          home: s.home.trim(), away: s.away.trim(),
+          league: normalizeLeague((it.leagueHints || []).join(' ')) || 'Tong hop',
+          kickoffISO: s.iso, isLive: false, source: src.id, timeKnown: Boolean(s.timeKnown), links: []
+        };
+        groups.push(g);
+        groupMap.set(key, g);
+      }
+      const g = groupMap.get(key);
+      const ex = g.links.find((l) => canonicalUrl(l.url) === canonicalUrl(url));
+      if (!ex) {
+        g.links.push({ label: blvName ? 'BLV ' + blvName : 'Link ' + (g.links.length + 1), url });
+        if (blvName && !g.blv) g.blv = blvName;
+      } else if (blvName && !/^BLV /.test(ex.label)) {
+        ex.label = 'BLV ' + blvName;
+        if (!g.blv) g.blv = blvName;
+      }
     }
   }
   return groups;
@@ -248,6 +206,42 @@ async function crawlBlvCards(page, src) {
 
 // Lọc host ứng viên từ kết quả tìm kiếm: giữ domain chứa từ khóa
 // (socolive/gavang/xoilac...), loại big-tech/mạng xã hội, khử trùng.
+// Chấm điểm trang lịch bằng HTML thô: nhiều link /truc-tiep/ + BLV = trang thật.
+export function scoreScheduleHtml(html) {
+  const t = String(html || '').toLowerCase();
+  const links = (t.match(/\/truc-tiep\//g) || []).length;
+  const blvs = (t.match(/blv/g) || []).length;
+  return links * 2 + Math.min(blvs, 50);
+}
+// Probe rẻ song song mọi ứng viên (fetch timeout ngắn), sắp điểm giảm dần;
+// lỗi mạng (DNS/chết hẳn) xếp cuối, score -1.
+export async function probeCandidateDetails(urls, timeoutMs = 6000) {
+  const list = [...new Set((urls || []).filter(Boolean))];
+  const details = await Promise.all(list.map(async (url, idx) => {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': DESKTOP_USER_AGENT }, signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
+      const html = await res.text().catch(() => '');
+      return { url, idx, score: scoreScheduleHtml(html) + (res.ok ? 1 : 0), networkError: false, status: res.status };
+    } catch {
+      return { url, idx, score: -1, networkError: true, status: 0 };
+    }
+  }));
+  details.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+  return details;
+}
+export async function probeCandidateUrls(urls, timeoutMs) {
+  return (await probeCandidateDetails(urls, timeoutMs)).map((d) => d.url);
+}
+// Thống kê khoẻ/yếu từng domain (source|url) cho lần crawl sau.
+export function recordDomainHealth(discovered, srcId, url, ok) {
+  if (!discovered || !url) return;
+  if (!discovered.__health || typeof discovered.__health !== 'object') discovered.__health = {};
+  const key = srcId + '|' + url;
+  const h = discovered.__health[key] || { ok: 0, fail: 0, lastOkAt: null, lastFailAt: null };
+  if (ok) { h.ok++; h.lastOkAt = new Date().toISOString(); } else { h.fail++; h.lastFailAt = new Date().toISOString(); }
+  discovered.__health[key] = h;
+}
+
 export function filterCandidateHosts(hosts, keyword) {
   const kw = String(keyword || '').toLowerCase();
   const blocked = /google|youtube|facebook|wikipedia|tiktok|twitter|instagram|reddit|bing\.com|duckduckgo|amazon|shopee|lazada/i;
@@ -272,7 +266,7 @@ function loadDiscovered() {
 }
 
 function saveDiscovered(map) {
-  try { fs.writeFileSync('discovered.json', JSON.stringify(map, null, 2)); } catch {}
+  try { writeJsonAtomic('discovered.json', map); } catch {}
 }
 
 // Lấy hostname từ 1 kết quả Bing: ưu tiên thẻ cite (domain hiển thị),
@@ -331,7 +325,8 @@ async function discoverBing(browser, src) {
   }
 }
 
-async function tryParseUrl(browser, src, url) {
+async function tryParseUrl(browser, src, url, signal) {
+  throwIfAborted(signal);
   const page = await browser.newPage();
   try {
     // UA thật + viewport desktop: giảm tỉ lệ dính challenge Cloudflare.
@@ -350,6 +345,7 @@ async function tryParseUrl(browser, src, url) {
       if (!/just a moment|attention required|security challenge/i.test(t)) break;
       await new Promise((r) => setTimeout(r, 2000));
     }
+    throwIfAborted(signal);
     const finalUrl = page.url();
     // Chẩn đoán template ngay khi frame còn tươi (trước khi parse có thể redirect tiếp).
     const diag = await page.evaluate(() => {
@@ -366,7 +362,8 @@ async function tryParseUrl(browser, src, url) {
           sample: tt.slice(0, 4).map((a) => a.href.slice(0, 120)),
           aria,
         });
-      } catch (e) { return 'diag-fail:' + e.message; }
+      } catch (e) {
+    if (e && e.name === 'AbortError') throw e; return 'diag-fail:' + e.message; }
     }).catch((e) => 'diag-fail:' + e.message);
     const blv = await extractBlv(page).catch(() => []);
     const tag = blv.length >= 3 ? `trang phù hợp (${blv.length} BLV)` : 'không thấy BLV (có thể là trang SEO)';
@@ -470,34 +467,42 @@ async function tryFirecrawl(src, url, pageUrl) {
   }
 }
 
-async function crawlSource(browser, src, discovered) {
-  // Domain nhảy liên tục: Google (kết quả mới nhất, đúng hành vi người dùng) đi TRƯỚC,
-  // URL cứng + discovered làm dự phòng. Dừng ở URL đầu tiên ra trận.
+async function crawlSource(browser, src, discovered, signal) {
+  throwIfAborted(signal);
   const googleUrls = await discoverGoogle(src);
-  const hardUrls = [src.scheduleUrl, ...((discovered && discovered[src.id]) || []), ...(src.fallbacks || [])];
+  const hardUrls = [src.scheduleUrl, ...((discovered && discovered[src.id]) || []), ...(src.fallbacks || [])].filter(Boolean);
   const urls = [...googleUrls, ...hardUrls.filter((u) => !googleUrls.includes(u))];
-  for (const url of urls) {
-    const rows = await tryParseUrl(browser, src, url);
-    if (rows.length) {
-      if (discovered) { discovered[src.id] = [url, ...((discovered[src.id]) || []).filter((u) => u !== url)].slice(0, 3); }
-      return rows;
+  const attempted = new Set();
+  const attemptList = async (list, skipNetworkError) => {
+    const details = await probeCandidateDetails(list).catch(() => list.map((url, idx) => ({ url, idx, score: 0, networkError: false })));
+    for (const d of details) {
+      throwIfAborted(signal);
+      if (attempted.has(d.url)) continue;
+      if (skipNetworkError && d.networkError) { console.log('Probe ' + src.id + ': bỏ qua domain lỗi mạng ' + d.url); continue; }
+      attempted.add(d.url);
+      console.log('Probe ' + src.id + ': ' + d.url + ' score=' + d.score + (d.status ? ' http=' + d.status : ''));
+      const rows = await tryParseUrl(browser, src, d.url, signal);
+      recordDomainHealth(discovered, src.id, d.url, rows.length > 0);
+      if (rows.length) {
+        if (discovered) { discovered[src.id] = [d.url, ...((discovered[src.id] || [])).filter((u) => u !== d.url)].slice(0, 3); }
+        return rows;
+      }
     }
-  }
-  // Toàn bộ trên chết -> Bing dự phòng, thử và lưu lại cho lần sau.
+    return [];
+  };
+  let rows = await attemptList(urls, true);
+  if (rows.length) return rows;
+  rows = await attemptList(urls, false);
+  if (rows.length) return rows;
   const cands = await discoverBing(browser, src);
-  for (const url of cands) {
-    if (urls.includes(url)) continue;
-    const rows = await tryParseUrl(browser, src, url);
-    if (rows.length) {
-      if (discovered) { discovered[src.id] = [url, ...((discovered[src.id]) || [])].slice(0, 3); }
-      return rows;
-    }
-  }
-  return [];
+  rows = await attemptList(cands, true);
+  if (rows.length) return rows;
+  rows = await attemptList(cands, false);
+  return rows;
 }
 
 // Thay thế origin của các link Socolive bằng domain mới nhất
-export function replaceMatchDomains(matches, newDomain) {
+export function replaceMatchDomains(matches, newDomain, hostRe) {
   if (!newDomain || !Array.isArray(matches)) return matches;
   let targetOrigin = '';
   try {
@@ -511,7 +516,7 @@ export function replaceMatchDomains(matches, newDomain) {
     const links = m.links.map((l) => {
       try {
         const u = new URL(l.url);
-        if (/socolive/i.test(u.hostname)) {
+        if ((hostRe || /(socolive|xoilac)/i).test(u.hostname)) {
           return {
             ...l,
             url: `${targetOrigin}${u.pathname}${u.search}${u.hash}`,
@@ -524,8 +529,9 @@ export function replaceMatchDomains(matches, newDomain) {
     const seen = new Set();
     const uniqueLinks = [];
     for (const l of links) {
-      if (!seen.has(l.url)) {
-        seen.add(l.url);
+      const ck = canonicalUrl(l.url);
+      if (!seen.has(ck)) {
+        seen.add(ck);
         uniqueLinks.push(l);
       }
     }
@@ -549,80 +555,125 @@ export function updateSourceScheduleUrl(filePath, sourceId, newUrl) {
   }
 }
 
-// Chạy toàn bộ quy trình crawl, trả về {count, debug}. Dùng chung cho CLI và nút web.
-export async function runCrawl() {
-  // Container (Render/Docker) chạy root nên cần --no-sandbox.
-  // PUPPETEER_EXECUTABLE_PATH để trỏ sang Chromium cài bằng apt.
+// Trận mẫu/trỏ example.com, localhost, .local: không bao giờ vào matches.json production.
+export function isPlaceholderMatch(m) {
+  const links = (m && m.links) || [];
+  if (!links.length) return false;
+  return links.every((l) => {
+    try {
+      const h = new URL(l.url).hostname.toLowerCase();
+      return h === 'example.com' || h.endsWith('.example.com') || h === 'localhost' || h.endsWith('.local');
+    } catch { return true; }
+  });
+}
+export function filterManualMatches(list) {
+  return (list || []).filter((m) => m && normalizeTeam(m.home) && normalizeTeam(m.away) && !isPlaceholderMatch(m));
+}
+// Chỉ giữ trận cũ trong cửa sổ hôm nay..+3 ngày (GMT+7).
+export function filterPrevMatches(list, nowMs = Date.now()) {
+  const today = todayGMT7(nowMs);
+  const last = addDaysToDateStr(today, 3);
+  return (list || []).filter((m) => {
+    if (!m || !normalizeTeam(m.home) || !normalizeTeam(m.away) || isPlaceholderMatch(m)) return false;
+    const d = matchDateGMT7(m.kickoffISO);
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today && d <= last;
+  });
+}
+export function kickoffSortKey(m) {
+  const t = new Date(m && m.kickoffISO).getTime();
+  if (Number.isNaN(t)) return Infinity;
+  return t + (isTimeKnown(m) ? 0 : 12 * 3600 * 1000);
+}
+
+// Chạy toàn bộ quy trình crawl, trả về {count, debug}. opts.signal để Telegram /cancel huỷ thật.
+export async function runCrawl(opts = {}) {
+  const signal = opts && opts.signal;
+  throwIfAborted(signal);
   attemptLog.length = 0;
+  const discovered = loadDiscovered();
+  let all = [];
+  let crawlError = null;
   const browser = await puppeteer.launch({
     headless: true,
     executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
     protocolTimeout: 60000,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
   });
-  const discovered = loadDiscovered();
-  let all = [];
-  for (const src of SOURCES) {
-    const r = await crawlSource(browser, src, discovered);
-    console.log(`${src.id}: ${r.length} tran`);
-    all.push(...r);
+  try {
+    for (const src of SOURCES) {
+      throwIfAborted(signal);
+      if (src.enabled === false) continue;
+      const r = await crawlSource(browser, src, discovered, signal);
+      console.log(src.id + ': ' + r.length + ' tran');
+      all.push(...r);
+    }
+  } catch (e) {
+    crawlError = e;
+  } finally {
+    await browser.close().catch(() => {});
   }
-  await browser.close();
   saveDiscovered(discovered);
+  if (crawlError) throw crawlError;
+  throwIfAborted(signal);
 
-  // Gom debug theo nguồn: url nào thắng + toàn bộ attempt.
-  let winnerOrigin = '';
+  const winners = [];
   const debug = SOURCES.map((src) => {
     const tries = attemptLog.filter((a) => a.source === src.id);
     const won = tries.find((a) => a.count > 0);
     if (won && won.url) {
       try {
         const origin = new URL(won.url).origin;
-        if (src.id === 'socolive') {
-          winnerOrigin = origin;
-          if (src.scheduleUrl && new URL(src.scheduleUrl).origin !== origin) {
-            updateSourceScheduleUrl('sources.js', 'socolive', `${origin}/`);
-          }
+        winners.push({ src, origin });
+        if (src.scheduleUrl && new URL(src.scheduleUrl).origin !== origin) {
+          updateSourceScheduleUrl('sources.js', src.id, origin + '/');
         }
       } catch {}
     }
     return { source: src.id, usedUrl: won ? won.url : null, strategy: won ? won.strategy : null, attempts: tries };
   });
 
-  const manual = JSON.parse(fs.readFileSync('manual-links.json', 'utf8'));
-  const prev = JSON.parse(fs.readFileSync('matches.json', 'utf8'));
-  const combined = [...all, ...manual, ...prev];
-  const normalized = winnerOrigin ? replaceMatchDomains(combined, winnerOrigin) : combined;
+  let manual = [];
+  try { manual = JSON.parse(fs.readFileSync('manual-links.json', 'utf8')); } catch {}
+  let prev = [];
+  try { prev = JSON.parse(fs.readFileSync('matches.json', 'utf8')); } catch {}
+  const combined = [...all, ...filterManualMatches(manual), ...filterPrevMatches(prev)];
+  let normalized = combined;
+  for (const w of winners) {
+    const re = new RegExp(w.src.id.replace(/[^a-z0-9]/gi, ''), 'i');
+    normalized = replaceMatchDomains(normalized, w.origin, re);
+  }
   const merged = groupMatches(dedupeMatches(normalized));
 
-  // Tính lại cờ LIVE từ giờ đá (không kế thừa flag cũ đã hết hạn):
-  // live = đã đá mà chưa quá 120 phút.
   const now = Date.now();
   for (const m of merged) {
-    const t = new Date(m.kickoffISO).getTime();
-    m.isLive = !Number.isNaN(t) && t <= now && now - t < 120 * 60 * 1000;
+    m.timeKnown = isTimeKnown(m);
+    m.status = matchStatus(m, now);
+    m.isLive = m.status === 'live';
   }
+  merged.sort((a, b) => kickoffSortKey(a) - kickoffSortKey(b));
+  throwIfAborted(signal);
 
-  // Tự động giải mã stream .m3u8 cho các trận đang đá
   for (const m of merged) {
-    if (m.isLive && Array.isArray(m.links)) {
-      for (const l of m.links) {
-        if (!l.streamUrl && l.url) {
-          try {
-            const s = await fastResolveStream(l.url);
-            if (s) {
-              l.streamUrl = s;
-              console.log(`Auto-resolved stream: ${m.home} vs ${m.away} -> ${s}`);
-            }
-          } catch {}
-        }
+    throwIfAborted(signal);
+    if (m.status !== 'live' || !Array.isArray(m.links)) continue;
+    for (const l of m.links) {
+      if (!l.streamUrl && l.url) {
+        try {
+          const s = await fastResolveStream(l.url);
+          if (s) {
+            l.streamUrl = s;
+            l.streamCheckedAt = new Date().toISOString();
+            console.log('Auto-resolved stream: ' + m.home + ' vs ' + m.away + ' -> ' + s);
+          }
+        } catch {}
       }
     }
   }
-  fs.writeFileSync('matches.json', JSON.stringify(merged.slice(0, 100), null, 2));
-  const count = Math.min(merged.length, 100);
-  console.log(`OK ghi ${count} tran vao matches.json`);
-  // Push len GitHub de giu data khi Render restart
+  throwIfAborted(signal);
+  const capped = merged.slice(0, 100);
+  writeJsonAtomic('matches.json', capped);
+  const count = capped.length;
+  console.log('OK ghi ' + count + ' tran vao matches.json');
   await commitToGitHub('matches.json').catch((e) => console.log('GitHub push skip:', e.message));
   return { count, debug };
 }

@@ -40,7 +40,9 @@
   <p class="hint">Player chỉ phát trực tiếp link định dạng <code>.m3u8</code>. Nếu link là trang web, hệ thống sẽ tự dò stream .m3u8 từ BLV.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
-<script>
+<script type="module">
+import { resolveStreamFromPage } from './lib/stream.js';
+import { matchStatus } from './lib/normalize.js';
 (function () {
   const v = document.getElementById('v');
   const srcEl = document.getElementById('src');
@@ -51,29 +53,6 @@
 
   const q = new URLSearchParams(location.search);
   const say = (t) => { statusEl.textContent = t; };
-
-  async function resolveStreamFromClient(pageUrl) {
-    try {
-      const u = new URL(pageUrl);
-      const blvId = u.searchParams.get('blv') || u.searchParams.get('houseId');
-      if (!blvId) return null;
-      const res = await fetch('https://biz.vnres.co/api/live/livingRoom', {
-        headers: { 'Accept': 'application/json' },
-        signal: AbortSignal.timeout(6000),
-      });
-      if (!res.ok) return null;
-      const data = await res.json();
-      const rows = Array.isArray(data) ? data : (data && Array.isArray(data.data) ? data.data : []);
-      const found = rows.find((r) => String(r.id) === String(blvId));
-      if (found && found.stream) {
-        const stream = String(found.stream)
-          .replace(/^https:\/\/pull[0-9]+\.scstream\.net\//i, 'https://pull.niues.live/')
-          .replace(/\.flv(?=([?#]|$))/i, '.m3u8');
-        if (/\.(m3u8|mpd)(\?|#|$)/i.test(stream)) return stream;
-      }
-    } catch {}
-    return null;
-  }
 
   function play(url, label) {
     if (!url) return;
@@ -96,7 +75,7 @@
       v.play().catch(() => {});
     } else if (/^https?:/i.test(url)) {
       say('Đang dò link .m3u8 từ link trận...');
-      resolveStreamFromClient(url).then((streamUrl) => {
+      resolveStreamFromPage(url).then((resolved) => { const streamUrl = resolved ? resolved.streamUrl : null;
         if (streamUrl) {
           srcEl.value = streamUrl;
           play(streamUrl, label);
@@ -122,7 +101,7 @@
     fetch('matches.json').then((r) => r.json()).then((all) => {
       const items = [];
       for (const m of all) for (const l of (m.links || [])) {
-        if (l.streamUrl) items.push({ t: `${m.home} vs ${m.away} — ${l.label}`, u: l.streamUrl });
+        if (l.streamUrl && matchStatus(m) !== 'finished') items.push({ t: `${m.home} vs ${m.away} — ${l.label}`, u: l.streamUrl });
       }
       savedEl.innerHTML = '<option value="">— Hoặc chọn stream đã lưu —</option>';
       for (const it of items.slice(0, 100)) {

@@ -15,8 +15,9 @@ test('search by team name', () => {
   assert.equal(out[0].home, 'MU');
 });
 
-test('onlyLive filter', () => {
-  const out = filterMatches(DATA, { q: '', onlyLive: true, league: 'all' });
+test('onlyLive filter (derived tu kickoff, khong tin co isLive ghi san)', () => {
+  const now = new Date('2026-09-06T21:30:00+07:00').getTime();
+  const out = filterMatches(DATA, { q: '', onlyLive: true, league: 'all', now });
   assert.equal(out.length, 1);
   assert.equal(out[0].isLive, true);
 });

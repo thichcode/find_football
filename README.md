@@ -9,7 +9,7 @@ Client TV: TizenBrew module `findfootball-tv` (npm) + WebView APK (load `android
 find_football (repo này, Render build từ đây)
 ├── server.js          Node front-door: file tĩnh + /api/* + proxy sang Python :8000
 ├── crawler.js         Puppeteer crawl socolive → ghi matches.json (max 100 trận)
-├── lib/               normalize.js (parse slug/BLV), firecrawl.js (fallback Cloud)
+├── lib/               normalize.js (chuẩn hoá/tìm kiếm/trạng thái), stream.js (resolve+probe m3u8 dùng chung), firecrawl.js (fallback Cloud)
 ├── sources.js         scheduleUrl + fallbacks (socolive đổi domain liên tục)
 ├── index.html/app.js  Web desktop
 ├── android.html       Android TV (WebView APK load từ server, không cần rebuild APK)
@@ -64,7 +64,7 @@ Socolive đổi domain/template liên tục. Check:
    tên BLV nằm trong text anchor.
 3. Cập nhật `sources.js` (scheduleUrl + bỏ domain chết), chỉnh parser
    (`parseMatchSlug` trong `lib/normalize.js`, selector trong `crawlBlvCards`) nếu slug đổi.
-4. `npm test` (27 tests) → push → Render rebuild → bấm "Quet lich moi".
+4. `npm test` (47 tests, gồm test hồi quy ở `tests/test-accuracy.mjs`) → push → Render rebuild → bấm "Quet lich moi". CI `.github/workflows/test.yml` cũng tự chạy test khi push/PR.
 
 ### TV thoát khi play link `/link/N`
 
@@ -98,7 +98,17 @@ Disk Render là ephemeral. Cơ chế hiện tại:
 | `TELEGRAM_BOT_TOKEN` | Bot Telegram `/crawl` |
 | `ALLOWED_CHAT_IDS` | Chat ID được phép dùng bot |
 | `FIRECRAWL_API_KEY` | Crawl qua Firecrawl khi Puppeteer bị chặn (optional) |
+| `API_TOKEN` | Tuỳ chọn: đặt thì POST `/api/crawl`, `/api/crawl-cancel`, `/api/sniff` cần header `x-api-token` (chưa đặt = mở như cũ cho TV/web) |
 | `PROXY_USER` + `PROXY_PASS` | **Proxy VN cho resolver** — Facebook gán CDN theo IP request, Render (Mỹ) nên nhận `den2`. Bật proxy VN → nhận edge Hà Nội. Xem bên dưới. |
+
+## Cải tiến độ chính xác (đã áp dụng)
+
+- **Tên đội/giờ đá:** `normalizeTeam` bỏ dấu + trim đúng (hết trùng kiểu `Samanod (EG)`/`Vålerenga`), slug thiếu giờ được đánh dấu `timeKnown=false` và tự ghép với giờ thật từ aria/JSON-LD; không còn gán BLV vòng tròn.
+- **Trạng thái LIVE** tính lúc mở app từ `kickoffISO` (cửa sổ 115 phút) thay vì tin cờ ghi trong file; tìm kiếm bỏ dấu + alias (MU, Barca...) + sửa sai nhẹ, dùng chung web/Telegram.
+- **Dữ liệu:** trận cũ chỉ giữ trong cửa sổ hôm nay..+3 ngày (GMT+7), sort trước khi cắt 100, ghi file nguyên tử; `manual-links.json` đã bỏ trận mẫu `example.com` — muốn thêm link tay thì thêm trận thật vào file này.
+- **Stream:** `lib/stream.js` dùng chung Node/web/player (cache `livingRoom` 60s, probe playlist thật trước khi lưu `streamUrl` kèm `streamCheckedAt`); Android TV resolve ngay trên TV rồi mới fallback server.
+- **Nguồn:** thêm Xoilac (cùng template BLV card) bên cạnh Socolive, domain ứng viên được probe chấm điểm song song + thống kê khoẻ/yếu trong `discovered.json`, tên giải được suy từ heading quanh card khi khớp giải đã biết.
+- **Vận hành:** `POST /api/crawl-cancel` + Telegram `/cancel` huỷ crawl thật, `/api/crawl-status` kèm `lastCrawl`, `matches.json` có ETag/no-cache.
 
 ## Resolver trả CDN Mỹ (`video-den2-...`) — nguyên nhân & cách sửa
 

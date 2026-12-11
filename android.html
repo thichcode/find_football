@@ -84,9 +84,28 @@
       var gmt7=new Date(utc+7*3600000);
       return gmt7.toISOString().slice(0,10);
     }
+    function gmt7DateOf(iso){
+      var d=new Date(iso); if(isNaN(d.getTime())) return String(iso||'').slice(0,10);
+      return new Date(d.getTime()+7*3600000).toISOString().slice(0,10);
+    }
+    function addDaysStr(ds,n){ var d=new Date(ds+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+    function isLiveDerived(m){
+      if(!m) return false;
+      if(m.timeKnown===false) return false;
+      var t=new Date(m.kickoffISO).getTime();
+      if(isNaN(t)) return !!m.isLive;
+      var now=Date.now();
+      return t<=now && (now-t)<115*60*1000;
+    }
+    function fmtTimeForMatch(m){
+      var t=fmtTime(m.kickoffISO);
+      if(m.timeKnown===false) return t.replace(/^\d{2}:\d{2}/,'--:--')+' (chua ro gio)';
+      return t;
+    }
     function todayList(list){
       var today=todayStrGMT7();
-      var arr=list.filter(function(x){return String(x.kickoffISO).slice(0,10)===today});
+      var tomorrow=addDaysStr(today,1);
+      var arr=list.filter(function(x){ var d=gmt7DateOf(x.kickoffISO); return d===today||d===tomorrow; });
       arr.sort(function(a,b){return new Date(a.kickoffISO)-new Date(b.kickoffISO)});
       return arr;
     }
@@ -118,16 +137,16 @@
       if(!listEl)return;
       listEl.innerHTML='';
       displayMatches=todayList(matches);
-      if(!displayMatches.length){listEl.innerHTML='<div class="empty">Hom nay chua co tran nao.</div>';return}
+      if(!displayMatches.length){listEl.innerHTML='<div class="empty">Hom nay va ngay mai chua co tran nao.</div>';return}
       for(var i=0;i<displayMatches.length;i++){
         (function(idx){
           var m=displayMatches[idx];
-          var badge=m.isLive?'<span class="live">LIVE</span>':'';
+          var badge=isLiveDerived(m)?'<span class="live">LIVE</span>':'';
           var row=document.createElement('div');
           row.className='match-row';row.setAttribute('tabindex','0');
           row.innerHTML=
             '<div class="match-info">'+
-            '<span class="match-time">'+esc(fmtTime(m.kickoffISO))+'</span>'+
+            '<span class="match-time">'+esc(fmtTimeForMatch(m))+'</span>'+
             '<span class="match-title">'+esc(m.home+' vs '+m.away)+'</span>'+
             badge+'</div>'+
             '<div class="match-league">'+esc(m.league||'')+'</div>'+
@@ -137,6 +156,58 @@
           listEl.appendChild(row);
         })(i);
       }
+    }
+
+    /* ---------- resolve stream ngay tren TV (tranh Cloudflare chan IP server) ---------- */
+    var lrCache={at:0,rows:null};
+    function streamCandidates(raw){
+      var str=String(raw||'');
+      var toM3u8=str.replace(/\.flv(?=([?#]|$))/i,'.m3u8');
+      var rw=toM3u8.replace(/^https:\/\/pull[0-9]*\.scstream\.net\//i,'https://pull.niues.live/');
+      var out=[];
+      [rw,toM3u8,str].forEach(function(c){ if(/\.(m3u8|mpd)(\?|#|$)/i.test(c)&&out.indexOf(c)===-1) out.push(c); });
+      return out;
+    }
+    function fetchLivingRoom(cb){
+      var now=Date.now();
+      if(lrCache.rows && (now-lrCache.at)<60000) return cb(null,lrCache.rows);
+      var x=new XMLHttpRequest();
+      x.open('GET','https://biz.vnres.co/api/live/livingRoom',true);
+      x.timeout=6000;
+      x.onreadystatechange=function(){
+        if(x.readyState!==4) return;
+        if(x.status>=200&&x.status<300){
+          try{
+            var data=JSON.parse(x.responseText||'[]');
+            var rows=Array.isArray(data)?data:(data&&Array.isArray(data.data)?data.data:[]);
+            lrCache={at:Date.now(),rows:rows};
+            cb(null,rows);
+          }catch(e){ cb(e); }
+        }else cb(new Error('HTTP '+x.status));
+      };
+      x.onerror=function(){cb(new Error('Network error'))};
+      x.ontimeout=function(){cb(new Error('Timeout'))};
+      x.send(null);
+    }
+    function resolveFromClient(pageUrl, matchLinks, cb){
+      var blvId='';
+      function fromUrl(raw){ try{ var u=new URL(raw); return u.searchParams.get('blv')||u.searchParams.get('houseId')||''; }catch(e){ return ''; } }
+      blvId=fromUrl(pageUrl);
+      if(!blvId){ for(var i2=0;i2<(matchLinks||[]).length;i2++){ blvId=fromUrl(matchLinks[i2].url); if(blvId) break; } }
+      if(!blvId) return cb(null,null);
+      fetchLivingRoom(function(err,rows){
+        if(err||!rows) return cb(null,null);
+        for(var j=0;j<rows.length;j++){
+          if(String(rows[j].id)===String(blvId) && rows[j].stream){
+            var cands=streamCandidates(rows[j].stream);
+            if(cands.length) return cb(null,cands[0]);
+          }
+        }
+        cb(null,null);
+      });
+    }
+    function saveStreamToServer(pageUrl,streamUrl){
+      try{ request('POST','/api/sniff',{url:pageUrl,streamUrl:streamUrl},function(){}); }catch(e){}
     }
 
     /* ---------- BLV selector ---------- */
@@ -178,10 +249,17 @@
       showLoading('Dang tim stream ('+link.label+')...');
       var done=false;
       var timer=setTimeout(function(){if(!done){done=true;hideLoading();autoNextBLV('Sniff lau - tu chuyen BLV ke...')}},30000);
-      request('POST','/api/sniff',{url:link.url},function(err,r){
-        if(done)return;done=true;clearTimeout(timer);
-        if(!err&&r&&r.streamUrl){link.streamUrl=r.streamUrl;hideLoading();openPlayer(r.streamUrl);hideBLVPanel();return}
-        hideLoading();autoNextBLV('Khong co stream - tu chuyen BLV ke...');
+      function fallbackServer(){
+        request('POST','/api/sniff',{url:link.url},function(err,r){
+          if(done)return;done=true;clearTimeout(timer);
+          if(!err&&r&&r.streamUrl){link.streamUrl=r.streamUrl;hideLoading();openPlayer(r.streamUrl);hideBLVPanel();return}
+          hideLoading();autoNextBLV('Khong co stream - tu chuyen BLV ke...');
+        });
+      }
+      resolveFromClient(link.url, blvLinks, function(cerr,streamed){
+        if(done)return;
+        if(streamed){done=true;clearTimeout(timer);link.streamUrl=streamed;saveStreamToServer(link.url,streamed);hideLoading();openPlayer(streamed);hideBLVPanel();return}
+        fallbackServer();
       });
     }
 
@@ -204,11 +282,9 @@
       currentMatchIdx=idx;blvIdx=0;
       blvLinks=m.links||[];
       triedIdx={};playToken++;playSession=true;
-      // Tim streamUrl dau tien
       var url=null,j0=0;
       for(var j=0;j<blvLinks.length;j++){if(blvLinks[j].streamUrl){url=blvLinks[j].streamUrl;j0=j;break}}
       if(url){blvIdx=j0;triedIdx[j0]=1;openPlayer(url);showBLVPanel(idx);return}
-      // Chua co -> sniff link dau tien roi choi
       var first=blvLinks[0];
       if(!first||!first.url){showBLVPanel(idx);return}
       showLoading('Dang tim stream ('+first.label+')...');
@@ -216,10 +292,17 @@
       triedIdx[0]=1;
       var done=false;
       var timer=setTimeout(function(){if(!done){done=true;hideLoading();autoNextBLV('Sniff lau - tu chuyen BLV ke...')}},30000);
-      request('POST','/api/sniff',{url:first.url},function(err,r){
-        if(done)return;done=true;clearTimeout(timer);
-        if(!err&&r&&r.streamUrl){first.streamUrl=r.streamUrl;hideLoading();openPlayer(r.streamUrl);return}
-        hideLoading();autoNextBLV('Khong co stream - tu chuyen BLV ke...');
+      function fallbackServer(){
+        request('POST','/api/sniff',{url:first.url},function(err,r){
+          if(done)return;done=true;clearTimeout(timer);
+          if(!err&&r&&r.streamUrl){first.streamUrl=r.streamUrl;hideLoading();openPlayer(r.streamUrl);return}
+          hideLoading();autoNextBLV('Khong co stream - tu chuyen BLV ke...');
+        });
+      }
+      resolveFromClient(first.url, blvLinks, function(cerr,streamed){
+        if(done)return;
+        if(streamed){done=true;clearTimeout(timer);first.streamUrl=streamed;saveStreamToServer(first.url,streamed);hideLoading();openPlayer(streamed);return}
+        fallbackServer();
       });
     }
 

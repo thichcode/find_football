@@ -3,7 +3,8 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { runCrawl, sniffStreamUrl, isStreamUrl } from './crawler.js';
+import { runCrawl, sniffStreamUrl, isStreamUrl, fastResolveStream, writeJsonAtomic } from './crawler.js';
+import { canonicalUrl, matchStatus } from './lib/normalize.js';
 import { startTelegram } from './telegram.js';
 
 const ROOT = process.cwd();
@@ -15,6 +16,33 @@ const MIME = {
 };
 
 let crawling = false;
+let lastCrawl = { startedAt: null, finishedAt: null, count: null, error: null, debug: null };
+let crawlController = null;
+// API_TOKEN tuỳ chọn: không đặt = mở như cũ (TV/web không cần cấu hình); đặt = mọi POST chặn đều cần header x-api-token.
+function authorized(req) {
+  const tok = process.env.API_TOKEN || '';
+  if (!tok) return true;
+  if (req.headers['x-api-token'] === tok) return true;
+  try { return new URL(req.url, 'http://localhost').searchParams.get('token') === tok; } catch { return false; }
+}
+function requireAuth(req, res) {
+  if (authorized(req)) return true;
+  res.writeHead(401, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ error: 'Thiếu API_TOKEN' }));
+  return false;
+}
+function isPublicHttpUrl(raw) {
+  try {
+    const u = new URL(String(raw || ''));
+    if (!/^https?:$/i.test(u.protocol)) return false;
+    const h = u.hostname.toLowerCase();
+    if (h === 'localhost' || h.endsWith('.local') || h === 'example.com' || h.endsWith('.example.com')) return false;
+    if (/^(10\.|127\.|192\.168\.|169\.254\.|0\.)/.test(h)) return false;
+    const m172 = h.match(/^172\.(\d+)\./);
+    if (m172 && Number(m172[1]) >= 16 && Number(m172[1]) <= 31) return false;
+    return true;
+  } catch { return false; }
+}
 
 // Prefix route do Python FastAPI (yt-dlp-resolver) phục vụ.
 const PY_PREFIXES = ['/resolve', '/play', '/dash', '/debug', '/health'];
@@ -64,6 +92,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === 'POST' && url.pathname === '/api/crawl') {
+    if (!requireAuth(req, res)) return;
     if (crawling && Date.now() - crawlStartedAt < CRAWL_LOCK_MS) {
       res.writeHead(409, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Đang crawl, thử lại sau ít phút' }));
@@ -83,7 +112,16 @@ const server = http.createServer(async (req, res) => {
   // Trạng thái crawl (TV poll tiến trình thay vì treo đợi POST /api/crawl).
   if (req.method === 'GET' && url.pathname === '/api/crawl-status') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ crawling, startedAt: crawlStartedAt || null }));
+    res.end(JSON.stringify({ crawling, startedAt: crawlStartedAt || null, lastCrawl }));
+    return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/crawl-cancel') {
+    if (!requireAuth(req, res)) return;
+    const cancelled = !!(crawlController && crawling);
+    if (crawlController) crawlController.abort();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true, cancelled }));
     return;
   }
 
@@ -124,12 +162,14 @@ const server = http.createServer(async (req, res) => {
 
   // Sniff stream 1 link trận theo yêu cầu: {url} -> {ok, streamUrl}.
   if (req.method === 'POST' && url.pathname === '/api/sniff') {
+    if (!requireAuth(req, res)) return;
     try {
       const body = await readJsonBody(req);
       const pageUrl = String((body && body.url) || '').trim();
       const directStream = String((body && body.streamUrl) || '').trim();
       if (!/^https?:/i.test(pageUrl)) throw new Error('url không hợp lệ');
 
+      if (directStream && !isPublicHttpUrl(directStream)) throw new Error('streamUrl không hợp lệ');
       if (directStream && isStreamUrl(directStream)) {
         saveStreamUrl(pageUrl, directStream);
         res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -181,7 +221,16 @@ const server = http.createServer(async (req, res) => {
       res.end('Not found');
       return;
     }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+    const ext = path.extname(file).toLowerCase();
+    if (ext === '.json') {
+      let etag = '';
+      try { const st = fs.statSync(file); etag = '"' + st.size + '-' + st.mtimeMs + '"'; } catch {}
+      if (etag && req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag }); res.end(); return; }
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/json', 'Cache-Control': 'no-cache', ETag: etag });
+      res.end(data);
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
     res.end(data);
   });
 });
@@ -206,10 +255,20 @@ async function doCrawl() {
   }
   crawling = true;
   crawlStartedAt = Date.now();
+  crawlController = new AbortController();
+  lastCrawl = { startedAt: new Date(crawlStartedAt).toISOString(), finishedAt: null, count: null, error: null, debug: null };
   try {
-    return await runCrawl();
+    const r = await runCrawl({ signal: crawlController.signal });
+    lastCrawl.count = r && r.count;
+    lastCrawl.debug = r && r.debug;
+    return r;
+  } catch (e) {
+    lastCrawl.error = String((e && e.message) || e);
+    throw e;
   } finally {
     crawling = false;
+    lastCrawl.finishedAt = new Date().toISOString();
+    crawlController = null;
   }
 }
 
@@ -219,7 +278,14 @@ function readMatches() {
 }
 
 function writeMatches(matches) {
-  fs.writeFileSync(path.join(ROOT, 'matches.json'), JSON.stringify(matches.slice(0, 100), null, 2));
+  const sorted = [...(matches || [])].sort((a, b) => {
+    const ta = new Date(a && a.kickoffISO).getTime();
+    const tb = new Date(b && b.kickoffISO).getTime();
+    const ka = Number.isNaN(ta) ? Infinity : ta + (a && a.timeKnown === false ? 12 * 3600 * 1000 : 0);
+    const kb = Number.isNaN(tb) ? Infinity : tb + (b && b.timeKnown === false ? 12 * 3600 * 1000 : 0);
+    return ka - kb;
+  });
+  writeJsonAtomic(path.join(ROOT, 'matches.json'), sorted.slice(0, 100));
 }
 
 function readJsonBody(req) {
@@ -232,22 +298,24 @@ function readJsonBody(req) {
 }
 
 function findStreamUrl(pageUrl) {
+  const target = canonicalUrl(pageUrl);
   const matches = readMatches();
   for (const m of matches) {
     for (const l of (m.links || [])) {
-      if (l.url === pageUrl && l.streamUrl) return l.streamUrl;
+      if (canonicalUrl(l.url) === target && l.streamUrl) return l.streamUrl;
     }
   }
   return null;
 }
 
-// Lưu streamUrl vào đúng link có url trùng pageUrl. Trả true nếu lưu được.
+// Lưu streamUrl vào đúng link (khớp theo URL chuẩn hoá, kể cả khác domain/?query thứ tự) + mốc kiểm tra.
 function saveStreamUrl(pageUrl, streamUrl) {
+  const target = canonicalUrl(pageUrl);
   const matches = readMatches();
   let hit = false;
   for (const m of matches) {
     for (const l of (m.links || [])) {
-      if (l.url === pageUrl) { l.streamUrl = streamUrl; hit = true; }
+      if (canonicalUrl(l.url) === target) { l.streamUrl = streamUrl; l.streamCheckedAt = new Date().toISOString(); hit = true; }
     }
   }
   if (hit) writeMatches(matches);
@@ -265,26 +333,42 @@ async function sniffDue(notify) {
     const now = Date.now();
     const due = [];
     for (const m of matches) {
+      const status = matchStatus(m, now);
+      if (status !== 'live' && status !== 'upcoming') continue;
       const t = new Date(m.kickoffISO).getTime();
-      if (Number.isNaN(t)) continue;
-      if (t - now > 15 * 60 * 1000 || now - t > 90 * 60 * 1000) continue;
+      if (status === 'upcoming' && t - now > 15 * 60 * 1000) continue;
       for (const l of (m.links || [])) {
-        if (!l.streamUrl && /^https?:/i.test(l.url || '')) due.push({ m, l });
+        if (!l.streamUrl && /^https?:/i.test(l.url || '')) due.push({ m, l, status, t });
       }
-      if (due.length >= 2) break;
     }
+    // LIVE trước, rồi đá sớm hơn trước — không còn cảnh trận hay bị đói lượt vì ở cuối file.
+    due.sort((a, b) => ((a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1)) || (a.t - b.t));
     let changed = false;
-    for (const { m, l } of due.slice(0, 2)) {
-      console.log(`Sniff: ${m.home} vs ${m.away} (${l.label})`);
-      const s = await sniffStreamUrl(l.url).catch(() => null);
-      if (s) {
-        l.streamUrl = s;
-        changed = true;
-        console.log(`Sniff OK: ${s.slice(0, 100)}`);
-        if (notify) notify(`🔴 Có link xem <b>${m.home} vs ${m.away}</b> (${l.label}) — mở player để xem.`);
-      } else {
-        console.log('Sniff: không thấy stream.');
-      }
+    const applyStream = (item, stream) => {
+      item.l.streamUrl = stream;
+      item.l.streamCheckedAt = new Date().toISOString();
+      changed = true;
+      console.log('Sniff OK: ' + item.m.home + ' vs ' + item.m.away + ' (' + item.l.label + ')');
+      if (notify) notify('🔴 Có link xem <b>' + item.m.home + ' vs ' + item.m.away + '</b> (' + item.l.label + ') — mở player để xem.');
+    };
+    // Lượt nhanh (livingRoom cache): tối đa 6 link.
+    let fastTried = 0;
+    for (const item of due) {
+      if (fastTried >= 6) break;
+      if (item.l.streamUrl) continue;
+      fastTried++;
+      const stream = await fastResolveStream(item.l.url).catch(() => null);
+      if (stream) applyStream(item, stream);
+    }
+    // Lượt sâu (Puppeteer): tối đa 2 link còn thiếu, ưu tiên cao nhất.
+    let puppTried = 0;
+    for (const item of due) {
+      if (puppTried >= 2) break;
+      if (item.l.streamUrl) continue;
+      puppTried++;
+      console.log('Sniff sâu: ' + item.m.home + ' vs ' + item.m.away + ' (' + item.l.label + ')');
+      const stream = await sniffStreamUrl(item.l.url).catch(() => null);
+      if (stream) applyStream(item, stream);
     }
     if (changed) writeMatches(matches);
   } finally {
@@ -297,6 +381,7 @@ const tg = startTelegram({
   allowedChats: (process.env.ALLOWED_CHAT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
   readMatches,
   onCrawl: doCrawl,
+  onCancel: () => { if (crawlController && crawling) { crawlController.abort(); return true; } return false; },
   onSniff: async (pageUrl) => {
     const streamUrl = await sniffStreamUrl(pageUrl).catch(() => null);
     if (streamUrl) saveStreamUrl(pageUrl, streamUrl);
@@ -319,7 +404,7 @@ async function syncFromGitHub() {
     const text = await res.text();
     const data = JSON.parse(text);
     if (!Array.isArray(data) || !data.length) return;
-    fs.writeFileSync(path.join(ROOT, 'matches.json'), JSON.stringify(data.slice(0, 100), null, 2));
+    writeMatches(data);
     console.log('GitHub sync OK:', data.length, 'matches');
   } catch (e) {
     console.log('GitHub sync fail:', e.message);

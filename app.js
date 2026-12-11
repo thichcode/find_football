@@ -1,4 +1,6 @@
 // app.js
+import { matchesQuery, matchStatus, matchDateGMT7, todayGMT7, addDaysToDateStr } from './lib/normalize.js';
+import { resolveStreamFromPage } from './lib/stream.js';
 let ALL = [];
 let onlyLive = false;
 const qEl = document.getElementById('q');
@@ -6,6 +8,10 @@ const liveBtn = document.getElementById('liveBtn');
 const leagueEl = document.getElementById('league');
 const sourceEl = document.getElementById('source');
 const listEl = document.getElementById('list');
+const dateEl = document.getElementById('dateFilter');
+let dateMode = 'today';
+function escHtml(v){ return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function kickoffKey(m){ const t=new Date(m.kickoffISO).getTime(); return isNaN(t)?Infinity:t+(m.timeKnown===false?12*3600*1000:0); }
 
 const SRC_NAMES = { socolive: 'Socolive', gavang: 'GavangTV', xoilac: 'Xoilac', manual: 'Link tay' };
 const srcName = (id) => SRC_NAMES[id] || id;
@@ -30,51 +36,24 @@ function googleUrl(m) {
   return 'https://www.google.com/search?q=' + encodeURIComponent(`${m.home} vs ${m.away} trực tiếp socolive gavang`);
 }
 
-function fmtTime(iso) {
+function fmtTime(m) {
+  const iso = (m && typeof m === 'object') ? m.kickoffISO : m;
   const d = new Date(iso);
-  return isNaN(d) ? '' : d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  if (isNaN(d)) return '';
+  const dateStr = d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit' });
+  if (m && typeof m === 'object' && m.timeKnown === false) return dateStr + ' · giờ chưa rõ';
+  return d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
 }
 
-function todayGMT7() {
-  const d = new Date();
-  const utc = d.getTime() + d.getTimezoneOffset() * 60000;
-  return new Date(utc + 7 * 3600000).toISOString().slice(0, 10);
-}
-
-// Giải mã nhanh link stream trực tiếp từ trình duyệt của người dùng (tránh bị Cloudflare chặn IP server)
+// Giải mã link stream từ trình duyệt (module dùng chung lib/stream.js: cache livingRoom + probe ứng viên).
 async function resolveStreamFromClient(pageUrl, matchLinks) {
   try {
-    const u = new URL(pageUrl);
-    let blvId = u.searchParams.get('blv') || u.searchParams.get('houseId');
-    if (!blvId && Array.isArray(matchLinks)) {
-      for (const l of matchLinks) {
-        try {
-          const lu = new URL(l.url);
-          const bid = lu.searchParams.get('blv') || lu.searchParams.get('houseId');
-          if (bid) { blvId = bid; break; }
-        } catch {}
-      }
-    }
-    if (!blvId) return null;
-
-    const res = await fetch('https://biz.vnres.co/api/live/livingRoom', {
-      headers: { 'Accept': 'application/json' },
-      signal: AbortSignal.timeout(6000),
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const rows = Array.isArray(data) ? data : (data && Array.isArray(data.data) ? data.data : []);
-    const found = rows.find((r) => String(r.id) === String(blvId));
-    if (found && found.stream) {
-      const stream = String(found.stream)
-        .replace(/^https:\/\/pull[0-9]+\.scstream\.net\//i, 'https://pull.niues.live/')
-        .replace(/\.flv(?=([?#]|$))/i, '.m3u8');
-      if (/\.(m3u8|mpd)(\?|#|$)/i.test(stream)) return stream;
-    }
+    const r = await resolveStreamFromPage(pageUrl, { matchLinks: matchLinks || [] });
+    return r ? r.streamUrl : null;
   } catch (e) {
     console.warn('Client resolve error:', e);
+    return null;
   }
-  return null;
 }
 
 // Xử lý nút Lấy link m3u8
@@ -109,7 +88,7 @@ async function handleGetLink(btn, pageUrl, title, matchLinks) {
       // Cập nhật lại trong danh sách ALL
       for (const m of ALL) {
         for (const l of (m.links || [])) {
-          if (l.url === pageUrl) l.streamUrl = streamUrl;
+          if (l.url === pageUrl) { l.streamUrl = streamUrl; l.streamCheckedAt = new Date().toISOString(); }
         }
       }
 
@@ -139,34 +118,36 @@ async function handleGetLink(btn, pageUrl, title, matchLinks) {
 }
 
 function render() {
-  const q = qEl.value.trim().toLowerCase();
+  const q = qEl.value.trim();
   const lg = leagueEl.value;
   const sc = sourceEl.value;
   const f = favs();
   const today = todayGMT7();
+  const tomorrow = addDaysToDateStr(today, 1);
   const rows = ALL.filter((m) => {
-    if (onlyLive && !m.isLive) return false;
+    const md = matchDateGMT7(m.kickoffISO);
+    if (dateMode === 'today' && md !== today) return false;
+    if (dateMode === 'tomorrow' && md !== tomorrow) return false;
+    if (onlyLive && matchStatus(m) !== 'live') return false;
     if (lg !== 'all' && m.league !== lg) return false;
     if (sc !== 'all' && !matchHasSource(m, sc)) return false;
-    // Chi hien tran hom nay (GMT+7) — ca da xong, khong ẩn.
-    if (String(m.kickoffISO).slice(0, 10) !== today) return false;
-    if (q && !`${m.home} ${m.away} ${m.league}`.toLowerCase().includes(q)) return false;
+    if (q && !matchesQuery(m, q)) return false;
     return true;
-  }).sort((a, b) => new Date(a.kickoffISO) - new Date(b.kickoffISO));
+  }).sort((a, b) => kickoffKey(a) - kickoffKey(b));
 
   listEl.innerHTML = rows.length ? '' : '<p>Không có trận. Thử xóa filter.</p>';
   for (const m of rows) {
     const div = document.createElement('div');
     div.className = 'card';
     const star = f.includes(m.home) ? '★' : '☆';
-
-    div.innerHTML = `<span class="fav" data-t="${m.home}">${star}</span>
-      <div>${m.isLive ? '<span class="live">🔴 LIVE</span> ' : ''}<b>${fmtTime(m.kickoffISO)}</b> — ${m.home} vs ${m.away} <small>(${m.league})</small></div>
-      <div class="links-row"></div>`;
+    const liveBadge = matchStatus(m) === 'live' ? '<span class="live">🔴 LIVE</span> ' : '';
+    div.innerHTML = '<span class="fav" data-t="' + escHtml(m.home) + '">' + star + '</span>' +
+      '<div>' + liveBadge + '<b>' + escHtml(fmtTime(m)) + '</b> — ' + escHtml(m.home) + ' vs ' + escHtml(m.away) + ' <small>(' + escHtml(m.league || '') + ')</small></div>' +
+      '<div class="links-row"></div>';
 
     const linksRow = div.querySelector('.links-row');
     for (const l of (m.links || [])) {
-      const title = `${m.home} vs ${m.away} (${l.label})`;
+      const title = m.home + ' vs ' + m.away + ' (' + l.label + ')';
       const tag = document.createElement('span');
       tag.className = 'play-tag';
 
@@ -182,10 +163,10 @@ function render() {
       if (l.streamUrl) {
         const playA = document.createElement('a');
         playA.className = 'play-btn-link';
-        playA.href = `player.html?src=${encodeURIComponent(l.streamUrl)}&t=${encodeURIComponent(title)}`;
+        playA.href = 'player.html?src=' + encodeURIComponent(l.streamUrl) + '&t=' + encodeURIComponent(title);
         playA.target = '_blank';
         playA.rel = 'noopener';
-        playA.title = 'Phát stream m3u8 trên Player';
+        playA.title = 'Phát stream m3u8 trên Player' + (l.streamCheckedAt ? ' (kiểm tra lúc ' + l.streamCheckedAt + ')' : '');
         playA.textContent = '▶ Phát';
         tag.appendChild(playA);
       } else {
@@ -208,7 +189,7 @@ function render() {
     gA.textContent = '🔍 Google';
     linksRow.appendChild(gA);
 
-    div.querySelector('.fav').onclick = (e) => toggleFav(e.target.dataset.t);
+    div.querySelector('.fav').onclick = (e) => toggleFav(e.currentTarget.dataset.t);
     listEl.appendChild(div);
   }
 }
@@ -224,6 +205,7 @@ async function load() {
 }
 
 qEl.oninput = render;
+if (dateEl) dateEl.onchange = () => { dateMode = dateEl.value || 'today'; render(); };
 leagueEl.onchange = render;
 sourceEl.onchange = render;
 liveBtn.onclick = () => { onlyLive = !onlyLive; liveBtn.style.borderColor = onlyLive ? '#e53e3e' : '#333'; render(); };

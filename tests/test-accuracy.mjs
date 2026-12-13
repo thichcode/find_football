@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeTeam, groupMatches, buildBlvGroups, matchesQuery, matchStatus, filterMatches, matchDateGMT7, canonicalUrl } from '../lib/normalize.js';
+import { normalizeTeam, groupMatches, buildBlvGroups, matchesQuery, matchStatus, filterMatches, matchDateGMT7, canonicalUrl, parseMatchSlug } from '../lib/normalize.js';
 import { parseBlvCardsFromHtml } from '../lib/firecrawl.js';
-import { streamCandidates, probeStream, resolveStreamFromPage, clearLivingRoomCache, isStreamUrl } from '../lib/stream.js';
+import { streamCandidates, probeStream, resolveStreamFromPage, clearLivingRoomCache, isStreamUrl, normalizeRoomId } from '../lib/stream.js';
 import { isPlaceholderMatch, filterManualMatches, filterPrevMatches, kickoffSortKey, scoreScheduleHtml } from '../crawler.js';
 import { isTomorrowMatch } from '../telegram.js';
 
@@ -145,4 +145,27 @@ test('isTomorrowMatch đúng qua ranh giới tháng/năm', () => {
   assert.equal(isTomorrowMatch({ kickoffISO: '2026-01-31T19:00:00+07:00' }, jan31), false);
   const dec31 = new Date('2026-12-31T20:00:00+07:00').getTime();
   assert.equal(isTomorrowMatch({ kickoffISO: '2027-01-01T19:00:00+07:00' }, dec31), true);
+});
+
+test('parseMatchSlug chịu slug xoilac-net đuôi random + houseId + tiền tố cau-lac-bo-bong-da', () => {
+  const url = 'https://xoilac-net.live/truc-tiep/arsenal-vs-cau-lac-bo-bong-da-bournemouth-luc-2100-ngay-13-12-2026-m2q15izx39xhe76?houseId=02456966';
+  assert.deepEqual(parseMatchSlug(url), { home: 'arsenal', away: 'bournemouth', iso: '2026-12-13T21:00:00+07:00', timeKnown: true });
+  const rows = buildBlvGroups([{ label: '', text: 'BLV TEST', texts: ['BLV TEST'], imgs: [], url }], 'xoilac', 'Xoilac');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].away, 'bournemouth');
+});
+
+test('normalizeRoomId bỏ số 0 đầu để houseId khớp id livingRoom dạng số', async () => {
+  assert.equal(normalizeRoomId('02456966'), '2456966');
+  assert.equal(normalizeRoomId(2456966), '2456966');
+  clearLivingRoomCache();
+  const fakeFetch = async (url) => {
+    const u = String(url);
+    if (u.includes('livingRoom')) return { ok: true, status: 200, json: async () => [{ id: 2456966, stream: 'https://pull9.scstream.net/live/a.m3u8' }] };
+    if (u.includes('pull9.scstream.net')) return { ok: true, status: 200, text: async () => '#EXTM3U\n' };
+    throw new Error('unexpected ' + u);
+  };
+  const r = await resolveStreamFromPage('https://xoilac-net.live/truc-tiep/x-vs-y-luc2100-ngay-13-12-2026-abc123?houseId=02456966', { fetchImpl: fakeFetch });
+  assert.equal(r.probed, true);
+  assert.equal(r.streamUrl, 'https://pull9.scstream.net/live/a.m3u8');
 });

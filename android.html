@@ -198,7 +198,7 @@
       fetchLivingRoom(function(err,rows){
         if(err||!rows) return cb(null,null);
         for(var j=0;j<rows.length;j++){
-          if(String(rows[j].id)===String(blvId) && rows[j].stream){
+          if(String(rows[j].id).replace(/^0+(?=\d)/,'')===String(blvId).replace(/^0+(?=\d)/,'') && rows[j].stream){
             var cands=streamCandidates(rows[j].stream);
             if(cands.length) return cb(null,cands[0]);
           }

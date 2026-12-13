@@ -1,1 +1,1862 @@
-[]
+[
+  {
+    "home": "eskisehirspor",
+    "away": "gemlikspor",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T19:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV ESK",
+        "url": "https://socolive.channel/truc-tiep/eskisehirspor-vs-gemlikspor-luc-1930-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "ESK",
+    "status": "finished"
+  },
+  {
+    "home": "bb fc",
+    "away": "nzoia sugar",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T19:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV BB",
+        "url": "https://socolive.channel/truc-tiep/bb-fc-vs-nzoia-sugar-luc-1930-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "BB",
+    "status": "finished"
+  },
+  {
+    "home": "ittihad kalba",
+    "away": "al wahda",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T19:45:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV IK",
+        "url": "https://socolive.channel/truc-tiep/ittihad-kalba-vs-al-wahda-luc-1945-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "IK",
+    "status": "finished"
+  },
+  {
+    "home": "cska 1948 sofia",
+    "away": "botev vratsa",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV CS",
+        "url": "https://socolive.channel/truc-tiep/cska-1948-sofia-vs-botev-vratsa-luc-2000-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "CS",
+    "status": "finished"
+  },
+  {
+    "home": "willem ii",
+    "away": "den haag",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV WI",
+        "url": "https://socolive.channel/truc-tiep/willem-ii-vs-den-haag-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "WI",
+    "status": "finished"
+  },
+  {
+    "home": "grazer ak",
+    "away": "sturm graz",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV 90+'",
+        "url": "https://socolive.channel/truc-tiep/grazer-ak-vs-sturm-graz-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "90+'",
+    "status": "finished"
+  },
+  {
+    "home": "novara",
+    "away": "brescia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV 90'",
+        "url": "https://socolive.channel/truc-tiep/novara-vs-brescia-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "90'",
+    "status": "finished"
+  },
+  {
+    "home": "potenza",
+    "away": "giugliano",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV 90+'",
+        "url": "https://socolive.channel/truc-tiep/potenza-vs-giugliano-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "90+'",
+    "status": "finished"
+  },
+  {
+    "home": "bra",
+    "away": "asti",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV 89'",
+        "url": "https://socolive.channel/truc-tiep/bra-vs-asti-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "89'",
+    "status": "finished"
+  },
+  {
+    "home": "gozzano",
+    "away": "alessandria",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV 90+'",
+        "url": "https://socolive.channel/truc-tiep/gozzano-vs-alessandria-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "90+'",
+    "status": "finished"
+  },
+  {
+    "home": "sestri levante",
+    "away": "millesimo",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sestri-levante-vs-millesimo-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "ac milan u23",
+    "away": "scanzorosciate",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/ac-milan-u23-vs-scanzorosciate-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "ciserano bergamo",
+    "away": "piacenza",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/ciserano-bergamo-vs-piacenza-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "club milano",
+    "away": "rovato vertovese",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/club-milano-vs-rovato-vertovese-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "pavonese",
+    "away": "nibbiano valtidone",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/pavonese-vs-nibbiano-valtidone-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "virtus verona",
+    "away": "brusaporto",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/virtus-verona-vs-brusaporto-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "altavilla",
+    "away": "conegliano",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/altavilla-vs-conegliano-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "bassano",
+    "away": "cjarlins muzane",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/bassano-vs-cjarlins-muzane-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "brian lignano",
+    "away": "schio",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/brian-lignano-vs-schio-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "calvi noale",
+    "away": "lme",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/calvi-noale-vs-lme-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "campodarsego",
+    "away": "fc obermais",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/campodarsego-vs-fc-obermais-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "sandona",
+    "away": "mestre",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sandona-vs-mestre-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "castellanzese",
+    "away": "varese fc",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/castellanzese-vs-varese-fc-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "correggese",
+    "away": "solbiatese",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/correggese-vs-solbiatese-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "pavia",
+    "away": "pontedera",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/pavia-vs-pontedera-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "pistoiese",
+    "away": "oltrepo",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/pistoiese-vs-oltrepo-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "sant angelo",
+    "away": "cittadella vis modena",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sant-angelo-vs-cittadella-vis-modena-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "usd casatese",
+    "away": "crema",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/usd-casatese-vs-crema-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "flaminia",
+    "away": "ternana",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/flaminia-vs-ternana-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "follonica gavorrano",
+    "away": "rondinella",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/follonica-gavorrano-vs-rondinella-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "mezzolara",
+    "away": "scd progresso",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/mezzolara-vs-scd-progresso-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "prato",
+    "away": "siena",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/prato-vs-siena-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "san donato",
+    "away": "ghiviborgo",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/san-donato-vs-ghiviborgo-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "sasso marconi",
+    "away": "seravezza pozzi",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sasso-marconi-vs-seravezza-pozzi-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "scandicci",
+    "away": "montevarchi",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/scandicci-vs-montevarchi-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "giulianova",
+    "away": "trestina",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/giulianova-vs-trestina-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "l aquila",
+    "away": "vigor senigallia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/l-aquila-vs-vigor-senigallia-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "maceratese",
+    "away": "termoli",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/maceratese-vs-termoli-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "notaresco calcio",
+    "away": "atletico ascoli",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/notaresco-calcio-vs-atletico-ascoli-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "paganese",
+    "away": "certosa v campagnano",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/paganese-vs-certosa-v-campagnano-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "sarnese",
+    "away": "trastevere calcio",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sarnese-vs-trastevere-calcio-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "gladiator",
+    "away": "brindisi",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/gladiator-vs-brindisi-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "gravina",
+    "away": "manfredonia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/gravina-vs-manfredonia-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "castrumfavara",
+    "away": "digiesse praiatortora",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/castrumfavara-vs-digiesse-praiatortora-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "trapani",
+    "away": "vigor lamezia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/trapani-vs-vigor-lamezia-luc-2030-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "cracovia",
+    "away": "lech poznan",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T20:45:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/cracovia-vs-lech-poznan-luc-2045-ngay-13-12-2026/"
+      }
+    ],
+    "status": "finished"
+  },
+  {
+    "home": "arsenal",
+    "away": "bournemouth",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV ARS",
+        "url": "https://socolive.channel/truc-tiep/arsenal-vs-bournemouth-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "ARS",
+    "status": "live"
+  },
+  {
+    "home": "brighton",
+    "away": "everton",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV BRI",
+        "url": "https://socolive.channel/truc-tiep/brighton-vs-everton-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "BRI",
+    "status": "live"
+  },
+  {
+    "home": "sunderland",
+    "away": "nottingham",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV SUN",
+        "url": "https://socolive.channel/truc-tiep/sunderland-vs-nottingham-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "SUN",
+    "status": "live"
+  },
+  {
+    "home": "inter",
+    "away": "torino",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV Hiệp 2INTInterTORTorino",
+        "url": "https://socolive.channel/truc-tiep/inter-vs-torino-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "Hiệp 2INTInterTORTorino",
+    "status": "live"
+  },
+  {
+    "home": "lorient",
+    "away": "lille",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV Hiệp 2LORLorientLILLille",
+        "url": "https://socolive.channel/truc-tiep/lorient-vs-lille-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "Hiệp 2LORLorientLILLille",
+    "status": "live"
+  },
+  {
+    "home": "anorthosis",
+    "away": "ael limassol",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/anorthosis-vs-ael-limassol-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "cremonese",
+    "away": "carrarese",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/cremonese-vs-carrarese-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "entella",
+    "away": "arezzo",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/entella-vs-arezzo-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "sudtirol",
+    "away": "verona",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sudtirol-vs-verona-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "lincoln",
+    "away": "norwich",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/lincoln-vs-norwich-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "churchill brothers",
+    "away": "goa",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/churchill-brothers-vs-goa-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "hajduk split",
+    "away": "rijeka",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/hajduk-split-vs-rijeka-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "afs",
+    "away": "portimonense",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/afs-vs-portimonense-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "buducnost",
+    "away": "mladost dg",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/buducnost-vs-mladost-dg-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "st liege u23",
+    "away": "habay la neuve",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/st-liege-u23-vs-habay-la-neuve-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "krc harelbeke",
+    "away": "merelbeke",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/krc-harelbeke-vs-merelbeke-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "leuven b",
+    "away": "dessel",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/leuven-b-vs-dessel-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "zelzate",
+    "away": "cercle brugge ksv 2",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/zelzate-vs-cercle-brugge-ksv-2-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "fc gandzasar",
+    "away": "noah",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/fc-gandzasar-vs-noah-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "como 1907 w",
+    "away": "parma w",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/como-1907-w-vs-parma-w-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "napoli w",
+    "away": "ternana w",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/napoli-w-vs-ternana-w-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "birmingham w",
+    "away": "liverpool w",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/birmingham-w-vs-liverpool-w-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "west ham w",
+    "away": "aston villa w",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/west-ham-w-vs-aston-villa-w-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "saluzzo",
+    "away": "fezzanese",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/saluzzo-vs-fezzanese-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "sanremese",
+    "away": "derthona fbc",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sanremese-vs-derthona-fbc-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "virtus bolzano",
+    "away": "este",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/virtus-bolzano-vs-este-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "pro sesto",
+    "away": "tropical coriano",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/pro-sesto-vs-tropical-coriano-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "ossese",
+    "away": "albalonga",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/ossese-vs-albalonga-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "turris",
+    "away": "melfi",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/turris-vs-melfi-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "virtus francavilla",
+    "away": "ischia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/virtus-francavilla-vs-ischia-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "calcio avola",
+    "away": "vibonese",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/calcio-avola-vs-vibonese-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "igea virtus",
+    "away": "licata",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/igea-virtus-vs-licata-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "sambiase",
+    "away": "athletic palermo",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sambiase-vs-athletic-palermo-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "doma united",
+    "away": "kwara",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/doma-united-vs-kwara-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "zeljeznicar",
+    "away": "radnik bijeljina",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/zeljeznicar-vs-radnik-bijeljina-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "al ahed",
+    "away": "jwayya",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/al-ahed-vs-jwayya-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "aarhus",
+    "away": "brabrand",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/aarhus-vs-brabrand-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "murata",
+    "away": "faetano",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/murata-vs-faetano-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "san giovanni",
+    "away": "folgore",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/san-giovanni-vs-folgore-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "tre penne",
+    "away": "libertas",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:00:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/tre-penne-vs-libertas-luc-2100-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "al sulaibikhat",
+    "away": "al tadamon",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:20:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/al-sulaibikhat-vs-al-tadamon-luc-2120-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "mainz",
+    "away": "freiburg",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV MAI",
+        "url": "https://socolive.channel/truc-tiep/mainz-vs-freiburg-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "MAI",
+    "status": "live"
+  },
+  {
+    "home": "banska bystrica",
+    "away": "kosice",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/banska-bystrica-vs-kosice-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "sabah fc",
+    "away": "safa baku",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/sabah-fc-vs-safa-baku-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "robres",
+    "away": "la almunia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/robres-vs-la-almunia-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "zaragoza b",
+    "away": "cf illueca",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/zaragoza-b-vs-cf-illueca-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "primeiro de maio",
+    "away": "wiliete",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/primeiro-de-maio-vs-wiliete-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "fc luanda",
+    "away": "petro atletico",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/fc-luanda-vs-petro-atletico-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "jeunesse sportive soualem",
+    "away": "mouloudia oujda",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/jeunesse-sportive-soualem-vs-mouloudia-oujda-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "kac kenitra",
+    "away": "chabab mohammedia",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T21:30:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://socolive.channel/truc-tiep/kac-kenitra-vs-chabab-mohammedia-luc-2130-ngay-13-12-2026/"
+      }
+    ],
+    "status": "live"
+  },
+  {
+    "home": "dep a coruna",
+    "away": "ath bilbao",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-13T22:15:00+07:00",
+    "isLive": true,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "BLV DAC",
+        "url": "https://socolive.channel/truc-tiep/dep-a-coruna-vs-ath-bilbao-luc-2215-ngay-13-12-2026/"
+      }
+    ],
+    "blv": "DAC",
+    "status": "live"
+  }
+]

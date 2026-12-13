@@ -585,6 +585,18 @@ export function kickoffSortKey(m) {
   return t + (isTimeKnown(m) ? 0 : 12 * 3600 * 1000);
 }
 
+// Gộp + gắn trạng thái cho danh sách trận (dùng cho cả kết quả crawl mới và dữ liệu cũ giữ lại).
+export function prepareMatches(list, nowMs = Date.now()) {
+  const merged = groupMatches(dedupeMatches(list || []));
+  for (const m of merged) {
+    m.timeKnown = isTimeKnown(m);
+    m.status = matchStatus(m, nowMs);
+    m.isLive = m.status === 'live';
+  }
+  merged.sort((a, b) => kickoffSortKey(a) - kickoffSortKey(b));
+  return merged;
+}
+
 // Chạy toàn bộ quy trình crawl, trả về {count, debug}. opts.signal để Telegram /cancel huỷ thật.
 export async function runCrawl(opts = {}) {
   const signal = opts && opts.signal;
@@ -642,15 +654,20 @@ export async function runCrawl(opts = {}) {
     const re = new RegExp(w.src.id.replace(/[^a-z0-9]/gi, ''), 'i');
     normalized = replaceMatchDomains(normalized, w.origin, re);
   }
-  const merged = groupMatches(dedupeMatches(normalized));
-
-  const now = Date.now();
-  for (const m of merged) {
-    m.timeKnown = isTimeKnown(m);
-    m.status = matchStatus(m, now);
-    m.isLive = m.status === 'live';
+  const merged = prepareMatches(normalized);
+  // Chốt chặn dữ liệu: crawl trượt (nguồn chết/đổi domain) không được ghi đè lịch bằng file rỗng.
+  if (!merged.length && prev.length) {
+    const fallback = prepareMatches(prev);
+    if (fallback.length) {
+      console.warn('Crawl không ra trận mới — giữ lại ' + fallback.length + ' trận cũ thay vì ghi file rỗng.');
+      writeJsonAtomic('matches.json', fallback.slice(0, 100));
+      return { count: Math.min(fallback.length, 100), debug, error: 'Crawl không ra trận mới — đã giữ dữ liệu cũ', keptPrev: true };
+    }
   }
-  merged.sort((a, b) => kickoffSortKey(a) - kickoffSortKey(b));
+  if (!merged.length) {
+    console.warn('Crawl không tìm thấy trận nào — không ghi đè matches.json.');
+    return { count: 0, debug, error: 'Crawl không tìm thấy trận nào (nguồn có thể chết/đổi domain)' };
+  }
   throwIfAborted(signal);
 
   for (const m of merged) {

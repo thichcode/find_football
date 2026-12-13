@@ -261,6 +261,7 @@ async function doCrawl() {
     const r = await runCrawl({ signal: crawlController.signal });
     lastCrawl.count = r && r.count;
     lastCrawl.debug = r && r.debug;
+    if (r && r.error) lastCrawl.error = r.error;
     return r;
   } catch (e) {
     lastCrawl.error = String((e && e.message) || e);

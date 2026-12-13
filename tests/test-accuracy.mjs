@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { normalizeTeam, groupMatches, buildBlvGroups, matchesQuery, matchStatus, filterMatches, matchDateGMT7, canonicalUrl, parseMatchSlug } from '../lib/normalize.js';
 import { parseBlvCardsFromHtml } from '../lib/firecrawl.js';
 import { streamCandidates, probeStream, resolveStreamFromPage, clearLivingRoomCache, isStreamUrl, normalizeRoomId } from '../lib/stream.js';
-import { isPlaceholderMatch, filterManualMatches, filterPrevMatches, kickoffSortKey, scoreScheduleHtml } from '../crawler.js';
+import { isPlaceholderMatch, filterManualMatches, filterPrevMatches, kickoffSortKey, scoreScheduleHtml, prepareMatches } from '../crawler.js';
 import { isTomorrowMatch } from '../telegram.js';
 
 test('normalizeTeam: bỏ dấu + trim cuối (bug Samanod (EG) và Vålerenga)', () => {
@@ -168,4 +168,14 @@ test('normalizeRoomId bỏ số 0 đầu để houseId khớp id livingRoom dạ
   const r = await resolveStreamFromPage('https://xoilac-net.live/truc-tiep/x-vs-y-luc2100-ngay-13-12-2026-abc123?houseId=02456966', { fetchImpl: fakeFetch });
   assert.equal(r.probed, true);
   assert.equal(r.streamUrl, 'https://pull9.scstream.net/live/a.m3u8');
+});
+test('prepareMatches (fallback giữ dữ liệu cũ) không làm rỗng lịch khi crawl trượt', () => {
+  const prev = [
+    { home: 'zed fc', away: 'samanod eg', kickoffISO: '2026-11-09T00:00:00+07:00', timeKnown: false, links: [{ url: 'https://x.tv/a' }] },
+    { home: 'ZED FC', away: 'Samanod (EG)', kickoffISO: '2026-11-09T22:00:00+07:00', timeKnown: true, links: [{ url: 'https://x.tv/b' }] },
+  ];
+  const out = prepareMatches(prev, new Date('2026-11-09T12:00:00+07:00').getTime());
+  assert.equal(out.length, 1);
+  assert.equal(out[0].links.length, 2);
+  assert.equal(out[0].status, 'upcoming');
 });

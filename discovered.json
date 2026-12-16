@@ -1,6 +1,87 @@
 {
   "socolive": [
+    "https://socolive.channel/",
     "https://socolive9.icu/",
     "https://socolivef.me/"
-  ]
+  ],
+  "__health": {
+    "socolive|https://socolivef.me/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:19:09.038Z"
+    },
+    "socolive|https://socolivezo.top/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:19:37.509Z"
+    },
+    "socolive|https://socolive7.cc/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:20:05.666Z"
+    },
+    "socolive|https://socolive9.icu/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:20:07.939Z"
+    },
+    "socolive|https://socolive55k.com/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:20:42.838Z"
+    },
+    "socolive|https://socolivep.top/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:21:00.435Z"
+    },
+    "socolive|https://socolive.channel/": {
+      "ok": 1,
+      "fail": 0,
+      "lastOkAt": "2026-12-16T13:21:32.366Z",
+      "lastFailAt": null
+    },
+    "xoilac|https://xoilacd.tv/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:21:38.064Z"
+    },
+    "xoilac|https://xoilac-net.live/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:21:40.164Z"
+    },
+    "xoilac|https://xoilac-2.biz/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:22:10.565Z"
+    },
+    "xoilac|https://xoilacxxw.cc/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:22:28.039Z"
+    },
+    "xoilac|https://xoilactv.town/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:22:45.234Z"
+    },
+    "xoilac|https://xoilac-tv.app/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-16T13:23:10.536Z"
+    }
+  }
 }

@@ -5,6 +5,7 @@ import { parseBlvCardsFromHtml } from '../lib/firecrawl.js';
 import { streamCandidates, probeStream, resolveStreamFromPage, clearLivingRoomCache, isStreamUrl, normalizeRoomId } from '../lib/stream.js';
 import { isPlaceholderMatch, filterManualMatches, filterPrevMatches, kickoffSortKey, scoreScheduleHtml, prepareMatches } from '../crawler.js';
 import { isTomorrowMatch } from '../telegram.js';
+import { SOURCES } from '../sources.js';
 
 test('normalizeTeam: bỏ dấu + trim cuối (bug Samanod (EG) và Vålerenga)', () => {
   assert.equal(normalizeTeam('Samanod (EG)'), 'samanod eg');
@@ -178,4 +179,9 @@ test('prepareMatches (fallback giữ dữ liệu cũ) không làm rỗng lịch 
   assert.equal(out.length, 1);
   assert.equal(out[0].links.length, 2);
   assert.equal(out[0].status, 'upcoming');
+});
+test('nguồn xoilac có xoilac-net.live làm fallback (domain người dùng cung cấp)', () => {
+  const xo = SOURCES.find((s) => s.id === 'xoilac');
+  assert.ok(xo);
+  assert.ok((xo.fallbacks || []).includes('https://xoilac-net.live/'));
 });

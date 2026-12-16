@@ -692,6 +692,8 @@ export async function runCrawl(opts = {}) {
   const count = capped.length;
   console.log('OK ghi ' + count + ' tran vao matches.json');
   await commitToGitHub('matches.json').catch((e) => console.log('GitHub push skip:', e.message));
+  // Nhớ domain thắng qua các lần redeploy (đĩa Render là ephemeral, discovered.json cũng phải lên GitHub).
+  await commitToGitHub('discovered.json').catch((e) => console.log('GitHub push discovered skip:', e.message));
   return { count, debug };
 }
 

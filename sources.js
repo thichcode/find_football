@@ -23,7 +23,9 @@ export const SOURCES = [
     scheduleUrl: 'https://xoilacd.tv/',
     strategy: 'blv',
     linkSelector: 'a',
-    fallbacks: [],
+    fallbacks: [
+      'https://xoilac-net.live/',
+    ],
     discovery: { query: 'xoilac trực tiếp bóng đá blv', keyword: 'xoilac' },
   },
 ];

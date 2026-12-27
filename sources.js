@@ -6,11 +6,12 @@ export const SOURCES = [
   {
     id: 'socolive',
     name: 'Socolive',
-    scheduleUrl: 'https://socolive9.icu/',
+    scheduleUrl: 'https://socolivef.me/',
     strategy: 'blv',
     linkSelector: 'a',
     fallbacks: [
       'https://socolivef.me/',
+      'https://socolive.channel/',
       'https://socolive9.icu/',
       'https://socolivezo.top/',
       'https://socolive7.cc/',

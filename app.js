@@ -162,7 +162,17 @@ function render() {
     return true;
   }).sort((a, b) => kickoffKey(a) - kickoffKey(b));
 
-  listEl.innerHTML = rows.length ? '' : '<p>Không có trận. Thử xóa filter.</p>';
+  if (!rows.length) {
+    if (dateMode === 'today' && ALL.length) {
+      const dates = [...new Set(ALL.map((m) => matchDateGMT7(m.kickoffISO)).filter(Boolean))].sort();
+      const range = dates.length ? ` (dữ liệu hiện có: ${dates[0]}${dates.length > 1 ? ' → ' + dates[dates.length - 1] : ''})` : '';
+      listEl.innerHTML = `<p id="emptyMsg">Chưa có trận nào cho hôm nay (${today})${escHtml(range)}. Bấm <b>↻ Refresh</b> để cập nhật lịch mới hoặc chọn <b>Mọi ngày</b> để xem.</p>`;
+    } else {
+      listEl.innerHTML = '<p id="emptyMsg">Không có trận. Thử xóa filter.</p>';
+    }
+  } else {
+    listEl.innerHTML = '';
+  }
   for (const m of rows) {
     const div = document.createElement('div');
     div.className = 'card';
@@ -242,8 +252,31 @@ async function autoMatchLiveStreams() {
   }
 }
 
+// Nếu hôm nay chưa có trận nào và server đang crawl nền -> thông báo + tự reload khi xong.
+let bgPollTimer = null;
+async function watchBackgroundCrawlIfEmpty() {
+  if (bgPollTimer) return;
+  const today = todayGMT7();
+  const hasToday = ALL.some((m) => matchDateGMT7(m.kickoffISO) === today);
+  if (hasToday) return;
+  try {
+    const st = await fetch('/api/crawl-status').then((r) => r.json()).catch(() => null);
+    if (!st || !st.crawling) return;
+    const msg = document.getElementById('emptyMsg');
+    if (msg) msg.innerHTML = '⏳ Server đang tự động crawl lịch đấu mới... Trang sẽ tự cập nhật khi xong.';
+    bgPollTimer = setInterval(async () => {
+      const cur = await fetch('/api/crawl-status').then((r) => r.json()).catch(() => null);
+      if (!cur || !cur.crawling) {
+        clearInterval(bgPollTimer);
+        bgPollTimer = null;
+        await load();
+      }
+    }, 5000);
+  } catch {}
+}
+
 async function load() {
-  const res = await fetch('matches.json');
+  const res = await fetch('matches.json?_=' + Date.now());
   ALL = await res.json();
   const leagues = [...new Set(ALL.map((m) => m.league))];
   leagueEl.innerHTML = '<option value="all">Mọi giải</option>' + leagues.map((l) => `<option>${l}</option>`).join('');
@@ -251,6 +284,7 @@ async function load() {
   sourceEl.innerHTML = '<option value="all">Mọi web</option>' + srcIds.map((s) => `<option value="${s}">${srcName(s)}</option>`).join('');
   render();
   autoMatchLiveStreams();
+  watchBackgroundCrawlIfEmpty();
 }
 
 qEl.oninput = render;
@@ -266,21 +300,30 @@ document.getElementById('refresh').onclick = async (e) => {
   try {
     const res = await fetch('/api/crawl', { method: 'POST' });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-    // 202 = crawl chay nen -> poll cho xong
-    if (data.started) {
-      btn.textContent = '⏳ Đang crawl...';
+    if (res.status !== 409 && !res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    let stillCrawling = false;
+    if (data.started || res.status === 409) {
       let tries = 0;
-      while (tries < 80) {
-        await new Promise(r => setTimeout(r, 3000));
+      while (tries < 150) {
+        await new Promise((r) => setTimeout(r, 3000));
         tries++;
         btn.textContent = `⏳ Đang crawl... ${tries * 3}s`;
-        const st = await fetch('/api/crawl-status').then(r => r.json()).catch(() => ({ crawling: false }));
-        if (!st.crawling) break;
+        const st = await fetch('/api/crawl-status').then((r) => r.json()).catch(() => ({ crawling: false }));
+        stillCrawling = !!st.crawling;
+        if (!stillCrawling) {
+          await load();
+          const errMsg = st.lastCrawl && st.lastCrawl.error ? `\nLưu ý: ${st.lastCrawl.error}` : '';
+          alert(`Crawl xong: ${ALL.length} trận${errMsg}`);
+          return;
+        }
       }
     }
     await load();
-    alert(`Crawl xong: ${ALL.length} trận`);
+    if (stillCrawling) {
+      alert('Server vẫn đang crawl nền (hơi lâu). Hãy đợi thêm rồi bấm F5 tải lại trang.');
+    } else {
+      alert(`Crawl xong: ${ALL.length} trận`);
+    }
   } catch (err) {
     alert('Crawl lỗi — bạn đang mở web bằng node server.js (npm start) chưa? ' + err.message);
   } finally {

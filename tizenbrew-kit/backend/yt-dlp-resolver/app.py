@@ -4,6 +4,7 @@ import logging
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.request
 from contextlib import asynccontextmanager
@@ -19,8 +20,22 @@ from starlette.concurrency import run_in_threadpool
 
 logger = logging.getLogger("yt-dlp-resolver")
 
-DEFAULT_PROXY_HOST = "103.195.238.24"
+DEFAULT_PROXY_HOST = ""
 DEFAULT_PROXY_PORT = "443"
+PROXY_COOLDOWN_SECONDS = 600
+_proxy_disabled_until = 0.0
+
+
+def mark_proxy_failed(reason: str | Exception | None = None) -> None:
+    """Bypass proxy temporarily after connection/timeout failure."""
+    global _proxy_disabled_until
+    _proxy_disabled_until = time.monotonic() + PROXY_COOLDOWN_SECONDS
+    if reason:
+        logger.warning("Proxy bypassed for %ds due to error: %s", PROXY_COOLDOWN_SECONDS, reason)
+
+
+def is_proxy_bypassed() -> bool:
+    return time.monotonic() < _proxy_disabled_until
 
 
 def is_proxy_error(err: str | Exception | None) -> bool:
@@ -47,14 +62,10 @@ def is_proxy_error(err: str | Exception | None) -> bool:
 
 
 def get_proxy_url() -> str | None:
-    """Return the configured proxy URL, or None if proxy is not enabled.
+    """Return the configured proxy URL, or None if proxy is not enabled or currently bypassed."""
+    if is_proxy_bypassed():
+        return None
 
-    Can be configured in Render environment via:
-    - PROXY_URL / HTTP_PROXY / HTTPS_PROXY (full URL e.g. http://user:pass@103.195.238.24:443)
-    - PROXY_USER and PROXY_PASS (host defaults to 103.195.238.24, port to 443)
-    - PROXY_HOST and PROXY_PORT (optional overrides)
-    - ENABLE_PROXY=1 (to enable proxy without authentication if allowed)
-    """
     for var_name in ("PROXY_URL", "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
         val = os.environ.get(var_name, "").strip()
         if val:
@@ -65,12 +76,11 @@ def get_proxy_url() -> str | None:
     user = os.environ.get("PROXY_USER", "").strip()
     password = os.environ.get("PROXY_PASS", "").strip()
     explicit_host = os.environ.get("PROXY_HOST", "").strip()
-    enable_flag = os.environ.get("ENABLE_PROXY", "").strip().lower() in ("1", "true", "yes")
-
-    if not (user or password or explicit_host or enable_flag):
-        return None
 
     host = explicit_host or DEFAULT_PROXY_HOST
+    if not host:
+        return None
+
     port = os.environ.get("PROXY_PORT", "").strip() or DEFAULT_PROXY_PORT
 
     if user and password:
@@ -184,6 +194,7 @@ def tiktok_try_api(video_id: str) -> dict | None:
             resp = opener.open(req, timeout=15)
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             if get_proxy_url():
+                mark_proxy_failed(exc)
                 logger.warning("tiktok_try_api proxy failed (%s), falling back to direct", exc)
                 opener = build_http_opener(use_proxy=False)
                 resp = opener.open(req, timeout=15)
@@ -430,6 +441,7 @@ def run_yt_dlp(url: str, extra_args: list[str] | None = None, allow_fallback: bo
         res = subprocess.run(cmd, capture_output=True, timeout=60,
                              encoding="utf-8", errors="replace")
         if res.returncode != 0 and proxy_url and allow_fallback and is_proxy_error(res.stderr):
+            mark_proxy_failed(res.stderr.strip()[:200])
             logger.warning("yt-dlp proxy failed (%s), falling back to direct connection", res.stderr.strip()[:200])
             direct_cmd = [YT_DLP, "--dump-json", "--no-download"]
             if extra_args:
@@ -440,6 +452,7 @@ def run_yt_dlp(url: str, extra_args: list[str] | None = None, allow_fallback: bo
         return res
     except subprocess.TimeoutExpired:
         if proxy_url and allow_fallback:
+            mark_proxy_failed("yt-dlp timeout")
             logger.warning("yt-dlp proxy timed out, falling back to direct connection")
             direct_cmd = [YT_DLP, "--dump-json", "--no-download"]
             if extra_args:
@@ -592,7 +605,8 @@ def proxy_headers(source_url: str, range_header: str | None) -> dict[str, str]:
 
 
 async def proxy_cdn(request: Request, cdn_url: str, source_url: str) -> StreamingResponse:
-    client: httpx.AsyncClient = request.app.state.http_client
+    direct_client: httpx.AsyncClient | None = getattr(request.app.state, "direct_http_client", None)
+    client: httpx.AsyncClient = direct_client if (is_proxy_bypassed() and direct_client) else request.app.state.http_client
     upstream_request = client.build_request(
         "GET",
         cdn_url,
@@ -600,11 +614,9 @@ async def proxy_cdn(request: Request, cdn_url: str, source_url: str) -> Streamin
     )
     try:
         upstream = await client.send(upstream_request, stream=True)
-    except httpx.TimeoutException as exc:
-        raise HTTPException(status_code=504, detail=f"CDN timeout: {exc}")
-    except (httpx.ProxyError, httpx.ConnectError) as exc:
-        direct_client: httpx.AsyncClient | None = getattr(request.app.state, "direct_http_client", None)
+    except (httpx.ProxyError, httpx.ConnectError, httpx.TimeoutException) as exc:
         if direct_client and direct_client is not client:
+            mark_proxy_failed(exc)
             logger.warning("CDN proxy streaming failed (%s), falling back to direct client", exc)
             direct_request = direct_client.build_request(
                 "GET",
@@ -617,6 +629,8 @@ async def proxy_cdn(request: Request, cdn_url: str, source_url: str) -> Streamin
                 raise HTTPException(status_code=504, detail=f"CDN timeout: {d_exc}")
             except httpx.HTTPError as d_exc:
                 raise HTTPException(status_code=502, detail=f"CDN fetch failed: {d_exc}")
+        elif isinstance(exc, httpx.TimeoutException):
+            raise HTTPException(status_code=504, detail=f"CDN timeout: {exc}")
         else:
             raise HTTPException(status_code=502, detail=f"CDN fetch failed: {exc}")
     except httpx.HTTPError as exc:
@@ -668,6 +682,7 @@ def resolve_and_get_cdn(url: str) -> str:
             r = subprocess.run(cmd, capture_output=True, timeout=60,
                                encoding="utf-8", errors="replace")
             if r.returncode != 0 and proxy_url and is_proxy_error(r.stderr):
+                mark_proxy_failed(r.stderr.strip()[:200])
                 logger.warning("Facebook yt-dlp proxy failed (%s), falling back to direct", r.stderr.strip()[:200])
                 direct_cmd = [
                     YT_DLP,
@@ -683,6 +698,7 @@ def resolve_and_get_cdn(url: str) -> str:
                                    encoding="utf-8", errors="replace")
         except subprocess.TimeoutExpired:
             if proxy_url:
+                mark_proxy_failed("Facebook yt-dlp timeout")
                 logger.warning("Facebook yt-dlp proxy timed out, falling back to direct")
                 direct_cmd = [
                     YT_DLP,
@@ -831,7 +847,7 @@ def health():
         parsed = urlparse(proxy)
         host_port = parsed.netloc.split("@")[-1]
         proxy_host = f"{parsed.scheme}://{host_port}"
-    return {"ok": True, "version": "0.4.2", "proxy": proxy_host}
+    return {"ok": True, "version": "0.4.2", "proxy": proxy_host, "proxyBypassed": is_proxy_bypassed()}
 
 
 @app.get("/resolve", response_model=ResolveResponse)

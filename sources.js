@@ -21,7 +21,7 @@ export const SOURCES = [
   {
     id: 'xoilac',
     name: 'Xoilac',
-    scheduleUrl: 'https://xoilacd.tv/',
+    scheduleUrl: 'https://xoilac-tv.app/',
     strategy: 'blv',
     linkSelector: 'a',
     fallbacks: [

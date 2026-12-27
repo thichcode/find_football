@@ -21,4 +21,8 @@ main { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .play-tag .get-btn.loading { background: #334155; color: #fbbf24; cursor: wait; }
 .play-tag .get-btn.error { background: #7f1d1d; color: #fca5a5; }
 .google-link { color: #7dd3fc; text-decoration: none; font-size: 13px; margin-left: 4px; }
+.watch-now-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 6px; background: #16a34a; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; margin-left: 8px; vertical-align: middle; }
+.watch-now-btn:hover { background: #15803d; }
+.watch-now-btn.probe-mode { background: #0284c7; }
+.watch-now-btn.probe-mode:hover { background: #0369a1; }
 .fav { float: right; cursor: pointer; }

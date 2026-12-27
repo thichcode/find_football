@@ -1,6 +1,6 @@
 // app.js
 import { matchesQuery, matchStatus, matchDateGMT7, todayGMT7, addDaysToDateStr } from './lib/normalize.js';
-import { resolveStreamFromPage } from './lib/stream.js';
+import { resolveStreamFromPage, fetchLivingRoom, matchLivingRooms } from './lib/stream.js';
 let ALL = [];
 let onlyLive = false;
 const qEl = document.getElementById('q');
@@ -45,6 +45,27 @@ function fmtTime(m) {
   return d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
 }
 
+// Lưu danh sách BLV của trận để player.html có thể chuyển BLV hoặc auto-fallback khi lỗi
+function saveMatchContext(match, activeLink) {
+  try {
+    localStorage.setItem('ff_match_context', JSON.stringify({
+      title: `${match.home} vs ${match.away}`,
+      activeUrl: activeLink ? activeLink.url : '',
+      links: (match.links || []).map((l) => ({ label: l.label, url: l.url, streamUrl: l.streamUrl || '' })),
+      at: Date.now(),
+    }));
+  } catch {}
+}
+
+function buildPlayerHref(match, link) {
+  const title = `${match.home} vs ${match.away} (${link.label})`;
+  const params = new URLSearchParams();
+  if (link.streamUrl) params.set('src', link.streamUrl);
+  params.set('t', title);
+  if (link.url) params.set('page', link.url);
+  return 'player.html?' + params.toString();
+}
+
 // Giải mã link stream từ trình duyệt (module dùng chung lib/stream.js: cache livingRoom + probe ứng viên).
 async function resolveStreamFromClient(pageUrl, matchLinks) {
   try {
@@ -57,14 +78,14 @@ async function resolveStreamFromClient(pageUrl, matchLinks) {
 }
 
 // Xử lý nút Lấy link m3u8
-async function handleGetLink(btn, pageUrl, title, matchLinks) {
+async function handleGetLink(btn, pageUrl, title, match) {
   btn.disabled = true;
   btn.classList.add('loading');
   btn.textContent = '⏳ Đang lấy...';
 
   try {
     // 1. Thử giải mã trực tiếp từ client (tránh Cloudflare chặn server Render)
-    let streamUrl = await resolveStreamFromClient(pageUrl, matchLinks);
+    let streamUrl = await resolveStreamFromClient(pageUrl, match.links);
 
     // 2. Nếu client chưa giải được, fallback gọi qua API server
     if (!streamUrl) {
@@ -85,21 +106,27 @@ async function handleGetLink(btn, pageUrl, title, matchLinks) {
     }
 
     if (streamUrl) {
+      let matchedLink = null;
       // Cập nhật lại trong danh sách ALL
       for (const m of ALL) {
         for (const l of (m.links || [])) {
-          if (l.url === pageUrl) { l.streamUrl = streamUrl; l.streamCheckedAt = new Date().toISOString(); }
+          if (l.url === pageUrl) {
+            l.streamUrl = streamUrl;
+            l.streamCheckedAt = new Date().toISOString();
+            if (m === match) matchedLink = l;
+          }
         }
       }
 
       // Tạo nút Phát thay thế nút Get link
       const playA = document.createElement('a');
       playA.className = 'play-btn-link';
-      playA.href = `player.html?src=${encodeURIComponent(streamUrl)}&t=${encodeURIComponent(title)}`;
+      playA.href = `player.html?src=${encodeURIComponent(streamUrl)}&t=${encodeURIComponent(title)}&page=${encodeURIComponent(pageUrl)}`;
       playA.target = '_blank';
       playA.rel = 'noopener';
       playA.title = 'Phát stream m3u8 trên Player';
       playA.textContent = '▶ Phát';
+      playA.onclick = () => saveMatchContext(match, matchedLink || { url: pageUrl, streamUrl });
       btn.replaceWith(playA);
     } else {
       btn.classList.remove('loading');
@@ -141,9 +168,18 @@ function render() {
     div.className = 'card';
     const star = f.includes(m.home) ? '★' : '☆';
     const liveBadge = matchStatus(m) === 'live' ? '<span class="live">🔴 LIVE</span> ' : '';
+    const bestLink = (m.links || []).find((l) => l.streamUrl) || (m.links || [])[0];
+    const watchNowHtml = bestLink
+      ? `<a class="watch-now-btn${bestLink.streamUrl ? '' : ' probe-mode'}" href="${escHtml(buildPlayerHref(m, bestLink))}" target="_blank" rel="noopener" title="${bestLink.streamUrl ? 'Xem ngay stream đã sẵn sàng' : 'Mở Player và tự động dò BLV đang phát'}">▶ Xem ngay</a>`
+      : '';
     div.innerHTML = '<span class="fav" data-t="' + escHtml(m.home) + '">' + star + '</span>' +
-      '<div>' + liveBadge + '<b>' + escHtml(fmtTime(m)) + '</b> — ' + escHtml(m.home) + ' vs ' + escHtml(m.away) + ' <small>(' + escHtml(m.league || '') + ')</small></div>' +
+      '<div>' + liveBadge + '<b>' + escHtml(fmtTime(m)) + '</b> — ' + escHtml(m.home) + ' vs ' + escHtml(m.away) + ' <small>(' + escHtml(m.league || '') + ')</small>' + watchNowHtml + '</div>' +
       '<div class="links-row"></div>';
+
+    const watchBtn = div.querySelector('.watch-now-btn');
+    if (watchBtn && bestLink) {
+      watchBtn.onclick = () => saveMatchContext(m, bestLink);
+    }
 
     const linksRow = div.querySelector('.links-row');
     for (const l of (m.links || [])) {
@@ -163,18 +199,19 @@ function render() {
       if (l.streamUrl) {
         const playA = document.createElement('a');
         playA.className = 'play-btn-link';
-        playA.href = 'player.html?src=' + encodeURIComponent(l.streamUrl) + '&t=' + encodeURIComponent(title);
+        playA.href = buildPlayerHref(m, l);
         playA.target = '_blank';
         playA.rel = 'noopener';
         playA.title = 'Phát stream m3u8 trên Player' + (l.streamCheckedAt ? ' (kiểm tra lúc ' + l.streamCheckedAt + ')' : '');
         playA.textContent = '▶ Phát';
+        playA.onclick = () => saveMatchContext(m, l);
         tag.appendChild(playA);
       } else {
         const getBtn = document.createElement('button');
         getBtn.className = 'get-btn';
         getBtn.title = 'Lấy link m3u8 để phát';
         getBtn.textContent = '⚡ Lấy m3u8';
-        getBtn.onclick = () => handleGetLink(getBtn, l.url, title, m.links);
+        getBtn.onclick = () => handleGetLink(getBtn, l.url, title, m);
         tag.appendChild(getBtn);
       }
 
@@ -194,6 +231,17 @@ function render() {
   }
 }
 
+// Tự động đối chiếu 1 lần với livingRoom để bật sẵn nút ▶ Phát cho mọi BLV đang live.
+async function autoMatchLiveStreams() {
+  try {
+    const rows = await fetchLivingRoom({ timeoutMs: 6000 });
+    const count = matchLivingRooms(ALL, rows);
+    if (count > 0) render();
+  } catch (e) {
+    console.warn('autoMatchLiveStreams skip:', e && e.message);
+  }
+}
+
 async function load() {
   const res = await fetch('matches.json');
   ALL = await res.json();
@@ -202,6 +250,7 @@ async function load() {
   const srcIds = [...new Set(ALL.map((m) => m.source).filter(Boolean))];
   sourceEl.innerHTML = '<option value="all">Mọi web</option>' + srcIds.map((s) => `<option value="${s}">${srcName(s)}</option>`).join('');
   render();
+  autoMatchLiveStreams();
 }
 
 qEl.oninput = render;

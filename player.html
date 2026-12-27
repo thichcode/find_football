@@ -18,6 +18,12 @@
   input, select { flex: 1; min-width: 200px; background: #222; color: #eee; border: 1px solid #444; }
   button { cursor: pointer; background: #2563eb; color: #fff; border: 1px solid #3b82f6; font-weight: 600; }
   button:hover { background: #1d4ed8; }
+  #blv-bar { display: none; flex-wrap: wrap; gap: 6px; margin: 10px 0; align-items: center; }
+  .blv-label { font-size: 13px; color: #999; margin-right: 4px; }
+  .blv-chip { padding: 5px 10px; font-size: 13px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; font-weight: 500; }
+  .blv-chip:hover { background: #334155; color: #fff; }
+  .blv-chip.active { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 600; }
+  .blv-chip.failed { background: #451a1a; border-color: #7f1d1d; color: #fca5a5; }
   #status { min-height: 1.5em; color: #ffb84d; font-size: 14px; }
   .hint { color: #999; font-size: 13px; line-height: 1.5; }
 </style>
@@ -29,79 +35,238 @@
   </div>
   <h2 id="title">Player</h2>
   <video id="v" controls playsinline></video>
+  <div id="blv-bar"></div>
   <div class="row">
-    <input id="src" placeholder="Dán link .m3u8 (F12 → Network → lọc m3u8 lúc đang xem)">
+    <input id="src" placeholder="Dán link .m3u8 hoặc link trận đấu">
     <button id="play">▶ Phát</button>
   </div>
   <div class="row">
     <select id="saved"><option value="">— Hoặc chọn stream đã lưu —</option></select>
   </div>
   <p id="status"></p>
-  <p class="hint">Player chỉ phát trực tiếp link định dạng <code>.m3u8</code>. Nếu link là trang web, hệ thống sẽ tự dò stream .m3u8 từ BLV.</p>
+  <p class="hint">Tự động nhận link từ BLV, tự làm mới token khi hết hạn và tự chuyển BLV dự phòng nếu luồng lỗi.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <script type="module">
-import { resolveStreamFromPage } from './lib/stream.js';
-import { matchStatus } from './lib/normalize.js';
+import {
+  resolveStreamFromPage,
+  fetchLivingRoom,
+  isStreamUrl,
+  extractBlvId,
+  normalizeRoomId,
+  streamCandidates,
+} from './lib/stream.js';
+
 (function () {
   const v = document.getElementById('v');
   const srcEl = document.getElementById('src');
   const savedEl = document.getElementById('saved');
   const statusEl = document.getElementById('status');
   const titleEl = document.getElementById('title');
+  const blvBar = document.getElementById('blv-bar');
   let hls = null;
 
   const q = new URLSearchParams(location.search);
   const say = (t) => { statusEl.textContent = t; };
 
-  function play(url, label) {
-    if (!url) return;
-    if (hls) { hls.destroy(); hls = null; }
-    titleEl.textContent = label || 'Player';
-    if (/\.m3u8(\?|#|$)/i.test(url)) {
-      if (window.Hls && Hls.isSupported()) {
-        hls = new Hls();
-        hls.on(Hls.Events.ERROR, (_, data) => { say('Lỗi phát stream: ' + (data.details || data.type)); });
-        hls.loadSource(url);
-        hls.attachMedia(v);
-        say('Đang tải stream…');
-      } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
-        v.src = url;
-        say('Phát stream HLS (native iOS/Safari)…');
-      } else {
-        v.src = url;
-        say('Phát trực tiếp (native)…');
+  let matchLinks = [];
+  let matchTitle = q.get('t') || 'Player';
+  let currentBlvIdx = -1;
+  let refreshedSet = new Set();
+  let failedSet = new Set();
+  let playAttemptId = 0;
+
+  function loadContext(pageUrl) {
+    try {
+      const raw = localStorage.getItem('ff_match_context');
+      if (!raw) return;
+      const ctx = JSON.parse(raw);
+      if (!ctx || !Array.isArray(ctx.links) || !ctx.links.length) return;
+      if (Date.now() - (ctx.at || 0) > 6 * 3600 * 1000) return;
+      if (pageUrl && !ctx.links.some((l) => l.url === pageUrl) && ctx.activeUrl !== pageUrl) return;
+      matchLinks = ctx.links;
+      if (ctx.title && !q.get('t')) matchTitle = ctx.title;
+      if (pageUrl) {
+        currentBlvIdx = matchLinks.findIndex((l) => l.url === pageUrl);
       }
-      v.play().catch(() => {});
-    } else if (/^https?:/i.test(url)) {
-      say('Đang dò link .m3u8 từ link trận...');
-      resolveStreamFromPage(url).then((resolved) => { const streamUrl = resolved ? resolved.streamUrl : null;
-        if (streamUrl) {
-          srcEl.value = streamUrl;
-          play(streamUrl, label);
-          fetch('/api/sniff', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url, streamUrl }),
-          }).catch(() => {});
-        } else {
-          say('Không tìm thấy stream .m3u8 từ link này. Vui lòng mở trang web hoặc dán link .m3u8.');
-        }
-      });
-    } else {
-      say('Link không hợp lệ.');
-    }
+      renderBlvBar();
+    } catch {}
   }
 
-  document.getElementById('play').onclick = () => play(srcEl.value.trim(), 'Link dán tay');
+  function renderBlvBar() {
+    if (!matchLinks.length) { blvBar.style.display = 'none'; return; }
+    blvBar.style.display = 'flex';
+    blvBar.innerHTML = '<span class="blv-label">BLV của trận:</span>';
+    matchLinks.forEach((l, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'blv-chip'
+        + (idx === currentBlvIdx ? ' active' : '')
+        + (failedSet.has(idx) ? ' failed' : '');
+      btn.textContent = l.label || ('BLV ' + (idx + 1));
+      btn.onclick = () => switchToBlv(idx, true);
+      blvBar.appendChild(btn);
+    });
+  }
 
-  // Nạp các streamUrl đã lưu trong matches.json (do bot sniff giờ đá hoặc dán tay qua API).
-  // Refresh mỗi 60s để bắt link sniff nền mới nhất.
+  async function refreshTokenForLink(link) {
+    const bid = extractBlvId(link && link.url);
+    if (!bid) return null;
+    try {
+      const rows = await fetchLivingRoom({ force: true, timeoutMs: 6000 });
+      const found = (rows || []).find((r) => normalizeRoomId(r && r.id) === normalizeRoomId(bid));
+      if (found && found.stream) return streamCandidates(found.stream)[0] || null;
+    } catch {}
+    return null;
+  }
+
+  async function handleStreamError(reason) {
+    const attempt = playAttemptId;
+    if (currentBlvIdx >= 0 && matchLinks[currentBlvIdx]) {
+      const cur = matchLinks[currentBlvIdx];
+      // 1. Thử làm mới token 1 lần cho BLV hiện tại
+      if (!refreshedSet.has(currentBlvIdx)) {
+        refreshedSet.add(currentBlvIdx);
+        say(reason + ' — Đang làm mới token...');
+        const fresh = await refreshTokenForLink(cur);
+        if (attempt !== playAttemptId) return;
+        if (fresh && fresh !== srcEl.value) {
+          cur.streamUrl = fresh;
+          srcEl.value = fresh;
+          playStream(fresh, `${matchTitle} (${cur.label})`, false);
+          return;
+        }
+      }
+      // 2. Chuyển sang BLV kế tiếp chưa thử
+      failedSet.add(currentBlvIdx);
+      renderBlvBar();
+      const nextIdx = matchLinks.findIndex((_, i) => i !== currentBlvIdx && !failedSet.has(i));
+      if (nextIdx !== -1) {
+        say(reason + ` — Tự chuyển sang ${matchLinks[nextIdx].label}...`);
+        await switchToBlv(nextIdx, false);
+        return;
+      }
+      say(reason + ' — Đã thử hết BLV của trận.');
+      return;
+    }
+    say(reason);
+  }
+
+  async function switchToBlv(idx, resetFailures = false) {
+    if (idx < 0 || idx >= matchLinks.length) return;
+    if (resetFailures) {
+      failedSet = new Set();
+      refreshedSet = new Set();
+    }
+    currentBlvIdx = idx;
+    renderBlvBar();
+    const link = matchLinks[idx];
+    const label = matchTitle.includes('(') ? matchTitle : `${matchTitle} (${link.label})`;
+    await play(link.streamUrl || link.url, label);
+  }
+
+  function playStream(url, label, resetAttempt = true) {
+    if (resetAttempt) playAttemptId++;
+    const attempt = playAttemptId;
+    if (hls) { hls.destroy(); hls = null; }
+    titleEl.textContent = label || 'Player';
+    srcEl.value = url;
+
+    if (window.Hls && Hls.isSupported()) {
+      hls = new Hls();
+      hls.on(Hls.Events.ERROR, (_, data) => {
+        if (attempt !== playAttemptId) return;
+        if (data && data.fatal) {
+          handleStreamError('Lỗi phát: ' + (data.details || data.type));
+        }
+      });
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        if (attempt === playAttemptId) say('Đang phát stream.');
+      });
+      hls.loadSource(url);
+      hls.attachMedia(v);
+      say('Đang tải stream…');
+    } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      v.src = url;
+      say('Phát stream HLS (native iOS/Safari)…');
+    } else {
+      v.src = url;
+      say('Phát trực tiếp (native)…');
+    }
+    v.play().catch(() => {});
+  }
+
+  async function play(url, label) {
+    if (!url) return;
+    const attempt = ++playAttemptId;
+    if (isStreamUrl(url)) {
+      playStream(url, label, false);
+      return;
+    }
+
+    if (/^https?:/i.test(url)) {
+      say('Đang tự động lấy link .m3u8...');
+      titleEl.textContent = label || 'Player';
+      let streamUrl = null;
+      const resolved = await resolveStreamFromPage(url, { matchLinks }).catch(() => null);
+      if (attempt !== playAttemptId) return;
+      if (resolved && resolved.streamUrl) {
+        streamUrl = resolved.streamUrl;
+      } else {
+        // Fallback gọi server nếu client không lấy được
+        const r = await fetch('/api/sniff', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url }),
+        }).then((res) => res.json()).catch(() => null);
+        if (attempt !== playAttemptId) return;
+        if (r && r.streamUrl) streamUrl = r.streamUrl;
+      }
+
+      if (streamUrl) {
+        if (currentBlvIdx >= 0 && matchLinks[currentBlvIdx]) {
+          matchLinks[currentBlvIdx].streamUrl = streamUrl;
+        }
+        fetch('/api/sniff', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, streamUrl }),
+        }).catch(() => {});
+        playStream(streamUrl, label, false);
+      } else {
+        await handleStreamError('Chưa có luồng cho BLV này');
+      }
+      return;
+    }
+    say('Link không hợp lệ.');
+  }
+
+  v.addEventListener('error', () => {
+    if (v.src && !hls) handleStreamError('Lỗi phát video');
+  });
+
+  document.getElementById('play').onclick = () => {
+    currentBlvIdx = -1;
+    failedSet = new Set();
+    refreshedSet = new Set();
+    renderBlvBar();
+    play(srcEl.value.trim(), 'Link dán tay');
+  };
+
   function loadSaved() {
     fetch('matches.json').then((r) => r.json()).then((all) => {
       const items = [];
-      for (const m of all) for (const l of (m.links || [])) {
-        if (l.streamUrl && matchStatus(m) !== 'finished') items.push({ t: `${m.home} vs ${m.away} — ${l.label}`, u: l.streamUrl });
+      const pageParam = q.get('page');
+      for (const m of all) {
+        for (const l of (m.links || [])) {
+          if (l.streamUrl) items.push({ t: `${m.home} vs ${m.away} — ${l.label}`, u: l.streamUrl });
+          if (pageParam && !matchLinks.length && l.url === pageParam) {
+            matchTitle = `${m.home} vs ${m.away}`;
+            matchLinks = (m.links || []).map((x) => ({ label: x.label, url: x.url, streamUrl: x.streamUrl || '' }));
+            currentBlvIdx = matchLinks.findIndex((x) => x.url === pageParam);
+            renderBlvBar();
+          }
+        }
       }
       savedEl.innerHTML = '<option value="">— Hoặc chọn stream đã lưu —</option>';
       for (const it of items.slice(0, 100)) {
@@ -109,21 +274,35 @@ import { matchStatus } from './lib/normalize.js';
         o.value = it.u; o.textContent = it.t;
         savedEl.appendChild(o);
       }
-      if (!items.length) say('Chưa có stream nào được lưu — dán link tay ở trên.');
-    }).catch(() => say('Không đọc được matches.json.'));
+      if (!items.length && !q.get('src') && !q.get('page')) {
+        say('Chưa có stream nào được lưu — dán link tay ở trên.');
+      }
+    }).catch(() => {
+      if (!q.get('src') && !q.get('page')) say('Không đọc được matches.json.');
+    });
   }
+
+  const pageParam = q.get('page');
+  loadContext(pageParam);
   loadSaved();
   setInterval(loadSaved, 60000);
 
+  if (q.get('src')) {
+    play(q.get('src'), q.get('t') || matchTitle);
+  } else if (pageParam) {
+    play(pageParam, q.get('t') || matchTitle);
+  }
+
   savedEl.onchange = () => {
     const o = savedEl.selectedOptions[0];
-    if (o && o.value) { srcEl.value = o.value; play(o.value, o.textContent); }
+    if (o && o.value) {
+      currentBlvIdx = -1;
+      failedSet = new Set();
+      refreshedSet = new Set();
+      renderBlvBar();
+      play(o.value, o.textContent);
+    }
   };
-
-  if (q.get('src')) {
-    srcEl.value = q.get('src');
-    play(q.get('src'), q.get('t') || 'Player');
-  }
 })();
 </script>
 </body>

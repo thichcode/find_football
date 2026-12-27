@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { runCrawl, sniffStreamUrl, isStreamUrl, fastResolveStream, writeJsonAtomic } from './crawler.js';
-import { canonicalUrl, matchStatus } from './lib/normalize.js';
+import { canonicalUrl, matchStatus, matchDateGMT7, todayGMT7 } from './lib/normalize.js';
 import { startTelegram } from './telegram.js';
 
 const ROOT = process.cwd();
@@ -411,4 +411,23 @@ async function syncFromGitHub() {
     console.log('GitHub sync fail:', e.message);
   }
 }
-syncFromGitHub().catch(() => {});
+let lastAutoCrawlAt = 0;
+function hasTodayMatches(matches) {
+  const today = todayGMT7();
+  return (matches || []).some((m) => matchDateGMT7(m && m.kickoffISO) === today);
+}
+async function ensureTodayMatches() {
+  if (crawling) return;
+  if (Date.now() - lastAutoCrawlAt < 30 * 60 * 1000) return;
+  if (hasTodayMatches(readMatches())) return;
+  lastAutoCrawlAt = Date.now();
+  console.log('Auto-crawl: chưa có trận hôm nay (' + todayGMT7() + '), chạy crawl nền...');
+  try {
+    const r = await doCrawl();
+    console.log('Auto-crawl xong:', r && r.count, 'trận');
+  } catch (e) {
+    console.log('Auto-crawl lỗi:', e && e.message);
+  }
+}
+syncFromGitHub().finally(() => setTimeout(() => ensureTodayMatches().catch(() => {}), 10 * 1000));
+setInterval(() => ensureTodayMatches().catch(() => {}), 30 * 60 * 1000);

@@ -1,7 +1,7 @@
 {
   "socolive": [
-    "https://socolivef.me/",
     "https://socolive.channel/",
+    "https://socolivef.me/",
     "https://socolive9.icu/"
   ],
   "__health": {
@@ -42,9 +42,9 @@
       "lastFailAt": "2026-12-16T13:21:00.435Z"
     },
     "socolive|https://socolive.channel/": {
-      "ok": 1,
+      "ok": 2,
       "fail": 0,
-      "lastOkAt": "2026-12-16T13:21:32.366Z",
+      "lastOkAt": "2026-12-28T17:02:45.076Z",
       "lastFailAt": null
     },
     "xoilac|https://xoilacd.tv/": {
@@ -55,9 +55,9 @@
     },
     "xoilac|https://xoilac-net.live/": {
       "ok": 0,
-      "fail": 2,
+      "fail": 3,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-27T13:50:58.771Z"
+      "lastFailAt": "2026-12-28T17:03:24.444Z"
     },
     "xoilac|https://xoilac-2.biz/": {
       "ok": 0,
@@ -67,9 +67,9 @@
     },
     "xoilac|https://xoilacxxw.cc/": {
       "ok": 0,
-      "fail": 1,
+      "fail": 2,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-16T13:22:28.039Z"
+      "lastFailAt": "2026-12-28T17:04:18.673Z"
     },
     "xoilac|https://xoilactv.town/": {
       "ok": 0,
@@ -79,9 +79,9 @@
     },
     "xoilac|https://xoilac-tv.app/": {
       "ok": 1,
-      "fail": 1,
+      "fail": 2,
       "lastOkAt": "2026-12-27T13:51:28.851Z",
-      "lastFailAt": "2026-12-16T13:23:10.536Z"
+      "lastFailAt": "2026-12-28T17:03:18.772Z"
     },
     "xoilac|https://xoilactv.cab/": {
       "ok": 0,
@@ -94,6 +94,24 @@
       "fail": 1,
       "lastOkAt": null,
       "lastFailAt": "2026-12-27T13:51:24.909Z"
+    },
+    "xoilac|https://xoilactv10.gdn/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-28T17:04:46.558Z"
+    },
+    "xoilac|https://xoilac36.net/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-28T17:05:14.243Z"
+    },
+    "xoilac|https://xoilaczbc.com/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2026-12-28T17:05:47.067Z"
     }
   },
   "xoilac": [

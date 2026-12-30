@@ -240,31 +240,6 @@
     "status": "finished"
   },
   {
-    "home": "al minaa sc",
-    "away": "al shorta",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-30T00:00:00+07:00",
-    "isLive": false,
-    "source": "socolive",
-    "sources": [
-      "socolive",
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-minaa-sc-vs-al-shorta-30-12-2026/"
-      },
-      {
-        "label": "BLV Hôm nay, 20:30",
-        "url": "https://xoilac-tv.app/truc-tiep/al-minaa-sc-vs-al-shorta-30-12-2026"
-      }
-    ],
-    "blv": "Hôm nay, 20:30",
-    "status": "unknown"
-  },
-  {
     "home": "al jazirauae",
     "away": "baniyas club",
     "league": "Tong hop",
@@ -279,7 +254,7 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026"
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/"
       },
       {
         "label": "BLV Al-Jazira(UAE)",
@@ -327,6 +302,31 @@
       }
     ],
     "blv": "Hôm nay, 23:00",
+    "status": "unknown"
+  },
+  {
+    "home": "al minaa sc",
+    "away": "al shorta",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-30T00:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-minaa-sc-vs-al-shorta-30-12-2026/"
+      },
+      {
+        "label": "BLV Hôm nay, 20:30",
+        "url": "https://xoilac-tv.app/truc-tiep/al-minaa-sc-vs-al-shorta-30-12-2026"
+      }
+    ],
+    "blv": "Hôm nay, 20:30",
     "status": "unknown"
   },
   {
@@ -694,7 +694,7 @@
     "away": "Al Shorta",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "sources": [
       "socolive"
@@ -715,14 +715,14 @@
       }
     ],
     "blv": "VIP",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "Al-Naft SC",
     "away": "Al Zawraa SC",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -752,14 +752,14 @@
       }
     ],
     "blv": "NHỊ CA",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "al naft",
     "away": "al zawraa",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -776,14 +776,14 @@
       }
     ],
     "blv": "REDBULL",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "al minaa",
     "away": "ai shorta",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T20:30:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -800,7 +800,7 @@
       }
     ],
     "blv": "WARRIOR",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "Al-Adalah",
@@ -820,18 +820,6 @@
         "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/"
       },
       {
-        "label": "BLV ENZO",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/?blv=380460",
-        "streamUrl": "https://pull.niues.live/live/stream-380460_lhd.m3u8?auth_key=1798646913-0-0-200a176c21c56c2d763720e126f0df82",
-        "streamCheckedAt": "2026-12-30T15:08:38.792Z"
-      },
-      {
-        "label": "BLV KENCHU",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/?blv=622602",
-        "streamUrl": "https://pull.niues.live/live/stream-9912124_lhd.m3u8?auth_key=1798646913-0-0-b2fa14d538d48f4cb7b5c800ef4700e8",
-        "streamCheckedAt": "2026-12-30T15:08:38.956Z"
-      },
-      {
         "label": "BLV A WIN",
         "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/?blv=536185",
         "streamUrl": "https://pull.niues.live/live/stream-536185_lhd.m3u8?auth_key=1798646913-0-0-36f2b2a8cd9f93f00c71e90cb82d17c5",
@@ -842,6 +830,18 @@
         "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/?blv=597929",
         "streamUrl": "https://pull.niues.live/live/stream-597929_lhd.m3u8?auth_key=1798646913-0-0-7d9726efee8009310057079a928bbd32",
         "streamCheckedAt": "2026-12-30T15:08:39.502Z"
+      },
+      {
+        "label": "BLV ENZO",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/?blv=380460",
+        "streamUrl": "https://pull.niues.live/live/stream-380460_lhd.m3u8?auth_key=1798646913-0-0-200a176c21c56c2d763720e126f0df82",
+        "streamCheckedAt": "2026-12-30T15:08:38.792Z"
+      },
+      {
+        "label": "BLV KENCHU",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026/?blv=622602",
+        "streamUrl": "https://pull.niues.live/live/stream-9912124_lhd.m3u8?auth_key=1798646913-0-0-b2fa14d538d48f4cb7b5c800ef4700e8",
+        "streamCheckedAt": "2026-12-30T15:08:38.956Z"
       },
       {
         "label": "Link 1",
@@ -856,7 +856,7 @@
         "url": "https://xoilac-tv.app/truc-tiep/al-adalah-vs-al-zulfi-30-12-2026"
       }
     ],
-    "blv": "ENZO",
+    "blv": "A WIN",
     "status": "live"
   },
   {
@@ -864,7 +864,7 @@
     "away": "Baniyas Club",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T22:45:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "socolive",
     "sources": [
       "socolive"
@@ -872,39 +872,51 @@
     "timeKnown": true,
     "links": [
       {
-        "label": "BLV TYPN",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026?blv=170430"
+        "label": "BLV REDBULL",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/?blv=273736",
+        "streamUrl": "https://pull.niues.live/live/stream-9912131_lhd.m3u8?auth_key=1798650064-0-0-260c90e57697cbb1945e0f1eff075c23",
+        "streamCheckedAt": "2026-12-30T16:01:08.368Z"
       },
       {
         "label": "BLV TOMIA",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026?blv=187579"
-      },
-      {
-        "label": "BLV LÃO LÂM",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026?blv=527384"
-      },
-      {
-        "label": "BLV HEHE",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026?blv=622241"
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/?blv=187579",
+        "streamUrl": "https://pull.niues.live/live/stream-9912008_lhd.m3u8?auth_key=1798650064-0-0-06e72920a6d2e3083e8ea22e636e5776",
+        "streamCheckedAt": "2026-12-30T16:01:08.526Z"
       },
       {
         "label": "BLV LOGAN",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026?blv=552832"
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/?blv=552832",
+        "streamUrl": "https://pull.niues.live/live/stream-552832_lhd.m3u8?auth_key=1798650064-0-0-68b886e4600f5aae789dab7387f6fe07",
+        "streamCheckedAt": "2026-12-30T16:01:08.580Z"
       },
       {
-        "label": "BLV REDBULL",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026?blv=273736"
+        "label": "BLV TYPN",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/?blv=170430",
+        "streamUrl": "https://pull.niues.live/live/stream-9912009_lhd.m3u8?auth_key=1798650064-0-0-532dd901a3d909919383c9aee51b9a0a",
+        "streamCheckedAt": "2026-12-30T16:01:08.631Z"
+      },
+      {
+        "label": "BLV HEHE",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/?blv=622241",
+        "streamUrl": "https://pull.niues.live/live/stream-622241_lhd.m3u8?auth_key=1798650064-0-0-f6ba472a58c14a579cdf86f307087a14",
+        "streamCheckedAt": "2026-12-30T16:01:08.686Z"
+      },
+      {
+        "label": "BLV LÃO LÂM",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-jazirauae-vs-baniyas-club-30-12-2026/?blv=527384",
+        "streamUrl": "https://pull.niues.live/live/stream-527384_lhd.m3u8?auth_key=1798650064-0-0-59bf633e4e8fc3898989add5637ba61a",
+        "streamCheckedAt": "2026-12-30T16:01:08.737Z"
       }
     ],
-    "blv": "TYPN",
-    "status": "upcoming"
+    "blv": "REDBULL",
+    "status": "live"
   },
   {
     "home": "al jazira",
     "away": "bani yas",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T22:45:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -921,14 +933,14 @@
       }
     ],
     "blv": "REVIVE",
-    "status": "upcoming"
+    "status": "live"
   },
   {
     "home": "Al-Faisaly Amman",
     "away": "Al-Salt",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T23:00:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -941,20 +953,28 @@
         "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026"
       },
       {
-        "label": "BLV LAVIE",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=631377"
-      },
-      {
-        "label": "BLV PEANUT",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=620084"
-      },
-      {
         "label": "BLV XO",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=472241"
+        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=472241",
+        "streamUrl": "https://pull.niur.live/live/stream-9912132_lhd.m3u8?txSecret=0ab308e8183cb4dbc8c9249bd1f9cb11&txTime=6b357f20",
+        "streamCheckedAt": "2026-12-30T16:01:19.416Z"
+      },
+      {
+        "label": "BLV LAVIE",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=631377",
+        "streamUrl": "https://pull.niur.live/live/stream-631377_lhd.m3u8?txSecret=43508cb6c3616b82e416fe424a6ab9a9&txTime=6b357f20",
+        "streamCheckedAt": "2026-12-30T16:01:19.522Z"
       },
       {
         "label": "BLV A CHOÉN",
-        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=632735"
+        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=632735",
+        "streamUrl": "https://pull.niues.live/live/stream-632735_lhd.m3u8?auth_key=1798650064-0-0-42d5f46b1313d9a0cb0db043b5809058",
+        "streamCheckedAt": "2026-12-30T16:01:19.678Z"
+      },
+      {
+        "label": "BLV PEANUT",
+        "url": "https://footballstreamingapp.com/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026?blv=620084",
+        "streamUrl": "https://pull.niues.live/live/stream-620084_lhd.m3u8?auth_key=1798650064-0-0-7ffc290d1d57e55b766ebb3cddfbebd8",
+        "streamCheckedAt": "2026-12-30T16:01:19.828Z"
       },
       {
         "label": "Link 1",
@@ -969,15 +989,15 @@
         "url": "https://xoilac-tv.app/truc-tiep/al-faisaly-amman-vs-al-salt-30-12-2026"
       }
     ],
-    "blv": "LAVIE",
-    "status": "upcoming"
+    "blv": "XO",
+    "status": "live"
   },
   {
     "home": "Wydad Temara",
     "away": "Raja Club Athletic",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T23:00:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -990,35 +1010,43 @@
         "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026"
       },
       {
+        "label": "BLV 5 LỬA",
+        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=250874",
+        "streamUrl": "https://pull.niues.live/live/stream-991140_lhd.m3u8?auth_key=1798650064-0-0-a90e7af21e74d79f7ffd1855f3ad518d",
+        "streamCheckedAt": "2026-12-30T16:01:21.209Z"
+      },
+      {
         "label": "BLV MP3",
-        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=621840"
+        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=621840",
+        "streamUrl": "https://pull.niues.live/live/stream-621840_lhd.m3u8?auth_key=1798650064-0-0-eed7513ae81c74e4c362ed20d1a830d4",
+        "streamCheckedAt": "2026-12-30T16:01:21.290Z"
       },
       {
         "label": "BLV ANH TÀI",
-        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=406865"
-      },
-      {
-        "label": "BLV 5 LỬA",
-        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=250874"
+        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=406865",
+        "streamUrl": "https://pull.niur.live/live/stream-406865_lhd.m3u8?txSecret=808b2821bf6d8792bb411cdc3b82f999&txTime=6b357f20",
+        "streamCheckedAt": "2026-12-30T16:01:21.366Z"
       },
       {
         "label": "BLV VINFAST",
-        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=617313"
+        "url": "https://footballstreamingapp.com/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026?blv=617313",
+        "streamUrl": "https://pull.niues.live/live/stream-617313_lhd.m3u8?auth_key=1798650064-0-0-e8d40cd97662a4343c978c07a40e5a4d",
+        "streamCheckedAt": "2026-12-30T16:01:21.417Z"
       },
       {
         "label": "BLV Hôm nay, 23:00",
         "url": "https://xoilac-tv.app/truc-tiep/wydad-temara-vs-raja-club-athletic-30-12-2026"
       }
     ],
-    "blv": "MP3",
-    "status": "upcoming"
+    "blv": "5 LỬA",
+    "status": "live"
   },
   {
     "home": "newroz scirq",
     "away": "erbil",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T23:00:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1035,14 +1063,14 @@
       }
     ],
     "blv": "LAVIE",
-    "status": "upcoming"
+    "status": "live"
   },
   {
     "home": "al quwa al jawiya",
     "away": "al jolan sc",
     "league": "Tong hop",
     "kickoffISO": "2026-12-30T23:00:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1059,7 +1087,7 @@
       }
     ],
     "blv": "SPRITE",
-    "status": "upcoming"
+    "status": "live"
   },
   {
     "home": "Hapoel Haifa",
@@ -1083,16 +1111,16 @@
         "url": "https://footballstreamingapp.com/truc-tiep/hapoel-haifa-vs-maccabi-netanya-31-12-2026?blv=494201"
       },
       {
+        "label": "BLV LUCAS",
+        "url": "https://footballstreamingapp.com/truc-tiep/hapoel-haifa-vs-maccabi-netanya-31-12-2026?blv=304148"
+      },
+      {
         "label": "BLV BÉO",
         "url": "https://footballstreamingapp.com/truc-tiep/hapoel-haifa-vs-maccabi-netanya-31-12-2026?blv=459401"
       },
       {
         "label": "BLV LONG",
         "url": "https://footballstreamingapp.com/truc-tiep/hapoel-haifa-vs-maccabi-netanya-31-12-2026?blv=132343"
-      },
-      {
-        "label": "BLV LUCAS",
-        "url": "https://footballstreamingapp.com/truc-tiep/hapoel-haifa-vs-maccabi-netanya-31-12-2026?blv=304148"
       },
       {
         "label": "BLV Ngày mai, 00:45",
@@ -1120,19 +1148,19 @@
         "url": "https://footballstreamingapp.com/truc-tiep/hapoel-ramat-gan-vs-hapoel-tel-aviv-31-12-2026"
       },
       {
-        "label": "BLV BẢY",
-        "url": "https://footballstreamingapp.com/truc-tiep/hapoel-ramat-gan-vs-hapoel-tel-aviv-31-12-2026?blv=621843"
-      },
-      {
         "label": "BLV NHỊ CA",
         "url": "https://footballstreamingapp.com/truc-tiep/hapoel-ramat-gan-vs-hapoel-tel-aviv-31-12-2026?blv=633416"
+      },
+      {
+        "label": "BLV BẢY",
+        "url": "https://footballstreamingapp.com/truc-tiep/hapoel-ramat-gan-vs-hapoel-tel-aviv-31-12-2026?blv=621843"
       },
       {
         "label": "BLV Ngày mai, 01:00",
         "url": "https://xoilac-tv.app/truc-tiep/hapoel-ramat-gan-vs-hapoel-tel-aviv-31-12-2026"
       }
     ],
-    "blv": "BẢY",
+    "blv": "NHỊ CA",
     "status": "upcoming"
   },
   {
@@ -1186,12 +1214,12 @@
         "url": "https://footballstreamingapp.com/truc-tiep/feirense-vs-cd-tondela-31-12-2026"
       },
       {
-        "label": "BLV ANH TÀI",
-        "url": "https://footballstreamingapp.com/truc-tiep/feirense-vs-cd-tondela-31-12-2026?blv=406865"
-      },
-      {
         "label": "BLV BOSS",
         "url": "https://footballstreamingapp.com/truc-tiep/feirense-vs-cd-tondela-31-12-2026?blv=620504"
+      },
+      {
+        "label": "BLV ANH TÀI",
+        "url": "https://footballstreamingapp.com/truc-tiep/feirense-vs-cd-tondela-31-12-2026?blv=406865"
       },
       {
         "label": "Link 1",
@@ -1206,7 +1234,7 @@
         "url": "https://xoilac-tv.app/truc-tiep/feirense-vs-cd-tondela-31-12-2026"
       }
     ],
-    "blv": "ANH TÀI",
+    "blv": "BOSS",
     "status": "upcoming"
   },
   {
@@ -1227,19 +1255,19 @@
         "url": "https://footballstreamingapp.com/truc-tiep/wydad-casablanca-vs-as-far-rabat-31-12-2026"
       },
       {
-        "label": "BLV WUKONG",
-        "url": "https://footballstreamingapp.com/truc-tiep/wydad-casablanca-vs-as-far-rabat-31-12-2026?blv=511367"
-      },
-      {
         "label": "BLV ĐỖ TÚ TÀI",
         "url": "https://footballstreamingapp.com/truc-tiep/wydad-casablanca-vs-as-far-rabat-31-12-2026?blv=607552"
+      },
+      {
+        "label": "BLV WUKONG",
+        "url": "https://footballstreamingapp.com/truc-tiep/wydad-casablanca-vs-as-far-rabat-31-12-2026?blv=511367"
       },
       {
         "label": "BLV Ngày mai, 01:00",
         "url": "https://xoilac-tv.app/truc-tiep/wydad-casablanca-vs-as-far-rabat-31-12-2026"
       }
     ],
-    "blv": "WUKONG",
+    "blv": "ĐỖ TÚ TÀI",
     "status": "upcoming"
   },
   {
@@ -1288,16 +1316,16 @@
         "url": "https://footballstreamingapp.com/truc-tiep/coventry-city-vs-brentford-31-12-2026?blv=632735"
       },
       {
-        "label": "BLV VINFAST",
-        "url": "https://footballstreamingapp.com/truc-tiep/coventry-city-vs-brentford-31-12-2026?blv=617313"
+        "label": "BLV A WIN",
+        "url": "https://footballstreamingapp.com/truc-tiep/coventry-city-vs-brentford-31-12-2026?blv=536185"
       },
       {
         "label": "BLV CÁO",
         "url": "https://footballstreamingapp.com/truc-tiep/coventry-city-vs-brentford-31-12-2026?blv=597929"
       },
       {
-        "label": "BLV A WIN",
-        "url": "https://footballstreamingapp.com/truc-tiep/coventry-city-vs-brentford-31-12-2026?blv=536185"
+        "label": "BLV VINFAST",
+        "url": "https://footballstreamingapp.com/truc-tiep/coventry-city-vs-brentford-31-12-2026?blv=617313"
       },
       {
         "label": "Link 1",
@@ -1309,6 +1337,108 @@
       }
     ],
     "blv": "A CHOÉN",
+    "status": "upcoming"
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Nottingham Forest",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-31T02:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreamingapp.com/truc-tiep/newcastle-united-vs-nottingham-forest-31-12-2026"
+      },
+      {
+        "label": "BLV TRÀ ĐÁ",
+        "url": "https://footballstreamingapp.com/truc-tiep/newcastle-united-vs-nottingham-forest-31-12-2026?blv=603914"
+      },
+      {
+        "label": "BLV 5 LỬA",
+        "url": "https://footballstreamingapp.com/truc-tiep/newcastle-united-vs-nottingham-forest-31-12-2026?blv=250874"
+      },
+      {
+        "label": "BLV MP3",
+        "url": "https://footballstreamingapp.com/truc-tiep/newcastle-united-vs-nottingham-forest-31-12-2026?blv=621840"
+      },
+      {
+        "label": "BLV A TÚ",
+        "url": "https://footballstreamingapp.com/truc-tiep/newcastle-united-vs-nottingham-forest-31-12-2026?blv=557845"
+      },
+      {
+        "label": "Link 1",
+        "url": "https://xoilac-tv.app/truc-tiep/cau-lac-bo-bong-da-newcastle-united-vs-cau-lac-bo-bong-da-nottingham-forest-luc-0230-ngay-31-12-2026-ndqmliwnv3lcrkv"
+      },
+      {
+        "label": "BLV STING",
+        "url": "https://xoilac-tv.app/truc-tiep/cau-lac-bo-bong-da-newcastle-united-vs-cau-lac-bo-bong-da-nottingham-forest-luc-0230-ngay-31-12-2026-ndqmliwnv3lcrkv?houseId=14707124"
+      }
+    ],
+    "blv": "TRÀ ĐÁ",
+    "status": "upcoming"
+  },
+  {
+    "home": "Manchester United",
+    "away": "Sunderland",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-31T02:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026"
+      },
+      {
+        "label": "BLV KINH VÂN",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026?blv=623743"
+      },
+      {
+        "label": "BLV ĐỐM",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026?blv=434982"
+      },
+      {
+        "label": "BLV SAO LA",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026?blv=462413"
+      },
+      {
+        "label": "BLV CURRY",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026?blv=622240"
+      },
+      {
+        "label": "BLV THẠCH TÚ",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026?blv=344370"
+      },
+      {
+        "label": "BLV PIRLO",
+        "url": "https://footballstreamingapp.com/truc-tiep/manchester-united-vs-sunderland-31-12-2026?blv=351530"
+      },
+      {
+        "label": "Link 1",
+        "url": "https://xoilac-tv.app/truc-tiep/manchester-united-vs-sunderland-luc-0230-ngay-31-12-2026-vrqwni45j9dc4qn"
+      },
+      {
+        "label": "BLV REVIVE",
+        "url": "https://xoilac-tv.app/truc-tiep/manchester-united-vs-sunderland-luc-0230-ngay-31-12-2026-vrqwni45j9dc4qn?houseId=33982309"
+      },
+      {
+        "label": "BLV C2",
+        "url": "https://xoilac-tv.app/truc-tiep/manchester-united-vs-sunderland-luc-0230-ngay-31-12-2026-vrqwni45j9dc4qn?houseId=08552895"
+      }
+    ],
+    "blv": "KINH VÂN",
     "status": "upcoming"
   },
   {
@@ -1357,58 +1487,6 @@
       }
     ],
     "blv": "HỔ VẰN",
-    "status": "upcoming"
-  },
-  {
-    "home": "manchester united",
-    "away": "sunderland",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-31T02:30:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": true,
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://xoilac-tv.app/truc-tiep/manchester-united-vs-sunderland-luc-0230-ngay-31-12-2026-vrqwni45j9dc4qn"
-      },
-      {
-        "label": "BLV REVIVE",
-        "url": "https://xoilac-tv.app/truc-tiep/manchester-united-vs-sunderland-luc-0230-ngay-31-12-2026-vrqwni45j9dc4qn?houseId=33982309"
-      },
-      {
-        "label": "BLV C2",
-        "url": "https://xoilac-tv.app/truc-tiep/manchester-united-vs-sunderland-luc-0230-ngay-31-12-2026-vrqwni45j9dc4qn?houseId=08552895"
-      }
-    ],
-    "blv": "REVIVE",
-    "status": "upcoming"
-  },
-  {
-    "home": "newcastle united",
-    "away": "nottingham forest",
-    "league": "Tong hop",
-    "kickoffISO": "2026-12-31T02:30:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": true,
-    "links": [
-      {
-        "label": "Link 1",
-        "url": "https://xoilac-tv.app/truc-tiep/cau-lac-bo-bong-da-newcastle-united-vs-cau-lac-bo-bong-da-nottingham-forest-luc-0230-ngay-31-12-2026-ndqmliwnv3lcrkv"
-      },
-      {
-        "label": "BLV STING",
-        "url": "https://xoilac-tv.app/truc-tiep/cau-lac-bo-bong-da-newcastle-united-vs-cau-lac-bo-bong-da-nottingham-forest-luc-0230-ngay-31-12-2026-ndqmliwnv3lcrkv?houseId=14707124"
-      }
-    ],
-    "blv": "STING",
     "status": "upcoming"
   },
   {
@@ -1769,6 +1847,26 @@
       }
     ],
     "blv": "Ngày mai, 13:30",
+    "status": "unknown"
+  },
+  {
+    "home": "townsville w",
+    "away": "bendigo w",
+    "league": "Tong hop",
+    "kickoffISO": "2026-12-31T00:00:00+07:00",
+    "isLive": false,
+    "source": "xoilac",
+    "sources": [
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "BLV Ngày mai, 15:00",
+        "url": "https://xoilac-tv.app/truc-tiep/townsville-w-vs-bendigo-w-31-12-2026"
+      }
+    ],
+    "blv": "Ngày mai, 15:00",
     "status": "unknown"
   },
   {

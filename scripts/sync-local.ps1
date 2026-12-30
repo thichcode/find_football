@@ -17,45 +17,79 @@ if (Test-Path $LogFile) {
   }
 }
 
+# Chay lenh native (git/node) an toan tren PowerShell 5.1:
+# stderr cua git KHONG duoc coi la exception terminating; tra ve exit code + text.
+function Invoke-Native {
+  param(
+    [Parameter(Mandatory)][string]$FilePath,
+    [Parameter(Mandatory)][string[]]$CmdArgs
+  )
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  try {
+    $out = & $FilePath @CmdArgs 2>&1 | ForEach-Object {
+      if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { "$_" }
+    }
+    $code = $LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $prev
+  }
+  $text = (($out | ForEach-Object { "$_" }) -join [Environment]::NewLine).Trim()
+  return [pscustomobject]@{ Code = $code; Text = $text }
+}
+
 Set-Location $RepoDir
+$env:GIT_TERMINAL_PROMPT = "0"
 Write-Log "=== Bat dau auto-crawl backup ==="
 
 try {
-  # Dong bo code moi nhat truoc khi crawl
-  $pullOut = & git pull --rebase --autostash origin main 2>&1
-  if ($LASTEXITCODE -ne 0) {
-    Write-Log "WARN git pull: $pullOut"
+  # Dong bo code moi nhat truoc khi crawl (loi mang/khong pull duoc van tiep tuc crawl)
+  $pull = Invoke-Native -FilePath "git" -CmdArgs @("pull", "--rebase", "--autostash", "origin", "main")
+  if ($pull.Code -ne 0) {
+    Write-Log "WARN git pull (exit $($pull.Code)): $($pull.Text)"
+  } elseif ($pull.Text) {
+    Write-Log "git pull: $($pull.Text)"
   }
 
   # Chay crawl tu mang laptop (tranh Cloudflare datacenter)
-  $crawlOut = & node crawler.js 2>&1
-  $crawlExit = $LASTEXITCODE
-  $crawlOut | ForEach-Object { Add-Content -Path $LogFile -Value $_ -Encoding UTF8 }
-  if ($crawlExit -ne 0) {
-    Write-Log "ERROR crawl failed (exit $crawlExit)"
-    exit $crawlExit
+  $crawl = Invoke-Native -FilePath "node" -CmdArgs @("crawler.js")
+  if ($crawl.Text) { Write-Log $crawl.Text }
+  if ($crawl.Code -ne 0) {
+    Write-Log "ERROR crawl failed (exit $($crawl.Code))"
+    exit $crawl.Code
   }
 
   # Kiem tra xem co thay doi o matches.json / sources.js / discovered.json khong
-  $changed = & git status --porcelain matches.json sources.js discovered.json 2>&1
-  if (-not $changed) {
+  $st = Invoke-Native -FilePath "git" -CmdArgs @("status", "--porcelain", "--", "matches.json", "sources.js", "discovered.json")
+  if (-not $st.Text) {
     Write-Log "Khong co thay doi moi -> bo qua push."
     exit 0
   }
 
-  & git add matches.json sources.js discovered.json
-  $nowStr = Get-Date -Format "yyyy-MM-dd HH:mm"
-  $commitOut = & git commit -m "sync: auto-crawl laptop $nowStr" 2>&1
-  Write-Log "git commit: $commitOut"
+  $add = Invoke-Native -FilePath "git" -CmdArgs @("add", "--", "matches.json", "sources.js", "discovered.json")
+  if ($add.Code -ne 0) { Write-Log "WARN git add: $($add.Text)" }
 
-  $pushOut = & git push origin main 2>&1
-  if ($LASTEXITCODE -ne 0) {
-    Write-Log "WARN push lan 1 fail, thu pull --rebase roi push lai..."
-    & git pull --rebase origin main 2>&1 | Out-Null
-    $pushOut = & git push origin main 2>&1
+  $nowStr = Get-Date -Format "yyyy-MM-dd HH:mm"
+  $commit = Invoke-Native -FilePath "git" -CmdArgs @("commit", "-m", "sync: auto-crawl laptop $nowStr")
+  if ($commit.Code -ne 0) {
+    Write-Log "ERROR git commit (exit $($commit.Code)): $($commit.Text)"
+    exit 1
   }
-  if ($LASTEXITCODE -ne 0) {
-    Write-Log "ERROR git push: $pushOut"
+  Write-Log "git commit: $($commit.Text)"
+
+  $push = Invoke-Native -FilePath "git" -CmdArgs @("push", "origin", "main")
+  if ($push.Code -ne 0) {
+    Write-Log "WARN push lan 1 fail: $($push.Text)"
+    Write-Log "Thu pull --rebase roi push lai..."
+    $rebase = Invoke-Native -FilePath "git" -CmdArgs @("pull", "--rebase", "--autostash", "origin", "main")
+    if ($rebase.Code -ne 0) {
+      Write-Log "ERROR git pull --rebase: $($rebase.Text)"
+      exit 1
+    }
+    $push = Invoke-Native -FilePath "git" -CmdArgs @("push", "origin", "main")
+  }
+  if ($push.Code -ne 0) {
+    Write-Log "ERROR git push: $($push.Text)"
     exit 1
   }
   Write-Log "Push thanh cong len origin/main!"

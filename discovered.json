@@ -6,9 +6,9 @@
   ],
   "__health": {
     "socolive|https://socolivef.me/": {
-      "ok": 4,
+      "ok": 5,
       "fail": 29,
-      "lastOkAt": "2026-12-30T16:01:01.219Z",
+      "lastOkAt": "2026-12-31T12:01:02.288Z",
       "lastFailAt": "2026-12-29T22:27:52.446Z"
     },
     "socolive|https://socolivezo.top/": {
@@ -78,9 +78,9 @@
       "lastFailAt": "2026-12-29T17:31:00.644Z"
     },
     "xoilac|https://xoilac-tv.app/": {
-      "ok": 4,
+      "ok": 5,
       "fail": 30,
-      "lastOkAt": "2026-12-30T16:01:04.769Z",
+      "lastOkAt": "2026-12-31T12:01:06.108Z",
       "lastFailAt": "2026-12-29T22:31:05.763Z"
     },
     "xoilac|https://xoilactv.cab/": {

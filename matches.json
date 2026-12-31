@@ -904,7 +904,7 @@
     "away": "CF Estrela Amadora SAD",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T18:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -958,14 +958,14 @@
       }
     ],
     "blv": "ASHAHI",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "felgueiras",
     "away": "estrela",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T18:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -982,14 +982,14 @@
       }
     ],
     "blv": "MONSTER",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "Al Karkh",
     "away": "Zakho SC",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T18:15:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -1031,14 +1031,14 @@
       }
     ],
     "blv": "NGƯỜI CÁ",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "al karkh",
     "away": "zakho",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T18:15:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1055,14 +1055,14 @@
       }
     ],
     "blv": "REDBULL",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "zhejiang chouzhou",
     "away": "fujian xunxing",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T18:35:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1079,14 +1079,14 @@
       }
     ],
     "blv": "ROCKSTAR",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "Dogra FC",
     "away": "Al-Ramtha SC",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T19:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -1128,14 +1128,14 @@
       }
     ],
     "blv": "REDBULL",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "dogra fc",
     "away": "al ramtha",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T19:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1152,14 +1152,14 @@
       }
     ],
     "blv": "RỒNG ĐỎ",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "guangdong southern tigers",
     "away": "liaoning bengang",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T19:00:00+07:00",
-    "isLive": true,
+    "isLive": false,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1176,7 +1176,7 @@
       }
     ],
     "blv": "TARZAAN",
-    "status": "live"
+    "status": "finished"
   },
   {
     "home": "anyang kgc",
@@ -1200,7 +1200,7 @@
       }
     ],
     "blv": "KHÔNG ĐỘ",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "Zamalek SC",
@@ -1241,7 +1241,7 @@
       }
     ],
     "blv": "XO",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "Pyramids FC",
@@ -1290,7 +1290,7 @@
       }
     ],
     "blv": "RAMBO",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "pyramids",
@@ -1314,7 +1314,7 @@
       }
     ],
     "blv": "C2",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "zamalek",
@@ -1338,7 +1338,7 @@
       }
     ],
     "blv": "LAVIE",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "Al Ettifaq",
@@ -1395,7 +1395,7 @@
       }
     ],
     "blv": "HEHE",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "Al Gharraf",
@@ -1444,7 +1444,7 @@
       }
     ],
     "blv": "BẢY",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "duhok",
@@ -1468,14 +1468,14 @@
       }
     ],
     "blv": "SPRITE",
-    "status": "upcoming"
+    "status": "finished"
   },
   {
     "home": "Al Kholood",
     "away": "Al Hazem",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T22:10:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -1485,46 +1485,58 @@
     "links": [
       {
         "label": "Link 1",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026"
-      },
-      {
-        "label": "BLV LÃO LÂM",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026?blv=527384"
-      },
-      {
-        "label": "BLV ENZO",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026?blv=380460"
-      },
-      {
-        "label": "BLV A MÂN",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026?blv=627718"
-      },
-      {
-        "label": "BLV RICKHANTER",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026?blv=123226"
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/"
       },
       {
         "label": "BLV TOMIA",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026?blv=187579"
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/?blv=187579",
+        "streamUrl": "https://pull.niues.live/live/stream-9912008_lhd.m3u8?auth_key=1798736465-0-0-92586aeaed06bde6222d6c90910cfa05",
+        "streamCheckedAt": "2026-12-31T16:01:08.158Z"
+      },
+      {
+        "label": "BLV ENZO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/?blv=380460",
+        "streamUrl": "https://pull.niues.live/live/stream-380460_lhd.m3u8?auth_key=1798736465-0-0-bd7eef6c4947091fb12f391199fec2df",
+        "streamCheckedAt": "2026-12-31T16:01:08.317Z"
+      },
+      {
+        "label": "BLV A MÂN",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/?blv=627718",
+        "streamUrl": "https://pull.niues.live/live/stream-627718_lhd.m3u8?auth_key=1798736465-0-0-1af4505c5462b11d5dbdf517026429ed",
+        "streamCheckedAt": "2026-12-31T16:01:08.367Z"
+      },
+      {
+        "label": "BLV RICKHANTER",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/?blv=123226",
+        "streamUrl": "https://pull.niues.live/live/stream-9912122_lhd.m3u8?auth_key=1798736465-0-0-7338b485104494033157d3fac072f72a",
+        "streamCheckedAt": "2026-12-31T16:01:08.421Z"
+      },
+      {
+        "label": "BLV LÃO LÂM",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/?blv=527384",
+        "streamUrl": "https://pull.niues.live/live/stream-527384_lhd.m3u8?auth_key=1798736465-0-0-373eff31fb081370d325727c0227bf14",
+        "streamCheckedAt": "2026-12-31T16:01:08.473Z"
       },
       {
         "label": "BLV LOGAN",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026?blv=552832"
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-kholood-vs-al-hazem-31-12-2026/?blv=552832",
+        "streamUrl": "https://pull.niues.live/live/stream-552832_lhd.m3u8?auth_key=1798736465-0-0-4718aebe8a049c7d9120a0cf4433e5dc",
+        "streamCheckedAt": "2026-12-31T16:01:08.527Z"
       },
       {
         "label": "BLV Al KholoodVSAl Hazem",
         "url": "https://xoilac-tv.app/truc-tiep/al-kholood-vs-al-hazem-31-12-2026"
       }
     ],
-    "blv": "LÃO LÂM",
-    "status": "upcoming"
+    "blv": "TOMIA",
+    "status": "live"
   },
   {
     "home": "al kholood",
     "away": "al hazm",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T22:10:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "xoilac",
     "sources": [
       "xoilac"
@@ -1541,14 +1553,14 @@
       }
     ],
     "blv": "REVIVE",
-    "status": "upcoming"
+    "status": "live"
   },
   {
     "home": "naft missan",
     "away": "karbalaa",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T23:00:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "socolive",
     "sources": [
       "socolive",
@@ -1574,14 +1586,14 @@
       }
     ],
     "blv": "Hôm nay, 23:00",
-    "status": "upcoming"
+    "status": "live"
   },
   {
     "home": "Naft Missan",
     "away": "Karbala’a",
     "league": "Tong hop",
     "kickoffISO": "2026-12-31T23:00:00+07:00",
-    "isLive": false,
+    "isLive": true,
     "source": "socolive",
     "sources": [
       "socolive"
@@ -1590,23 +1602,31 @@
     "links": [
       {
         "label": "BLV TẠ BIÊN GIỚI",
-        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=118206"
-      },
-      {
-        "label": "BLV A WIN",
-        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=536185"
-      },
-      {
-        "label": "BLV BOSS",
-        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=620504"
+        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=118206",
+        "streamUrl": "https://pull.niues.live/live/stream-9912144_lhd.m3u8?auth_key=1798736465-0-0-98eaac8ca5ccc3643d0e0a7d50a3ffb4",
+        "streamCheckedAt": "2026-12-31T16:01:12.233Z"
       },
       {
         "label": "BLV QUỐC KHÁNH",
-        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=602153"
+        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=602153",
+        "streamUrl": "https://pull.niues.live/live/stream-9912129_lhd.m3u8?auth_key=1798736465-0-0-3ec7d27894520994f51e774103bd1dce",
+        "streamCheckedAt": "2026-12-31T16:01:12.298Z"
+      },
+      {
+        "label": "BLV BOSS",
+        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=620504",
+        "streamUrl": "https://pull.niues.live/live/stream-620504_lhd.m3u8?auth_key=1798736465-0-0-cf40f02e93dada6176e7d3b8506edc7f",
+        "streamCheckedAt": "2026-12-31T16:01:12.372Z"
+      },
+      {
+        "label": "BLV BIG",
+        "url": "https://footballstreaminginfo.com/truc-tiep/naft-missan-vs-karbalaa-31-12-2026?blv=536185",
+        "streamUrl": "https://pull.niues.live/live/stream-536185_lhd.m3u8?auth_key=1798736465-0-0-4433fa4a03a9d6d8dde9962ff966e0df",
+        "streamCheckedAt": "2026-12-31T16:01:12.468Z"
       }
     ],
     "blv": "TẠ BIÊN GIỚI",
-    "status": "upcoming"
+    "status": "live"
   },
   {
     "home": "Auckland FC",
@@ -1625,31 +1645,31 @@
         "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027"
       },
       {
-        "label": "BLV Củ Cải",
-        "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=360663"
-      },
-      {
         "label": "BLV CUỘI",
         "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=256080"
+      },
+      {
+        "label": "BLV PIRLO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=351530"
       },
       {
         "label": "BLV KINH VÂN",
         "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=623743"
       },
       {
-        "label": "BLV CR Bưởi",
-        "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=387694"
+        "label": "BLV Củ Cải",
+        "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=360663"
       },
       {
         "label": "BLV RICKHANTER",
         "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=123226"
       },
       {
-        "label": "BLV PIRLO",
-        "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=351530"
+        "label": "BLV CR Bưởi",
+        "url": "https://footballstreaminginfo.com/truc-tiep/auckland-fc-vs-adelaide-united-01-01-2027?blv=387694"
       }
     ],
-    "blv": "Củ Cải",
+    "blv": "CUỘI",
     "status": "upcoming"
   },
   {
@@ -1673,24 +1693,24 @@
         "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=627718"
       },
       {
-        "label": "BLV ALEX",
-        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=532081"
+        "label": "BLV HEHE",
+        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=622241"
       },
       {
-        "label": "BLV LOGAN",
-        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=552832"
+        "label": "BLV ALEX",
+        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=532081"
       },
       {
         "label": "BLV COCA",
         "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=327159"
       },
       {
-        "label": "BLV LÃO LÂM",
-        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=527384"
+        "label": "BLV LOGAN",
+        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=552832"
       },
       {
-        "label": "BLV HEHE",
-        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=622241"
+        "label": "BLV LÃO LÂM",
+        "url": "https://footballstreaminginfo.com/truc-tiep/kashima-antlers-vs-gamba-osaka-01-01-2027?blv=527384"
       }
     ],
     "blv": "A MÂN",
@@ -1713,6 +1733,18 @@
         "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027"
       },
       {
+        "label": "BLV THẠCH TÚ",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=344370"
+      },
+      {
+        "label": "BLV CURRY",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=622240"
+      },
+      {
+        "label": "BLV MESSI",
+        "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=494201"
+      },
+      {
         "label": "BLV HEHE",
         "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=622241"
       },
@@ -1721,43 +1753,11 @@
         "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=484845"
       },
       {
-        "label": "BLV CURRY",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=622240"
-      },
-      {
         "label": "BLV ĐỖ TÚ TÀI",
         "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=607552"
-      },
-      {
-        "label": "BLV MESSI",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=494201"
-      },
-      {
-        "label": "BLV THẠCH TÚ",
-        "url": "https://footballstreaminginfo.com/truc-tiep/al-ittihad-vs-al-taawoun-01-01-2027?blv=344370"
       }
     ],
-    "blv": "HEHE",
-    "status": "unknown"
-  },
-  {
-    "home": "new orleans pelicans",
-    "away": "los angeles lakers",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 08:00",
-        "url": "https://xoilac-tv.app/truc-tiep/new-orleans-pelicans-vs-los-angeles-lakers-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 08:00",
+    "blv": "THẠCH TÚ",
     "status": "unknown"
   },
   {
@@ -1775,6 +1775,26 @@
       {
         "label": "BLV Ngày mai, 08:00",
         "url": "https://xoilac-tv.app/truc-tiep/oklahoma-city-thunder-vs-miami-heat-01-01-2027"
+      }
+    ],
+    "blv": "Ngày mai, 08:00",
+    "status": "unknown"
+  },
+  {
+    "home": "new orleans pelicans",
+    "away": "los angeles lakers",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T00:00:00+07:00",
+    "isLive": false,
+    "source": "xoilac",
+    "sources": [
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "BLV Ngày mai, 08:00",
+        "url": "https://xoilac-tv.app/truc-tiep/new-orleans-pelicans-vs-los-angeles-lakers-01-01-2027"
       }
     ],
     "blv": "Ngày mai, 08:00",
@@ -1841,26 +1861,6 @@
     "status": "unknown"
   },
   {
-    "home": "newcastle jets women",
-    "away": "wellington phoenix women",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 13:00",
-        "url": "https://xoilac-tv.app/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 13:00",
-    "status": "unknown"
-  },
-  {
     "home": "brave thunders",
     "away": "akita",
     "league": "Tong hop",
@@ -1878,26 +1878,6 @@
       }
     ],
     "blv": "Ngày mai, 13:05",
-    "status": "unknown"
-  },
-  {
-    "home": "north district",
-    "away": "eastern sc",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 14:00",
-        "url": "https://xoilac-tv.app/truc-tiep/north-district-vs-eastern-sc-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 14:00",
     "status": "unknown"
   },
   {
@@ -1961,86 +1941,6 @@
     "status": "unknown"
   },
   {
-    "home": "fakirerpool young mens club",
-    "away": "chattogram city fc",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 15:30",
-        "url": "https://xoilac-tv.app/truc-tiep/fakirerpool-young-mens-club-vs-chattogram-city-fc-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 15:30",
-    "status": "unknown"
-  },
-  {
-    "home": "mohammedan dhaka",
-    "away": "brothers union",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 15:30",
-        "url": "https://xoilac-tv.app/truc-tiep/mohammedan-dhaka-vs-brothers-union-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 15:30",
-    "status": "unknown"
-  },
-  {
-    "home": "arambagh ks",
-    "away": "pwd sports club",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 15:30",
-        "url": "https://xoilac-tv.app/truc-tiep/arambagh-ks-vs-pwd-sports-club-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 15:30",
-    "status": "unknown"
-  },
-  {
-    "home": "bangladesh police club",
-    "away": "bashundhara kings",
-    "league": "Tong hop",
-    "kickoffISO": "2027-01-01T00:00:00+07:00",
-    "isLive": false,
-    "source": "xoilac",
-    "sources": [
-      "xoilac"
-    ],
-    "timeKnown": false,
-    "links": [
-      {
-        "label": "BLV Ngày mai, 15:30",
-        "url": "https://xoilac-tv.app/truc-tiep/bangladesh-police-club-vs-bashundhara-kings-01-01-2027"
-      }
-    ],
-    "blv": "Ngày mai, 15:30",
-    "status": "unknown"
-  },
-  {
     "home": "tasmania jackjumpers",
     "away": "perth",
     "league": "Tong hop",
@@ -2079,5 +1979,375 @@
     ],
     "blv": "Ngày mai, 16:00",
     "status": "unknown"
+  },
+  {
+    "home": "shanghai",
+    "away": "beijing",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T00:00:00+07:00",
+    "isLive": false,
+    "source": "xoilac",
+    "sources": [
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "BLV Ngày mai, 18:35",
+        "url": "https://xoilac-tv.app/truc-tiep/shanghai-vs-beijing-01-01-2027"
+      }
+    ],
+    "blv": "Ngày mai, 18:35",
+    "status": "unknown"
+  },
+  {
+    "home": "birmingham city",
+    "away": "portsmouth",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T00:00:00+07:00",
+    "isLive": false,
+    "source": "xoilac",
+    "sources": [
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "BLV Ngày mai, 22:00",
+        "url": "https://xoilac-tv.app/truc-tiep/birmingham-city-vs-portsmouth-01-01-2027"
+      }
+    ],
+    "blv": "Ngày mai, 22:00",
+    "status": "unknown"
+  },
+  {
+    "home": "derby county",
+    "away": "blackburn rovers",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T00:00:00+07:00",
+    "isLive": false,
+    "source": "xoilac",
+    "sources": [
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "BLV Ngày mai, 22:00",
+        "url": "https://xoilac-tv.app/truc-tiep/derby-county-vs-blackburn-rovers-01-01-2027"
+      }
+    ],
+    "blv": "Ngày mai, 22:00",
+    "status": "unknown"
+  },
+  {
+    "home": "watford",
+    "away": "queens park rangers",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T00:00:00+07:00",
+    "isLive": false,
+    "source": "xoilac",
+    "sources": [
+      "xoilac"
+    ],
+    "timeKnown": false,
+    "links": [
+      {
+        "label": "BLV Ngày mai, 22:00",
+        "url": "https://xoilac-tv.app/truc-tiep/watford-vs-queens-park-rangers-01-01-2027"
+      }
+    ],
+    "blv": "Ngày mai, 22:00",
+    "status": "unknown"
+  },
+  {
+    "home": "Newcastle Jets Women",
+    "away": "Wellington Phoenix Women",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T13:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027"
+      },
+      {
+        "label": "BLV CURRY",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027?blv=622240"
+      },
+      {
+        "label": "BLV A PÁO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027?blv=235232"
+      },
+      {
+        "label": "BLV ZEUS",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027?blv=630744"
+      },
+      {
+        "label": "BLV TẠ BIÊN GIỚI",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027?blv=118206"
+      },
+      {
+        "label": "BLV ĐỐM",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027?blv=434982"
+      },
+      {
+        "label": "BLV ASHAHI",
+        "url": "https://footballstreaminginfo.com/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027?blv=626841"
+      },
+      {
+        "label": "BLV Ngày mai, 13:00",
+        "url": "https://xoilac-tv.app/truc-tiep/newcastle-jets-women-vs-wellington-phoenix-women-01-01-2027"
+      }
+    ],
+    "blv": "CURRY",
+    "status": "upcoming"
+  },
+  {
+    "home": "North District",
+    "away": "Eastern SC",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T14:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027"
+      },
+      {
+        "label": "BLV BÉO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027?blv=459401"
+      },
+      {
+        "label": "BLV RAMBO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027?blv=534055"
+      },
+      {
+        "label": "BLV KENCHU",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027?blv=622602"
+      },
+      {
+        "label": "Link 5",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027?blv=291277"
+      },
+      {
+        "label": "BLV HẢI THANH",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027?blv=599634"
+      },
+      {
+        "label": "BLV LOGAN",
+        "url": "https://footballstreaminginfo.com/truc-tiep/north-district-vs-eastern-sc-01-01-2027?blv=552832"
+      },
+      {
+        "label": "BLV Ngày mai, 14:00",
+        "url": "https://xoilac-tv.app/truc-tiep/north-district-vs-eastern-sc-01-01-2027"
+      }
+    ],
+    "blv": "BÉO",
+    "status": "upcoming"
+  },
+  {
+    "home": "Western Sydney Wanderers FC",
+    "away": "Macarthur FC",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T15:00:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027"
+      },
+      {
+        "label": "BLV CR Bưởi",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027?blv=387694"
+      },
+      {
+        "label": "BLV CUỘI",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027?blv=256080"
+      },
+      {
+        "label": "BLV TẠ BIÊN GIỚI",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027?blv=118206"
+      },
+      {
+        "label": "BLV ZIDANE",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027?blv=168740"
+      },
+      {
+        "label": "BLV RICKHANTER",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027?blv=123226"
+      },
+      {
+        "label": "BLV Củ Cải",
+        "url": "https://footballstreaminginfo.com/truc-tiep/western-sydney-wanderers-fc-vs-macarthur-fc-01-01-2027?blv=360663"
+      }
+    ],
+    "blv": "CR Bưởi",
+    "status": "upcoming"
+  },
+  {
+    "home": "Bangladesh Police Club",
+    "away": "Bashundhara Kings",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/bangladesh-police-club-vs-bashundhara-kings-01-01-2027"
+      },
+      {
+        "label": "BLV CÁO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/bangladesh-police-club-vs-bashundhara-kings-01-01-2027?blv=597929"
+      },
+      {
+        "label": "BLV VINFAST",
+        "url": "https://footballstreaminginfo.com/truc-tiep/bangladesh-police-club-vs-bashundhara-kings-01-01-2027?blv=617313"
+      },
+      {
+        "label": "BLV ENZO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/bangladesh-police-club-vs-bashundhara-kings-01-01-2027?blv=380460"
+      },
+      {
+        "label": "BLV Ngày mai, 15:30",
+        "url": "https://xoilac-tv.app/truc-tiep/bangladesh-police-club-vs-bashundhara-kings-01-01-2027"
+      }
+    ],
+    "blv": "CÁO",
+    "status": "upcoming"
+  },
+  {
+    "home": "Fakirerpool Young Mens Club",
+    "away": "Chattogram City FC",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/fakirerpool-young-mens-club-vs-chattogram-city-fc-01-01-2027"
+      },
+      {
+        "label": "BLV TRÀ ĐÁ",
+        "url": "https://footballstreaminginfo.com/truc-tiep/fakirerpool-young-mens-club-vs-chattogram-city-fc-01-01-2027?blv=603914"
+      },
+      {
+        "label": "BLV RÔSI",
+        "url": "https://footballstreaminginfo.com/truc-tiep/fakirerpool-young-mens-club-vs-chattogram-city-fc-01-01-2027?blv=139384"
+      },
+      {
+        "label": "BLV LOKA",
+        "url": "https://footballstreaminginfo.com/truc-tiep/fakirerpool-young-mens-club-vs-chattogram-city-fc-01-01-2027?blv=589848"
+      },
+      {
+        "label": "BLV Ngày mai, 15:30",
+        "url": "https://xoilac-tv.app/truc-tiep/fakirerpool-young-mens-club-vs-chattogram-city-fc-01-01-2027"
+      }
+    ],
+    "blv": "TRÀ ĐÁ",
+    "status": "upcoming"
+  },
+  {
+    "home": "Mohammedan Dhaka",
+    "away": "Brothers Union",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/mohammedan-dhaka-vs-brothers-union-01-01-2027"
+      },
+      {
+        "label": "BLV MEOMEO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/mohammedan-dhaka-vs-brothers-union-01-01-2027?blv=630172"
+      },
+      {
+        "label": "BLV GIÓ",
+        "url": "https://footballstreaminginfo.com/truc-tiep/mohammedan-dhaka-vs-brothers-union-01-01-2027?blv=321443"
+      },
+      {
+        "label": "BLV QUỐC KHÁNH",
+        "url": "https://footballstreaminginfo.com/truc-tiep/mohammedan-dhaka-vs-brothers-union-01-01-2027?blv=602153"
+      },
+      {
+        "label": "BLV Ngày mai, 15:30",
+        "url": "https://xoilac-tv.app/truc-tiep/mohammedan-dhaka-vs-brothers-union-01-01-2027"
+      }
+    ],
+    "blv": "MEOMEO",
+    "status": "upcoming"
+  },
+  {
+    "home": "Arambagh KS",
+    "away": "PWD Sports Club",
+    "league": "Tong hop",
+    "kickoffISO": "2027-01-01T15:30:00+07:00",
+    "isLive": false,
+    "source": "socolive",
+    "sources": [
+      "socolive",
+      "xoilac"
+    ],
+    "timeKnown": true,
+    "links": [
+      {
+        "label": "Link 1",
+        "url": "https://footballstreaminginfo.com/truc-tiep/arambagh-ks-vs-pwd-sports-club-01-01-2027"
+      },
+      {
+        "label": "BLV KAN",
+        "url": "https://footballstreaminginfo.com/truc-tiep/arambagh-ks-vs-pwd-sports-club-01-01-2027?blv=283501"
+      },
+      {
+        "label": "BLV RYO",
+        "url": "https://footballstreaminginfo.com/truc-tiep/arambagh-ks-vs-pwd-sports-club-01-01-2027?blv=602019"
+      },
+      {
+        "label": "BLV 5 LỬA",
+        "url": "https://footballstreaminginfo.com/truc-tiep/arambagh-ks-vs-pwd-sports-club-01-01-2027?blv=250874"
+      },
+      {
+        "label": "BLV Ngày mai, 15:30",
+        "url": "https://xoilac-tv.app/truc-tiep/arambagh-ks-vs-pwd-sports-club-01-01-2027"
+      }
+    ],
+    "blv": "KAN",
+    "status": "upcoming"
   }
 ]

@@ -1,39 +1,39 @@
 {
   "socolive": [
+    "https://socoliveplay.com/",
     "https://socolivef.me/",
-    "https://socolive.channel/",
-    "https://socolive9.icu/"
+    "https://socolive.channel/"
   ],
   "__health": {
     "socolive|https://socolivef.me/": {
       "ok": 6,
-      "fail": 29,
+      "fail": 30,
       "lastOkAt": "2026-12-31T16:01:03.067Z",
-      "lastFailAt": "2026-12-29T22:27:52.446Z"
+      "lastFailAt": "2027-01-02T00:31:48.463Z"
     },
     "socolive|https://socolivezo.top/": {
       "ok": 0,
-      "fail": 29,
+      "fail": 30,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:28:20.151Z"
+      "lastFailAt": "2027-01-02T00:32:16.228Z"
     },
     "socolive|https://socolive7.cc/": {
       "ok": 0,
-      "fail": 29,
+      "fail": 30,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:28:47.263Z"
+      "lastFailAt": "2027-01-02T00:32:43.403Z"
     },
     "socolive|https://socolive9.icu/": {
       "ok": 0,
-      "fail": 29,
+      "fail": 30,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:28:49.563Z"
+      "lastFailAt": "2027-01-02T00:32:45.644Z"
     },
     "socolive|https://socolive55k.com/": {
       "ok": 0,
-      "fail": 7,
+      "fail": 8,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:29:23.063Z"
+      "lastFailAt": "2027-01-02T00:33:19.411Z"
     },
     "socolive|https://socolivep.top/": {
       "ok": 0,
@@ -43,9 +43,9 @@
     },
     "socolive|https://socolive.channel/": {
       "ok": 2,
-      "fail": 28,
+      "fail": 29,
       "lastOkAt": "2026-12-28T17:02:45.076Z",
-      "lastFailAt": "2026-12-29T22:27:23.828Z"
+      "lastFailAt": "2027-01-02T00:31:20.060Z"
     },
     "xoilac|https://xoilacd.tv/": {
       "ok": 0,
@@ -55,9 +55,9 @@
     },
     "xoilac|https://xoilac-net.live/": {
       "ok": 0,
-      "fail": 31,
+      "fail": 32,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:31:07.927Z"
+      "lastFailAt": "2027-01-02T00:34:21.038Z"
     },
     "xoilac|https://xoilac-2.biz/": {
       "ok": 0,
@@ -67,9 +67,9 @@
     },
     "xoilac|https://xoilacxxw.cc/": {
       "ok": 0,
-      "fail": 30,
+      "fail": 31,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:31:39.732Z"
+      "lastFailAt": "2027-01-02T00:34:50.184Z"
     },
     "xoilac|https://xoilactv.town/": {
       "ok": 0,
@@ -79,9 +79,9 @@
     },
     "xoilac|https://xoilac-tv.app/": {
       "ok": 6,
-      "fail": 30,
+      "fail": 31,
       "lastOkAt": "2026-12-31T16:01:07.068Z",
-      "lastFailAt": "2026-12-29T22:31:05.763Z"
+      "lastFailAt": "2027-01-02T00:34:18.600Z"
     },
     "xoilac|https://xoilactv.cab/": {
       "ok": 0,
@@ -109,9 +109,9 @@
     },
     "xoilac|https://xoilaczbc.com/": {
       "ok": 0,
-      "fail": 28,
+      "fail": 29,
       "lastOkAt": null,
-      "lastFailAt": "2026-12-29T22:03:27.885Z"
+      "lastFailAt": "2027-01-02T00:36:17.004Z"
     },
     "xoilac|https://tvxoilac.org/": {
       "ok": 0,
@@ -181,9 +181,27 @@
     },
     "xoilac|https://xoilace.top/": {
       "ok": 1,
-      "fail": 1,
+      "fail": 2,
       "lastOkAt": "2026-12-29T22:33:15.466Z",
-      "lastFailAt": "2026-12-29T22:02:35.829Z"
+      "lastFailAt": "2027-01-02T00:33:52.359Z"
+    },
+    "socolive|https://socoliveplay.com/": {
+      "ok": 1,
+      "fail": 0,
+      "lastOkAt": "2027-01-02T00:33:32.541Z",
+      "lastFailAt": null
+    },
+    "xoilac|https://xoilac-bongda.io/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2027-01-02T00:35:09.608Z"
+    },
+    "xoilac|https://xoilacwab.cc/": {
+      "ok": 0,
+      "fail": 1,
+      "lastOkAt": null,
+      "lastFailAt": "2027-01-02T00:35:50.838Z"
     }
   },
   "xoilac": [
